@@ -1,0 +1,17 @@
+# 원본 자료와 비밀값은 올리지 않는다
+*.zip
+*.pdf
+*.csv
+*.xlsx
+*.docx
+*.env
+.env*
+내 자료/
+기획/
+노션*/
+.vercel/
+.claude/
+__pycache__/
+Thumbs.db
+desktop.ini
+.DS_Store

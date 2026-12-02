@@ -1,0 +1,1190 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>SUMIN OH Portfolio</title>
+<meta name="description" content="한국외대 통계학과 오수민의 데이터 분석 포트폴리오. 문제를 푼 과정과 공개된 근거를 정리했습니다.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{
+  --bg:#FFFFFF; --paper:#FFFFFF; --panel:#EDF3FA; --ink:#1B1B1D; --mute:#625F57; --rule:#E3DFD6;
+  --blue:#243B53; --blue-2:#526D91; --blue-3:#243B53; --sky:#EDF3FA;
+  --pink:#DCE7F4; --folder:#A8C5E8;
+  --tab-a:#DCE8F5; --tab-b:#CFDFF1; --num:#8BA7C4; --hover:#8FB3DE; --line:#E3EBF4; --line-2:#E1E9F3; --btn-line:#C9DAEE;
+  --pad:clamp(16px,4vw,64px);
+  --disp:"Anton",sans-serif; --ui:"Inter Tight",sans-serif;
+  --ko:"Pretendard",-apple-system,"Malgun Gothic",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{word-break:keep-all;background:var(--bg);color:var(--ink);font-family:var(--ko);font-size:16px;line-height:1.65;letter-spacing:-.01em;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--blue);color:#fff}
+/* header */
+.top{position:fixed;inset:0 0 auto;z-index:50;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad);background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+.logo{display:flex;align-items:center;gap:10px;font:400 24px/1 var(--disp);letter-spacing:.02em}
+.logo-fold{position:relative;width:26px;height:19px;margin-top:4px;background:var(--folder);border-radius:2px 5px 5px 5px;transition:transform .3s}
+.logo-fold::before{content:"";position:absolute;left:0;top:-5px;width:45%;height:7px;background:var(--folder);border-radius:3px 4px 0 0}
+.logo:hover .logo-fold{transform:rotate(-8deg)}
+.nav{display:flex;gap:clamp(14px,3vw,48px);font:600 15px var(--ui);letter-spacing:.08em;text-transform:uppercase}
+.nav a{position:relative;display:block;overflow:hidden;height:1.5em;line-height:1.5em}
+.nav a span{display:block;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.nav a span::after{content:attr(data-ko);display:block;font:700 16px/1.5em var(--ko);letter-spacing:0;text-align:center}
+.nav a:hover span,.nav a.on span{transform:translateY(-1.5em)}
+
+/* 첫 화면 */
+main>.hero{position:relative;min-height:min(100svh,860px);padding:88px var(--pad) 48px;display:grid;grid-template-columns:1.05fr 1fr;column-gap:40px;align-items:center}
+.hero-l{align-self:center;position:relative}
+.script{font:600 15px var(--ui);letter-spacing:.14em;color:var(--mute)}
+.display{white-space:nowrap;font:400 clamp(66px,9.6vw,136px)/.9 var(--disp);letter-spacing:.005em;text-transform:uppercase;margin-top:10px}
+.lead{margin-top:24px;font-size:17px;line-height:1.75;color:#33322e}
+.select{position:relative;display:inline-flex;align-items:center;gap:10px;margin-top:30px;padding:14px 30px;border:1.5px solid var(--blue);background:#fff;font:700 15px var(--ui);letter-spacing:.12em;text-transform:uppercase;transition:background .25s,color .25s}
+.select i{position:absolute;width:9px;height:9px;background:#fff;border:1.5px solid var(--blue)}
+.select i:nth-child(1){left:-5px;top:-5px}.select i:nth-child(2){right:-5px;top:-5px}.select i:nth-child(3){left:-5px;bottom:-5px}.select i:nth-child(4){right:-5px;bottom:-5px}
+.select:hover{background:var(--blue);color:#fff}
+.hero-r{position:relative;align-self:center;height:min(640px,72vh);min-height:480px}
+.blue-sq{position:absolute;left:21%;right:21%;top:12%;bottom:6%;background:var(--sky);border-radius:6px}
+.cutout{position:absolute;z-index:3;left:50%;bottom:6%;height:84%;width:auto;max-width:none;translate:-50% 0;-webkit-mask-image:linear-gradient(to bottom,#000 72%,transparent 100%);mask-image:linear-gradient(to bottom,#000 72%,transparent 100%);transition:transform .6s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.fold{position:absolute;z-index:4;width:104px;text-align:center;cursor:pointer;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.fold:hover{transform:translateY(-4px)}
+.fold .ic b{position:absolute;left:10px;bottom:8px;font:400 22px/1 var(--disp);color:rgba(27,27,29,.8)}
+.fold .ic{display:block;position:relative;height:82px;margin-top:12px;border-radius:4px 10px 10px 10px;background:var(--folder);box-shadow:inset 0 -14px 0 rgba(0,0,0,.06),0 8px 18px rgba(0,0,0,.12)}
+.fold .ic::before{content:"";position:absolute;left:0;top:-12px;width:46%;height:16px;background:var(--folder);border-radius:6px 8px 0 0;filter:brightness(.93)}
+.fold .ic::after{content:"";position:absolute;inset:12px 8px auto;height:58px;background:#fff;border-radius:3px;translate:0 -18px;z-index:-1;transition:translate .35s cubic-bezier(.2,.8,.2,1)}
+.fold .nm{display:block;margin-top:8px;font:500 13px var(--ui);background:var(--paper);border:1px solid var(--rule);padding:2px 8px;border-radius:4px;width:max-content;margin-inline:auto}
+.burger{display:none;width:40px;height:40px;flex-direction:column;justify-content:center;gap:6px;padding:0 9px}
+.burger i{display:block;height:2px;background:var(--ink);border-radius:2px;transition:transform .3s,opacity .2s}
+.top.open .burger i:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.top.open .burger i:nth-child(2){opacity:0}
+.top.open .burger i:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+/* 공통 */
+main>section{max-width:1280px;margin-inline:auto}
+.top{padding-inline:max(var(--pad),calc((100% - 1280px)/2 + var(--pad)))}
+main>section{padding:clamp(48px,6vw,80px) var(--pad)}
+.sec-title{display:grid;grid-template-columns:1fr auto;align-items:end;gap:24px;margin-top:40px}
+.h2{font:400 clamp(64px,10vw,128px)/.86 var(--disp);text-transform:uppercase;letter-spacing:-.005em}
+.js .reveal{opacity:0;transform:translateY(36px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.js .reveal.in{opacity:1;transform:none}
+
+/* 소개 */
+.about{display:grid;grid-template-columns:1fr;gap:28px;margin-top:56px}
+.card{background:var(--paper);border:1px solid var(--rule);border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.03),0 10px 28px rgba(30,25,20,.06)}
+.intro-card{display:grid;grid-template-columns:200px 1fr;gap:40px;padding:36px;align-items:end}
+.intro-card img{width:200px;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:10px;background:var(--sky)}
+.intro-card .who{font:700 24px var(--ko);letter-spacing:-.03em;margin-bottom:14px}
+.intro-card .who span{font:500 13px var(--ui);letter-spacing:.04em;color:var(--mute);margin-left:10px}
+.intro-card p{color:#3a3934;line-height:1.75}
+.intro-card>div{padding-bottom:2px}
+.tl-wrap{margin-top:28px;display:grid;grid-template-columns:.8fr 1.2fr;gap:28px}
+.tl-wrap .lists{order:-1}
+.tl{display:grid;grid-template-columns:140px 1fr;gap:20px;padding:22px 26px;border-bottom:1px solid var(--rule);align-content:center}
+.tl:last-child{border:0}
+.tl .when{font:600 12px var(--ui);letter-spacing:.06em;color:var(--mute);padding-top:4px}
+.tl h3{font:700 20px var(--ko);letter-spacing:-.03em}
+.tl h3 small{font:500 13px var(--ko);color:var(--mute);margin-left:8px}
+.tl ul{margin-top:8px;padding-left:16px;color:#3a3934;font-size:15px}
+.tl .go{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:7px 14px;background:var(--folder);border-radius:99px;font:600 12px var(--ui);letter-spacing:.06em;text-transform:uppercase;color:var(--ink);transition:background .2s,transform .2s}
+.lists{display:flex;flex-direction:column;gap:20px}
+.lists .card{padding:20px 22px}
+.mini-h{color:var(--mute);margin-bottom:12px}
+.tags{display:flex;flex-wrap:wrap;gap:0 14px;font-size:15px}
+.tags span{padding:3px 0}
+.tags span::before{content:"✳ ";color:var(--num)}
+.lists .row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed var(--rule);font-size:15px}
+.lists .row:last-child{border:0}
+.lists .row span:last-child{color:var(--mute);font:500 13px var(--ui);white-space:nowrap}
+
+/* 폴더 탭 */
+.tabs-wrap{position:sticky;top:64px;z-index:20;margin:56px calc(var(--pad)*-1) 0;padding:16px var(--pad) 0;background:var(--bg)}
+.tabs{display:flex;overflow-x:auto;scrollbar-width:none;padding-top:10px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;position:relative;display:flex;align-items:center;gap:10px;margin-right:-16px;padding:13px 44px 13px 22px;background:var(--c);color:#3B5474;font:600 13px var(--ui);letter-spacing:.06em;text-transform:uppercase;clip-path:polygon(0 0,calc(100% - 28px) 0,100% 100%,0 100%);border-radius:10px 0 0 0;transition:background .25s,color .25s}
+.tab:nth-child(odd){--c:var(--tab-a)}.tab:nth-child(even){--c:var(--tab-b)}
+.tab small{font:500 11px var(--ui);opacity:1}
+.tab .arr{opacity:.5;transition:translate .3s}
+.tab:hover{color:var(--ink)}
+.tab:hover .arr{translate:3px}
+.tab.on{--c:var(--panel);color:var(--ink);z-index:2}
+.panels{background:var(--panel);border-radius:0 14px 14px 14px;transition:background .35s;padding:clamp(24px,4vw,56px)}
+.js .panel{display:none}
+.panel+.panel{margin-top:0}
+.js .panel.on{display:block;animation:fade .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes fade{from{opacity:0;transform:translateY(18px)}}
+.p-head{display:grid;grid-template-columns:1fr 1.3fr;gap:40px;align-items:end;padding-bottom:4px;margin-bottom:40px;position:relative}
+.p-head h3{font:400 clamp(40px,4.4vw,56px)/1 var(--disp);text-transform:uppercase;letter-spacing:.01em}
+.p-head h3 em{display:block;margin-top:10px;font:600 16px/1.4 var(--ko);font-style:normal;text-transform:none;letter-spacing:-.02em;color:var(--mute)}
+.p-head p{color:#3a3934}
+.p-head .role{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.p-head .role span{padding:5px 12px;font:600 11px var(--ui);letter-spacing:.08em;text-transform:uppercase;color:#526D91;background:#fff;border:1px solid var(--rule);border-radius:99px}
+
+/* 연락처 */
+#contact{position:relative}
+.contact{display:grid;grid-template-columns:1fr 440px;gap:48px;align-items:center;margin-top:40px}
+.contact .h2{margin:0}
+.contact-lead{margin-top:22px;font-size:18px;line-height:1.7;color:#3a3934}
+.c-card{padding:8px 26px 24px}
+.c-card .row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.c-card .row span{font:600 11px var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.c-card .row b{font:600 15px var(--ui);color:var(--ink)}
+.copy{margin-top:18px;width:100%;padding:14px;background:var(--panel);border:1px solid var(--btn-line);border-radius:10px;font:600 13px var(--ui);letter-spacing:.12em;text-transform:uppercase;color:var(--ink);transition:background .25s}
+.copy:hover{background:var(--folder)}
+.foot{display:flex;justify-content:space-between;margin-top:56px;padding-top:14px;border-top:1px solid var(--rule);font:500 12px var(--ui);letter-spacing:.08em;text-transform:uppercase}
+/* ===== 공통 보강 ===== */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:16px;top:-60px;z-index:60;padding:10px 18px;background:var(--blue);color:#fff}
+.skip:focus{top:12px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+h2,h3,h4,h5,h6{line-height:1.4;letter-spacing:-.03em}
+b{font-weight:700}
+.tab:focus-visible{outline-offset:-5px}
+[id]{scroll-margin-top:150px}
+
+/* 첫 화면: 목적 문장과 활동·근거 */
+.purpose{max-width:34em;margin-top:8px;font-size:15px;color:var(--mute)}
+.evi{display:grid;grid-template-columns:repeat(3,auto);gap:22px;justify-content:space-between;margin-top:34px;padding-top:16px;border-top:1px solid var(--rule);list-style:none;font-size:14px;line-height:1.55}
+.evi b{display:block;font-size:17px;letter-spacing:-.03em}
+.evi span{display:block;color:var(--mute)}
+.evi a,.links a,.st a,.case p a,.body p a{font-weight:600;color:var(--blue);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--num)}
+.evi a+a{margin-left:10px}
+.evi a:hover,.links a:hover,.st a:hover{text-decoration-color:currentColor}
+
+/* ===== 케이스 스터디 ===== */
+.case h4{font-size:clamp(24px,2.6vw,32px);font-weight:800;line-height:1.35}
+.state{margin-bottom:6px;font-size:14px;font-weight:600;color:var(--blue-2)}
+.case>.fig{margin-top:24px}
+.spec{display:flex;flex-wrap:wrap;gap:14px 36px;margin-top:24px}
+.spec div{flex:1 1 150px}
+.spec dt{font-size:13px;color:var(--mute)}
+.spec dd{font-weight:600;line-height:1.5}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:20px 36px;margin-top:26px;padding:24px 28px;background:var(--blue);color:#fff;border-radius:10px;list-style:none;font-size:14px;line-height:1.5}
+.nums b{display:block;font-size:clamp(21px,2.2vw,27px);font-weight:800;line-height:1.35;letter-spacing:-.04em}
+.sec{display:grid;grid-template-columns:132px minmax(0,1fr);gap:28px;margin-top:40px;padding:26px 0 0;border-top:1px solid var(--btn-line)}
+.sec>h5,.sec>h6{font-size:18px;font-weight:700;color:var(--blue)}
+.sec>div>p{max-width:44em}
+.sec>div>*+*{margin-top:22px}
+.sec div h6{font-size:18px;font-weight:700;margin-bottom:6px}
+.panel .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:32px;align-items:center}
+.panel .row+.row,.row+.stack,.sec>div>.row+*{margin-top:36px}
+.row.flip>:first-child{order:2}
+.panel .row.flip{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+.panel .row.narrow{grid-template-columns:200px minmax(0,1fr)}
+.row p+p{margin-top:12px}
+.stack .fig{margin-top:16px}
+.gal{display:grid;gap:20px;align-items:start}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px 32px;list-style:none}
+.cols b{display:block;color:var(--blue)}
+.note{font-size:14px;color:var(--mute)}
+.links{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:24px}
+
+/* 사진과 설명은 늘 한 쌍 */
+.fig{min-width:0}
+.zoom{display:block;width:100%;background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden;cursor:zoom-in}
+.zoom img{width:100%;height:auto;max-height:640px;object-fit:contain}
+figcaption{margin-top:8px;font-size:14px;line-height:1.5;color:var(--mute)}
+
+/* 직접 그린 도식 */
+.race,.flow,.wire,.merge{background:#fff;border:1px solid var(--line);border-radius:8px;padding:20px 22px;list-style:none}
+.race li{display:grid;grid-template-columns:7.4em 1fr;gap:10px;padding:9px 0}
+.race li+li{border-top:1px solid var(--line)}
+.race b{color:var(--blue)}
+.flow{display:flex;gap:24px}
+.flow li{position:relative;flex:1;display:grid;place-items:center;min-height:92px;padding:8px;text-align:center;font-size:15px;font-weight:600;line-height:1.4;background:var(--panel);border-radius:5px}
+.flow li:last-child{background:var(--blue);color:#fff}
+.flow li+li::before{content:"";position:absolute;left:-17px;top:50%;translate:0 -50%;border:6px solid transparent;border-left:9px solid var(--blue-2);border-right:0}
+.merge ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none}
+.merge li{padding:5px 12px;background:var(--panel);border-radius:5px;font-size:15px}
+.merge p{margin-top:14px;padding:11px;background:var(--blue);color:#fff;font-weight:600;text-align:center;border-radius:5px}
+.wire{color:var(--blue-2)}
+.wire>div{position:relative;display:grid;gap:10px;padding-bottom:28px}
+.wire span{position:absolute;left:0;bottom:2px;font-size:14px;font-weight:600;color:var(--blue)}
+.wire i,.wire em,.wire svg{display:block;background:var(--panel);border-radius:4px}
+.w1{grid-template-columns:repeat(3,1fr)}.w1 i{height:34px}
+.w2{grid-template-columns:1.5fr 1fr}.w2 svg{width:100%;height:84px;padding:8px}
+.w2 em{height:84px;background:repeating-linear-gradient(90deg,transparent 0 22px,#fff 22px 24px),repeating-linear-gradient(0deg,transparent 0 19px,#fff 19px 21px),linear-gradient(120deg,var(--pink),var(--folder) 55%,var(--blue-2))}
+.w3 i{height:9px}.w3{gap:7px}
+.tw{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:11px 18px;text-align:left;vertical-align:top}
+thead th{font-size:13px;font-weight:600;color:var(--mute)}
+tbody tr{border-top:1px solid var(--line)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.split div{padding:18px 22px;background:#fff;border:1px dashed var(--num);border-radius:8px}
+.split .yes{border:2px solid var(--blue)}
+.split dt{font-weight:700;color:var(--blue)}
+
+/* 다른 프로젝트: 요약 카드를 누르면 펼쳐진다 */
+.others{margin:64px 0 16px;font-size:22px;font-weight:800}
+.proj{background:#fff;border:1px solid var(--btn-line);border-radius:10px}
+.proj+.proj{margin-top:12px}
+summary{display:grid;grid-template-columns:156px minmax(0,1fr) 28px;gap:24px;align-items:center;padding:16px 22px 16px 16px;list-style:none;cursor:pointer;border-radius:10px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:500 28px/1 var(--ui);color:var(--blue);text-align:center;transition:rotate .25s}
+details[open]>summary::after{rotate:45deg}
+summary:hover .s-h{text-decoration:underline;text-decoration-color:var(--num);text-underline-offset:5px}
+summary>img,.s-n{width:156px;height:98px;border-radius:6px}
+summary>img{object-fit:cover;object-position:top;border:1px solid var(--line)}
+.s-n{display:grid;place-content:center;background:var(--folder);font:400 34px/1 var(--disp);color:var(--blue);text-align:center}
+.s-n small{font:600 13px/1.3 var(--ui)}
+.s-t>span{display:block}
+.s-h{font-size:19px;font-weight:700;line-height:1.4;letter-spacing:-.03em}
+.s-m{font-size:14px;color:var(--mute)}
+.s-r{margin-top:4px}
+.ing{color:#8A4B00}
+/* 펼치면 같은 그림이 본문에 크게 나오므로 작은 그림은 감춘다 */
+details[open]>summary:has(>img){grid-template-columns:minmax(0,1fr) 28px;padding-left:28px}
+details[open]>summary>img{display:none}
+.body{padding:4px 28px 34px}
+.body .spec{margin-top:8px}
+.body .nums{background:var(--panel);color:var(--ink);padding:20px 24px}
+.body .nums b{color:var(--blue)}
+.body .sec{margin-top:28px;padding-top:22px;grid-template-columns:104px minmax(0,1fr);border-color:var(--line)}
+.body .zoom{border-color:var(--btn-line)}
+.body .race,.body .flow{border-color:var(--btn-line)}
+.body>.fig{margin-top:28px;max-width:720px}
+
+/* 여러 장 자료: 한 장씩 넘겨 본다 */
+.deck{margin-top:32px;min-width:0}
+.deck-bar{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.deck-bar b{margin-right:auto}
+.deck-bar span{white-space:nowrap;font:600 14px var(--ui);color:var(--mute)}
+.deck-bar button{width:44px;height:44px;border:1px solid var(--blue);border-radius:6px;background:#fff;color:var(--blue);font:600 18px var(--ui)}
+.deck-bar button:hover{background:var(--folder)}
+.deck-bar button:disabled{opacity:.35;cursor:default;background:#fff}
+html:not(.js) .deck-bar button,html:not(.js) .deck-bar span{display:none}
+.deck ol{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;list-style:none;scrollbar-width:thin;scrollbar-color:var(--folder) transparent;padding:4px}
+.deck li{flex:0 0 100%;scroll-snap-align:start}
+.deck .zoom{background:var(--panel)}
+.deck .zoom img{height:clamp(220px,46vw,540px)}
+
+/* 강점 */
+.sub-h{margin-bottom:16px;font-size:24px;font-weight:800}
+.sts{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.st{display:flex;flex-direction:column;padding:26px}
+.st h4{font-size:20px;font-weight:700;margin-bottom:14px}
+.st dl{margin-bottom:18px}
+.st dt{font-size:13px;font-weight:700;color:var(--blue-2)}
+.st dd{margin-bottom:10px;font-size:15px}
+.st p{margin-top:auto;padding-top:14px;border-top:1px solid var(--rule);font-size:15px}
+.st p a{margin-right:12px}
+
+/* 크게 보기 */
+.lb{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:64px 70px 24px;border:0;background:#0F121C;color:#fff}
+.lb[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.lb::backdrop{background:#0F121C}
+.lb img{min-height:0;flex:0 1 auto;max-width:100%;object-fit:contain;background:#fff}
+.lb p{font-size:15px;text-align:center;max-width:60em}
+.lb button{position:absolute;width:48px;height:48px;background:#fff;color:var(--ink);font:600 18px var(--ui)}
+.lb button:focus-visible{outline-color:var(--folder)}
+.lb .x{top:10px;right:16px}.lb .pv{left:11px;top:50%}.lb .nx{right:11px;top:50%}
+
+@media (min-width:761px) and (max-width:1100px){
+  .tabs{display:grid;grid-template-columns:repeat(5,1fr)}
+  .tab{margin-right:-12px;padding:13px 22px 13px 14px;font-size:12px;letter-spacing:0}
+  .tab:last-child{margin-right:0}
+  .tab small,.tab .arr{display:none}
+}
+@media (max-width:1000px){
+  main>.hero{grid-template-columns:1fr}
+  .hero-r{height:540px;margin-top:40px}
+  .tl-wrap,.p-head,.contact,.sts{grid-template-columns:1fr}
+  .p-head{gap:18px}
+  .sec,.body .sec{grid-template-columns:1fr;gap:12px}
+}
+@media (max-width:760px){
+  .burger{display:flex}
+  .nav{position:fixed;top:64px;left:0;right:0;flex-direction:column;gap:0;padding:8px var(--pad) 18px;background:#fff;border-bottom:1px solid var(--rule);box-shadow:0 12px 24px rgba(0,0,0,.06);visibility:hidden;opacity:0;transition:opacity .25s}
+  .top.open .nav,html:not(.js) .nav{visibility:visible;opacity:1}
+  .nav a{height:auto;line-height:1;padding:16px 0;font-size:16px;border-bottom:1px solid var(--line);overflow:visible}
+  .nav a:last-child{border:0}
+  .nav a span{transform:none!important}
+  .nav a span::after{display:inline;margin-left:10px;font-size:14px;color:var(--mute);font-weight:500}
+  .tabs-wrap{padding-top:10px}
+  .tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:4px 0;padding-top:0;overflow:visible}
+  .tab{grid-column:span 2;justify-content:center;margin:0;padding:13px 4px;font-size:12px;letter-spacing:0;clip-path:none;border-radius:8px 8px 0 0}
+  .tab:nth-child(n+4){grid-column:span 3}
+  .tab small,.tab .arr{display:none}
+  .panels{border-radius:0 0 14px 14px;padding:26px 16px}
+  .panel .row,.gal,.split{grid-template-columns:1fr!important;gap:16px}
+  .row.flip>:first-child{order:0}
+  .row.narrow .fig{max-width:230px}
+  .nums{padding:20px}
+  .flow{flex-direction:column}
+  .flow li{min-height:50px}
+  .flow li+li::before{left:50%;top:-16px;translate:-50% 0;border:6px solid transparent;border-top:9px solid var(--blue-2);border-bottom:0}
+  .race li{grid-template-columns:1fr;gap:0}
+  summary{grid-template-columns:84px minmax(0,1fr) 22px;gap:14px;padding:14px}
+  summary>img,.s-n{width:84px;height:84px}
+  .s-n{font-size:22px}.s-n small{font-size:12px}
+  .s-h{font-size:17px}
+  .s-r{font-size:15px}
+  details[open]>summary:has(>img){padding-left:18px}
+  .body{padding:4px 18px 26px}
+  .evi{grid-template-columns:1fr;gap:14px}
+  .evi b{font-size:16px}
+  .lb{padding:64px 10px 80px}
+  .lb .pv,.lb .nx{top:auto;bottom:16px}
+  th,td{padding:10px 12px}
+}
+@media (max-width:600px){
+  .hero-r{height:440px;min-height:0;margin-inline:18px}
+  .fold{width:84px}.fold .ic{height:62px}
+  .display{font-size:20vw}
+  .intro-card{grid-template-columns:1fr;padding:26px 20px;gap:22px}
+  .intro-card img{width:170px}
+  .intro-card .who span{display:block;margin:4px 0 0}
+  .tl{grid-template-columns:1fr;gap:6px;padding:24px 20px}
+  .c-card .row{flex-wrap:wrap}
+  .foot{gap:12px;flex-wrap:wrap}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .reveal{opacity:1;transform:none}
+}
+@media print{.js .panel{display:block}.js .reveal{opacity:1;transform:none}.tabs-wrap,.top{position:static}}
+</style>
+</head>
+<body>
+<a class="skip" href="#work">프로젝트로 건너뛰기</a>
+
+<header class="top">
+  <a class="logo" href="#top" aria-label="SUMIN OH, 처음으로"><span class="logo-fold"></span>SUMIN OH</a>
+  <button class="burger" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav"><i></i><i></i><i></i></button>
+  <nav class="nav" id="nav" aria-label="주요 메뉴"><a href="#work"><span data-ko="프로젝트">Projects</span></a><a href="#about"><span data-ko="소개">About me</span></a><a href="#contact"><span data-ko="연락처">Contact</span></a></nav>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-l">
+    <p class="script">SUMIN OH — 2026</p>
+    <h1 class="display">Portfolio</h1>
+    <p class="lead">데이터에서 답을 찾고,<br>분석을 의사결정으로 연결하는 오수민입니다.</p>
+    <p class="purpose">금융·핀테크 데이터 분석가를 찾는 채용 담당자께, 문제를 푼 과정과 공개된 근거를 보여드리는 페이지입니다.</p>
+    <a class="select" href="#work"><i></i><i></i><i></i><i></i>View projects ↓</a>
+    <ul class="evi">
+      <li><b>서울특별시장상 특별상</b><span>서울 폭염 대시보드</span><a href="https://public.tableau.com/app/profile/.41578675/viz/__17562797259910/Main" target="_blank" rel="noopener">대시보드<span class="sr"> 새 창</span></a><a href="https://www.yna.co.kr/view/AKR20250922015300004" target="_blank" rel="noopener">수상 보도<span class="sr"> 새 창</span></a></li>
+      <li><b>SR 수요예측 연구</b><span>통계학과 학부연구생</span><a href="#c-srt">연구 과정</a></li>
+      <li><b>L.E.T. 38기 회장</b><span>부원 42명의 발표 동아리</span><a href="#c-let">운영 이야기</a></li>
+    </ul>
+  </div>
+  <div class="hero-r" id="desk">
+    <img class="cutout" src="assets/profile_cut.png" alt="오수민">
+    <a class="fold l" href="#p-forecasting" style="left:2%;top:4%;rotate:-6deg"><span class="ic"><b>01</b></span><span class="nm">Forecasting</span></a>
+    <a class="fold r" href="#p-analytics" style="right:0;top:10%;rotate:5deg"><span class="ic"><b>02</b></span><span class="nm">Data Analytics</span></a>
+    <a class="fold l" href="#p-visualization" style="left:-2%;top:38%;rotate:4deg"><span class="ic"><b>03</b></span><span class="nm">Visualization</span></a>
+    <a class="fold r" href="#p-security" style="right:5%;top:44%;rotate:-5deg"><span class="ic"><b>04</b></span><span class="nm">AI &amp; Security</span></a>
+    <a class="fold l" href="#p-leadership" style="left:6%;top:72%;rotate:-3deg"><span class="ic"><b>05</b></span><span class="nm">Leadership</span></a>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work" aria-labelledby="t-work">
+  <div class="sec-title reveal"><h2 class="h2" id="t-work">Projects</h2></div>
+
+  <div class="tabs-wrap">
+    <div class="tabs" aria-label="프로젝트 분야">
+      <a class="tab on" id="tab-forecasting" href="#p-forecasting"><small aria-hidden="true">01</small><span class="nm">Forecasting</span><span class="arr" aria-hidden="true">→</span></a>
+      <a class="tab" id="tab-analytics" href="#p-analytics"><small aria-hidden="true">02</small><span class="nm">Data Analytics</span><span class="arr" aria-hidden="true">→</span></a>
+      <a class="tab" id="tab-visualization" href="#p-visualization"><small aria-hidden="true">03</small><span class="nm">Visualization</span><span class="arr" aria-hidden="true">→</span></a>
+      <a class="tab" id="tab-security" href="#p-security"><small aria-hidden="true">04</small><span class="nm">AI &amp; Security</span><span class="arr" aria-hidden="true">→</span></a>
+      <a class="tab" id="tab-leadership" href="#p-leadership"><small aria-hidden="true">05</small><span class="nm">Leadership</span><span class="arr" aria-hidden="true">→</span></a>
+    </div>
+  </div>
+
+  <div class="panels">
+  <!-- 01 Forecasting -->
+  <div class="panel" id="p-forecasting">
+    <div class="p-head">
+      <h3><span class="nm">Forecasting</span><em>SRT 수요예측 산학협력 연구</em></h3>
+      <div><div class="role"><span>Time Series</span><span>SARIMAX</span><span>Demand Forecasting</span></div><p>코로나19로 달라진 철도 수요를 예측 모형에 담고, 그 결과를 실무자가 읽을 수 있는 화면으로 옮겼습니다.</p></div>
+    </div>
+    <article class="case" id="c-srt">
+      <p class="state">완료</p>
+      <h4>코로나19를 빼지 않고, 담아서 예측하기</h4>
+      <dl class="spec">
+        <div><dt>기간</dt><dd>2025.09–12</dd></div>
+        <div><dt>소속</dt><dd>한국외대 통계학과 연구실, 학부연구생</dd></div>
+        <div><dt>내 역할</dt><dd>예측 모델링과 화면 개선안(개인 과업)</dd></div>
+        <div><dt>도구</dt><dd>R, Python, SQL, Tableau</dd></div>
+      </dl>
+      <ul class="nums">
+        <li><b>4개</b>같은 조건에서 비교한 예측 모형</li>
+        <li><b>약 2%</b>기존 방식 대비 예측 오차 개선</li>
+        <li><b>SR 시스템 반영</b>제안한 예측 결과 시각화</li>
+      </ul>
+
+      <section class="sec"><h5>배경</h5><div>
+        <p>코로나19 이후 철도 수요의 추세와 계절 패턴이 달라졌습니다. 기존 연구는 코로나 기간을 빼고 예측했지만, 저는 <b>충격과 회복도 수요가 바뀐 과정</b>이라 모형에 담아야 한다고 판단했습니다.</p>
+      </div></section>
+
+      <section class="sec"><h5>탐색</h5><div>
+        <p>SQL로 수요 데이터를 꺼내 시계열로 정리하고, 모형을 고르기 전에 수요의 성질부터 확인했습니다.</p>
+        <div class="tw" tabindex="0" role="region" aria-label="확인한 것과 쓴 방법 표"><table>
+          <thead><tr><th scope="col">확인한 것</th><th scope="col">방법</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">흐름이 언제 바뀌었나</th><td>월별 추세, 코로나 전후와 회복 패턴 비교</td></tr>
+            <tr><th scope="row">요일마다 다른가</th><td>월별 평균 수요로 주중과 주말의 흐름 비교</td></tr>
+            <tr><th scope="row">시계열 모형을 쓸 수 있나</th><td>ADF 검정으로 정상성 확인</td></tr>
+            <tr><th scope="row">과거가 얼마나 이어지나</th><td>ACF·PACF로 자기상관과 계절성 진단, AIC로 후보 비교</td></tr>
+          </tbody></table></div>
+      </div></section>
+
+      <section class="sec"><h5>모델링</h5><div>
+        <div class="row">
+          <div><h6>네 가지 방법으로 구현</h6><p>통계 모형은 R로, LSTM과 LightGBM은 Python으로 만들었습니다. SARIMAX에는 코로나 충격기와 회복기를 나타내는 변수를 넣었습니다.</p></div>
+          <figure class="dia"><ol class="race">
+            <li><b>SARIMA</b>추세와 계절성을 담은 기준 모형</li>
+            <li><b>SARIMAX</b>코로나19 충격과 회복을 변수로 반영</li>
+            <li><b>ARIMA-LSTM</b>남은 오차를 딥러닝으로 보정</li>
+            <li><b>LightGBM</b>시계열 특성을 학습하는 머신러닝</li>
+          </ol><figcaption>직접 구현한 네 모형(개념 도식)</figcaption></figure>
+        </div>
+        <div class="row">
+          <div><h6>통계 모형이 놓친 부분은 딥러닝으로</h6><p>ARIMA 예측과 실제값의 차이를 LSTM이 학습해 최종 예측을 보정하게 했습니다.</p></div>
+          <figure class="dia"><ol class="flow"><li>ARIMA 예측</li><li>실제값과의 차이</li><li>LSTM이 차이를 학습</li><li>보정한 예측</li></ol><figcaption>ARIMA-LSTM이 예측을 보정하는 순서(개념 도식)</figcaption></figure>
+        </div>
+      </div></section>
+
+      <section class="sec"><h5>검증</h5><div>
+        <p>단순하고 안정적인 기존 방식을 유지하자는 의견이 있었습니다. 복잡하다고 더 좋은 모형은 아니므로, <b>모든 모형을 같은 학습·검증 구간</b>에서 돌려 비교표를 만들었습니다.</p>
+        <div class="tw" tabindex="0" role="region" aria-label="지표별 비교 결과 표"><table>
+          <thead><tr><th scope="col">지표</th><th scope="col">무엇을 보나</th><th scope="col">가장 좋았던 모형</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">MAPE</th><td>실제 수요에 견준 오차의 비율</td><td>SARIMAX</td></tr>
+            <tr><th scope="row">RMSE</th><td>크게 빗나간 예측에 더 큰 벌점</td><td>ARIMA-LSTM</td></tr>
+          </tbody></table></div>
+        <p>해석하기 쉽고 실무에 쓰기 좋은 <b>SARIMAX를 최종 대안</b>으로 골랐습니다. 이 비교표로 연구실 선배를 설득해 새로운 분석 방향에 합의했습니다.</p>
+      </div></section>
+
+      <section class="sec"><h5>결과</h5><div>
+        <p>연구 결과를 SR 실무진에게 발표했습니다. 무엇이 실제로 쓰였고 무엇이 아닌지는 나눠서 적습니다.</p>
+        <dl class="split">
+          <div class="yes"><dt>반영됨</dt><dd>수요예측 결과의 <b>시각화</b>가 수익관리시스템에 반영됐습니다.</dd></div>
+          <div><dt>반영되지 않음</dt><dd>예측 <b>모형 자체</b>가 시스템에 배포된 것은 아닙니다.</dd></div>
+        </dl>
+        <div class="row">
+          <div><h6>표를 읽는 화면에서, 판단을 돕는 화면으로</h6><p>기존 화면은 표가 중심이라 어디서 이상이 생겼는지 찾기 어려웠습니다. 요약 지표로 알아차리고, 그래프로 좁히고, 표로 확인하는 순서를 제안했습니다. 예시는 실제 업무 구조를 본뜬 가상 데이터로 만들었습니다.</p></div>
+          <figure class="dia">
+            <div class="wire" role="img" aria-label="위에는 요약 지표 세 칸, 가운데에는 추이 그래프와 히트맵, 아래에는 상세 표가 놓인 화면 구조">
+              <div class="w1"><i></i><i></i><i></i><span>1. 요약 지표</span></div>
+              <div class="w2"><svg viewBox="0 0 120 50" preserveAspectRatio="none" aria-hidden="true"><path d="M2 38 20 28 38 33 56 16 74 24 96 10 118 18" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><em></em><span>2. 추이와 분포</span></div>
+              <div class="w3"><i></i><i></i><i></i><span>3. 상세 표</span></div>
+            </div><figcaption>제안한 화면의 정보 순서(개념 도식, 실제 화면 아님)</figcaption>
+          </figure>
+        </div>
+      </div></section>
+
+      <section class="sec"><h5>돌아보며</h5><div>
+        <ul class="cols">
+          <li><b>배운 것</b>새 방법을 제안하는 것만으로는 설득할 수 없습니다. 같은 조건에서 비교한 결과가 합의의 바탕이 됐습니다.</li>
+          <li><b>아쉬운 것</b>노선, 시간대, 역별로 나눈 예측과 실제 운영에 얼마나 도움이 됐는지까지는 확인하지 못했습니다.</li>
+        </ul>
+        <p class="note">연구 데이터와 내부 화면은 비공개라 실제 그래프 대신 직접 그린 개념 도식으로 설명했습니다.</p>
+      </div></section>
+    </article>
+  </div>
+
+  <!-- 02 Data Analytics -->
+  <div class="panel" id="p-analytics">
+    <div class="p-head">
+      <h3><span class="nm">Data Analytics</span><em>흩어진 데이터를 정리해 다음 행동까지 제안</em></h3>
+      <div><div class="role"><span>Python</span><span>SQL</span><span>Business Analytics</span></div><p>기업 협업, 금융 데이터, 공모전에서 한 다섯 가지 분석입니다. 프로젝트마다 문제와 역할, 쓰임을 따로 정리했습니다.</p></div>
+    </div>
+    <article class="case" id="c-cat">
+      <p class="state">완료</p>
+      <h4>독립출판사의 감을 데이터로 확인하다: 새벽고양이 협업</h4>
+      <dl class="spec">
+        <div><dt>발표</dt><dd>2026.01, BOAZ 컨퍼런스</dd></div>
+        <div><dt>팀</dt><dd>북적북적, 4명(기업 협업)</dd></div>
+        <div><dt>내 역할</dt><dd>데이터 통합 설계, 새고서림 현황·고객 화면 주도</dd></div>
+        <div><dt>도구</dt><dd>Python, Tableau, Figma</dd></div>
+      </dl>
+      <ul class="nums">
+        <li><b>9종</b>하나로 합친 운영 데이터</li>
+        <li><b>7개</b>팀이 만든 대시보드</li>
+        <li><b>14–19시</b>방문 구매가 활발한 시간</li>
+      </ul>
+
+      <section class="sec"><h5>배경</h5><div>
+        <p>독립출판사 새벽고양이와 독립서점 새고서림은 콘텐츠가 강점입니다. 하지만 쌓인 운영 데이터는 쓰이지 않아, 누구에게 무엇을 언제 팔지 감으로 정하고 있었습니다.</p>
+      </div></section>
+
+      <section class="sec"><h5>과정</h5><div>
+        <div class="row">
+          <div><h6>기준이 다른 데이터를 잇기</h6><p>출처마다 이름과 단위가 달랐습니다. 날짜, 도서, 고객을 기준으로 이어 붙일 규칙을 정하고, 합친 값이 원본과 맞는지 확인했습니다.</p></div>
+          <figure class="dia"><div class="merge"><ul><li>POS 매출</li><li>스마트스토어 주문</li><li>정산</li><li>도서정보</li><li>입고</li><li>모임·행사</li><li>방명록</li><li>인스타그램</li><li>웹 수집 자료</li></ul><p>날짜 · 도서 · 고객 기준으로 통합</p></div><figcaption>하나로 합친 운영 데이터 9종</figcaption></figure>
+        </div>
+        <div class="stack">
+          <h6>누가 다시 올 손님인지 나누기</h6><p>스마트스토어 고객을 최근성, 빈도, 금액(RFM)으로 나눴습니다. 가장 큰 무리는 한동안 사지 않은 고객이었습니다.</p>
+          <figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 구매 점수 요약, 고객 세그먼트 분포, 고객 구매 유형을 보여주는 화면"><img src="assets/img/saebyeok-rfm.webp" width="1800" height="545" loading="lazy" alt="구매 점수 요약, 고객 세그먼트 분포, 고객 구매 유형을 보여주는 화면"></button><figcaption>내가 주도해 만든 고객 분석 화면. 어떤 고객이 많은지 먼저 보고 구매 유형으로 내려갑니다. 수치는 ##으로 가렸습니다.</figcaption></figure>
+        </div>
+      </div></section>
+
+      <section class="sec"><h5>결과와 쓰임</h5><div>
+        <ul class="cols">
+          <li><b>재구매부터</b>새 손님을 찾기 전에, 뜸해진 손님을 다시 부르는 전략을 제안했습니다.</li>
+          <li><b>오후에 집중</b>방문 구매가 몰리는 오후 2–7시를 운영을 집중할 시간대로 제안했습니다.</li>
+        </ul>
+        <div class="gal" style="grid-template-columns:1.25fr 1.26fr">
+          <figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 새고서림의 키워드와 방문자 유형을 보여주는 화면"><img src="assets/img/saebyeok-store.webp" width="1400" height="1124" loading="lazy" alt="새고서림의 키워드와 방문자 유형을 보여주는 화면"></button><figcaption>팀 화면: 방문자가 새고서림을 어떤 공간으로 느끼는지 키워드로 확인</figcaption></figure>
+          <figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 전국 독립서점 지도와 서점별 점수를 보여주는 화면"><img src="assets/img/saebyeok-map.webp" width="1400" height="1110" loading="lazy" alt="전국 독립서점 지도와 서점별 점수를 보여주는 화면"></button><figcaption>팀 화면: 새로 입점할 만한 전국 독립서점 찾기</figcaption></figure>
+        </div>
+      </div></section>
+
+      <section class="sec"><h5>발표</h5><div>
+        <div class="gal" style="grid-template-columns:1.85fr 0.85fr">
+          <figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 무대 화면 옆 연단에서 발표하는 오수민"><img src="assets/img/boaz-talk.webp" width="1300" height="702" loading="lazy" alt="무대 화면 옆 연단에서 발표하는 오수민"></button><figcaption>BOAZ 컨퍼런스에서 새벽고양이와 함께한 과정을 발표하는 모습</figcaption></figure>
+          <figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 경영지원 대시보드 포스터 앞에서 꽃다발을 든 오수민"><img src="assets/img/sumin-boaz.webp" width="1100" height="1291" loading="lazy" alt="경영지원 대시보드 포스터 앞에서 꽃다발을 든 오수민"></button><figcaption>프로젝트 포스터 앞에서</figcaption></figure>
+        </div>
+        <p class="note">매출과 개별 고객이 나오는 화면은 싣지 않았습니다.</p>
+      </div></section>
+    </article>
+
+    <h4 class="others">다른 분석 프로젝트</h4>
+    <details class="proj" id="c-credit"><summary>
+      <img src="assets/img/credit-s-cover.webp" alt="" loading="lazy" width="1500" height="844">
+      <span class="s-t"><span class="s-h" role="heading" aria-level="5">신용평가 머신러닝 모델링</span><span class="s-m">개인 프로젝트 · 완료</span><span class="s-r">연체 위험을 예측하고, 등급과 승인 기준까지 정했습니다.</span></span></summary>
+      <div class="body">
+        <dl class="spec">
+          <div><dt>데이터</dt><dd>Kaggle 공개 신용이력 15만 명</dd></div>
+          <div><dt>내 역할</dt><dd>데이터 선정부터 운영안까지 전 과정</dd></div>
+          <div><dt>도구</dt><dd>Python, LightGBM, XGBoost, SHAP</dd></div>
+        </dl>
+        <ul class="nums"><li><b>0.867</b>가장 높은 AUC(XGBoost)</li><li><b>55배</b>A등급과 E등급의 부도율 차이</li><li><b>1.65%</b>70% 승인 시 부도율(전체 6.68%)</li></ul>
+        <section class="sec"><h6>문제</h6><div><p>금융회사는 연체를 잘 맞혀야 하고, 거절한 이유도 고객에게 설명해야 합니다. 정확도와 설명 사이에서 고를 근거가 필요했습니다.</p></div></section>
+        <section class="sec"><h6>과정</h6><div>
+          <div class="row"><p>후보 변수 10개 중 예측력이 있는 7개를 골라 점수표를 직접 구현했습니다. 그다음 LightGBM, XGBoost와 <b>같은 데이터로 비교</b>했습니다. 차이는 AUC 0.013이었습니다.</p><figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 세 신용평가 모델의 성능 지표를 나란히 비교한 막대그래프"><img src="assets/img/credit-compare.webp" width="1500" height="844" loading="lazy" alt="세 신용평가 모델의 성능 지표를 나란히 비교한 막대그래프"></button><figcaption>세 모델을 세 지표로 비교. 막대 높이가 거의 같습니다.</figcaption></figure></div>
+          <div class="row"><p>점수를 다섯 등급으로 나누자 A등급 부도율은 0.44%, E등급은 24.49%였습니다. 위험한 고객이 뒤 등급에 뚜렷하게 모였습니다.</p><figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: A등급에서 E등급으로 갈수록 높아지는 부도율 그래프"><img src="assets/img/credit-grade.webp" width="1500" height="844" loading="lazy" alt="A등급에서 E등급으로 갈수록 높아지는 부도율 그래프"></button><figcaption>등급이 내려갈수록 커지는 부도율</figcaption></figure></div>
+          <div class="row"><p>몇 명까지 승인할지도 시험했습니다. 70%를 승인하면 승인 고객의 부도율이 1.65%라 균형점 후보로 제안했습니다.</p><figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 승인율이 높아질수록 부도율이 커지는 선그래프"><img src="assets/img/credit-cutoff.webp" width="1500" height="844" loading="lazy" alt="승인율이 높아질수록 부도율이 커지는 선그래프"></button><figcaption>승인율 90%를 넘으면 부도율이 가파르게 오릅니다.</figcaption></figure></div>
+        </div></section>
+        <section class="sec"><h6>결론</h6><div><p><b>설명하기 쉬운 점수표로 기본 심사</b>를 하고, XGBoost는 위험이 큰 D·E등급을 한 번 더 살피는 데 쓰자고 제안했습니다. 안정성은 실제 신규 신청자가 아닌 공개 데이터로 확인한 것이라, 운영하려면 다시 점검해야 합니다.</p></div></section>
+        <div class="deck" role="group" aria-label="신용평가 발표 자료"><div class="deck-bar"><b>신용평가 발표 자료</b><span class="n" aria-live="polite">1 / 8</span><button type="button" data-d="-1" aria-label="이전 장">←</button><button type="button" data-d="1" aria-label="다음 장">→</button></div>
+          <ol tabindex="0" aria-label="신용평가 발표 자료, 좌우 화살표로 넘기기">
+            <li><figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 신용평가 발표 자료: 표지"><img src="assets/img/credit-s-cover.webp" width="1500" height="844" loading="lazy" alt="신용평가 발표 자료: 표지"></button><figcaption>표지</figcaption></figure></li>
+            <li><figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 신용평가 발표 자료: 분석 순서 다섯 단계"><img src="assets/img/credit-s-flow.webp" width="1500" height="844" loading="lazy" alt="신용평가 발표 자료: 분석 순서 다섯 단계"></button><figcaption>분석 순서 다섯 단계</figcaption></figure></li>
+            <li><figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 신용평가 발표 자료: 데이터의 문제와 처리 방법"><img src="assets/img/credit-s-data.webp" width="1500" height="844" loading="lazy" alt="신용평가 발표 자료: 데이터의 문제와 처리 방법"></button><figcaption>데이터의 문제와 처리 방법</figcaption></figure></li>
+            <li><figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 신용평가 발표 자료: 예측력으로 변수 고르기"><img src="assets/img/credit-s-iv.webp" width="1500" height="844" loading="lazy" alt="신용평가 발표 자료: 예측력으로 변수 고르기"></button><figcaption>예측력으로 변수 고르기</figcaption></figure></li>
+            <li><figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 신용평가 발표 자료: 점수표가 점수를 주는 방식"><img src="assets/img/credit-s-score.webp" width="1500" height="844" loading="lazy" alt="신용평가 발표 자료: 점수표가 점수를 주는 방식"></button><figcaption>점수표가 점수를 주는 방식</figcaption></figure></li>
+            <li><figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 신용평가 발표 자료: XGBoost가 본 중요한 변수"><img src="assets/img/credit-s-shap.webp" width="1456" height="819" loading="lazy" alt="신용평가 발표 자료: XGBoost가 본 중요한 변수"></button><figcaption>XGBoost가 본 중요한 변수</figcaption></figure></li>
+            <li><figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 신용평가 발표 자료: 두 집단의 점수 분포 비교"><img src="assets/img/credit-s-psi.webp" width="1500" height="844" loading="lazy" alt="신용평가 발표 자료: 두 집단의 점수 분포 비교"></button><figcaption>두 집단의 점수 분포 비교</figcaption></figure></li>
+            <li><figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 신용평가 발표 자료: 두 모델의 역할 제안"><img src="assets/img/credit-s-plan.webp" width="1500" height="844" loading="lazy" alt="신용평가 발표 자료: 두 모델의 역할 제안"></button><figcaption>두 모델의 역할 제안</figcaption></figure></li>
+          </ol></div>
+        <p class="links"><a href="https://www.kaggle.com/c/GiveMeSomeCredit" target="_blank" rel="noopener">사용한 공개 데이터<span class="sr"> 새 창</span></a></p>
+      </div></details>
+
+    <details class="proj" id="c-fin"><summary>
+      <span class="s-n" aria-hidden="true">12<small>tables</small></span>
+      <span class="s-t"><span class="s-h" role="heading" aria-level="5">가상 금융거래 DB 분석</span><span class="s-m">SQL · <b class="ing">진행 중</b></span><span class="s-r">거래를 자주 할수록 투자성과가 좋은지 데이터로 확인하고 있습니다.</span></span></summary>
+      <div class="body">
+        <dl class="spec">
+          <div><dt>데이터</dt><dd>12개 테이블, 체결 기록 150만 건 이상(가상)</dd></div>
+          <div><dt>하는 일</dt><dd>정합성 검증, 관계 분석</dd></div>
+          <div><dt>상태</dt><dd>분석 중이며 결론은 아직 없습니다.</dd></div>
+        </dl>
+        <section class="sec"><h6>질문</h6><div><p>거래 빈도와 투자성과는 어떤 관계가 있을까?</p></div></section>
+        <section class="sec"><h6>과정</h6><div>
+          <div class="row"><p>고객, 계좌, 주문, 체결을 잇기 전에 <b>빠지거나 두 번 세어진 기록</b>이 없는지부터 확인합니다.</p>
+          <figure class="dia"><ol class="flow"><li>고객</li><li>계좌</li><li>주문</li><li>체결</li></ol><figcaption>SQL로 이어 보는 순서(개념 도식)</figcaption></figure></div>
+        </div></section>
+        <p class="note">공개할 수 있는 결과 화면은 아직 없습니다.</p>
+      </div></details>
+
+    <details class="proj" id="c-npp"><summary>
+      <img src="assets/img/npp-1-home.webp" alt="" loading="lazy" width="1400" height="734">
+      <span class="s-t"><span class="s-h" role="heading" aria-level="5">OurNPP: 원전이 멈추면 생활비는 얼마나 오를까</span><span class="s-m">2024.09–10 · 3명 · 완료</span><span class="s-r">전기요금 예측을 일곱 가지 생활비로 풀어 보여준 웹 서비스입니다.</span></span></summary>
+      <div class="body">
+        <dl class="spec">
+          <div><dt>형태</dt><dd>한국원자력환경공단 공공데이터 공모전</dd></div>
+          <div><dt>내 역할</dt><dd>수집·전처리, 전기요금 예측 모델, 웹 디자인 총괄(참여도 40%)</dd></div>
+          <div><dt>도구</dt><dd>Python, scikit-learn, Framer</dd></div>
+        </dl>
+        <section class="sec"><h6>문제</h6><div><p>원전의 경제 효과는 뉴스의 큰 숫자로만 들립니다. <b>내 전기요금과 장바구니</b>로 바꿔 보여주기로 했습니다.</p></div></section>
+        <section class="sec"><h6>과정</h6><div>
+          <div class="row"><div><h6>1. 전기요금 예측</h6><p>원전이 멈춘 자리를 화력발전이 채운다고 가정했습니다. 발전원별 거래량과 단가로 다중회귀 모델을 만들어, 지금 내는 요금을 넣으면 오를 요금을 알려줍니다.</p></div><figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 청구 전기세 25000을 입력해 예측 전기세와 절감 전기세를 조회한 화면"><img src="assets/img/npp-2-bill.webp" width="972" height="872" loading="lazy" alt="청구 전기세 25000을 입력해 예측 전기세와 절감 전기세를 조회한 화면"></button><figcaption>25,000원을 넣으면 예측 요금 36,112원, 차이 11,112원이 나옵니다.</figcaption></figure></div>
+          <div class="row"><div><h6>2. 생활비로 풀기</h6><p>제품 원가에서 전기요금이 차지하는 비율을 구해, 식료품·의류·전자기기·화장품·외식·의료·교육 일곱 분야의 가격 변화로 이었습니다.</p></div><figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 식료품, 의류 등 일곱 분야를 고르는 메뉴 화면"><img src="assets/img/npp-3-menu.webp" width="1300" height="804" loading="lazy" alt="식료품, 의류 등 일곱 분야를 고르는 메뉴 화면"></button><figcaption>궁금한 분야를 고르는 화면</figcaption></figure></div>
+        </div></section>
+        <section class="sec"><h6>배운 것</h6><div><p>모델의 정확도는 데이터를 정제하고 합치는 단계에서 갈렸습니다. 사용자 의견을 받아 화면을 고치며, 이해하기 쉬운 표현도 결과의 일부라는 것을 배웠습니다.</p></div></section>
+        <div class="deck" role="group" aria-label="OurNPP 서비스 화면"><div class="deck-bar"><b>OurNPP 서비스 화면</b><span class="n" aria-live="polite">1 / 6</span><button type="button" data-d="-1" aria-label="이전 장">←</button><button type="button" data-d="1" aria-label="다음 장">→</button></div>
+          <ol tabindex="0" aria-label="OurNPP 서비스 화면, 좌우 화살표로 넘기기">
+            <li><figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: OurNPP 서비스 화면: 첫 화면"><img src="assets/img/npp-1-home.webp" width="1400" height="734" loading="lazy" alt="OurNPP 서비스 화면: 첫 화면"></button><figcaption>첫 화면</figcaption></figure></li>
+            <li><figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: OurNPP 서비스 화면: 식료품: 아낀 비용과 줄어든 탄소를 나무 수로"><img src="assets/img/npp-4-food.webp" width="1400" height="959" loading="lazy" alt="OurNPP 서비스 화면: 식료품: 아낀 비용과 줄어든 탄소를 나무 수로"></button><figcaption>식료품: 아낀 비용과 줄어든 탄소를 나무 수로</figcaption></figure></li>
+            <li><figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: OurNPP 서비스 화면: 전자기기: 수출 품목별 절감 비용"><img src="assets/img/npp-4-device.webp" width="1400" height="954" loading="lazy" alt="OurNPP 서비스 화면: 전자기기: 수출 품목별 절감 비용"></button><figcaption>전자기기: 수출 품목별 절감 비용</figcaption></figure></li>
+            <li><figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: OurNPP 서비스 화면: 오해를 푸는 퀴즈"><img src="assets/img/npp-6-quiz.webp" width="1100" height="744" loading="lazy" alt="OurNPP 서비스 화면: 오해를 푸는 퀴즈"></button><figcaption>오해를 푸는 퀴즈</figcaption></figure></li>
+            <li><figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: OurNPP 서비스 화면: 발전원별 비용 비교 설명"><img src="assets/img/npp-5-cost.webp" width="1400" height="951" loading="lazy" alt="OurNPP 서비스 화면: 발전원별 비용 비교 설명"></button><figcaption>발전원별 비용 비교 설명</figcaption></figure></li>
+            <li><figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: OurNPP 서비스 화면: 주변 지역 방사능 수치 설명"><img src="assets/img/npp-7-safe.webp" width="1400" height="968" loading="lazy" alt="OurNPP 서비스 화면: 주변 지역 방사능 수치 설명"></button><figcaption>주변 지역 방사능 수치 설명</figcaption></figure></li>
+          </ol></div>
+        <p class="links"><a href="https://unlimited-successes-263179.framer.app/" target="_blank" rel="noopener">OurNPP 웹페이지<span class="sr"> 새 창</span></a></p>
+      </div></details>
+
+    <details class="proj" id="c-kovo"><summary>
+      <img src="assets/img/kovo-rank.webp" alt="" loading="lazy" width="808" height="375">
+      <span class="s-t"><span class="s-h" role="heading" aria-level="5">여자 프로배구 순위 예측</span><span class="s-m">2024 · 5명, 팀 리더 · 완료</span><span class="s-r">승률과 순위가 어긋나는 이유를 찾아 예측 대상을 바꿨습니다.</span></span></summary>
+      <div class="body">
+        <dl class="spec">
+          <div><dt>데이터</dt><dd>한국배구연맹 일곱 시즌 기록</dd></div>
+          <div><dt>내 역할</dt><dd>팀 리더. 수집, 전처리, 모델링, 발표(참여도 80%)</dd></div>
+          <div><dt>도구</dt><dd>Python, selenium, scikit-learn</dd></div>
+        </dl>
+        <section class="sec"><h6>문제</h6><div><p>5세트까지 가면 이긴 팀도 승점 3점을 다 받지 못합니다. 그래서 많이 이긴 팀의 순위가 낮은 일이 생깁니다.</p></div></section>
+        <section class="sec"><h6>과정</h6><div>
+          <div class="row"><p>먼저 순위와 상관이 큰 기록만 골라 순위를 바로 예측했습니다. 기준을 0.6과 0.7로 나눈 두 모델 중 0.7 쪽이 더 잘 맞았고, 현대건설이 1위로 나왔습니다.</p><figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 여자 배구 현재 순위와 예측 순위를 비교한 표"><img src="assets/img/kovo-rank.webp" width="808" height="375" loading="lazy" alt="여자 배구 현재 순위와 예측 순위를 비교한 표"></button><figcaption>2024년 12월 순위와 예측한 최종 순위</figcaption></figure></div>
+          <div class="row"><p>그다음 승점 규칙을 반영해 순위가 아닌 <b>경기당 기대 승점</b>을 예측했습니다. 이번에는 흥국생명이 1위였습니다.</p><figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 팀별 기대 승점 그래프와 예측 최종 승점 표"><img src="assets/img/kovo-points.webp" width="1400" height="787" loading="lazy" alt="팀별 기대 승점 그래프와 예측 최종 승점 표"></button><figcaption>기대 승점에 경기 수를 곱해 구한 최종 승점</figcaption></figure></div>
+        </div></section>
+        <section class="sec"><h6>배운 것</h6><div><p>무엇을 예측하느냐에 따라 답이 달라집니다. 2024년 12월 11일까지의 기록으로 한 예측입니다.</p></div></section>
+        <div class="deck" role="group" aria-label="배구 순위 예측 발표 자료"><div class="deck-bar"><b>배구 순위 예측 발표 자료</b><span class="n" aria-live="polite">1 / 6</span><button type="button" data-d="-1" aria-label="이전 장">←</button><button type="button" data-d="1" aria-label="다음 장">→</button></div>
+          <ol tabindex="0" aria-label="배구 순위 예측 발표 자료, 좌우 화살표로 넘기기">
+            <li><figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 배구 순위 예측 발표 자료: 표지(팀원 이름은 지웠습니다)"><img src="assets/img/kovo-cover.webp" width="1400" height="787" loading="lazy" alt="배구 순위 예측 발표 자료: 표지(팀원 이름은 지웠습니다)"></button><figcaption>표지(팀원 이름은 지웠습니다)</figcaption></figure></li>
+            <li><figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 배구 순위 예측 발표 자료: 시즌마다 크게 바뀌는 순위"><img src="assets/img/kovo-trend.webp" width="1400" height="787" loading="lazy" alt="배구 순위 예측 발표 자료: 시즌마다 크게 바뀌는 순위"></button><figcaption>시즌마다 크게 바뀌는 순위</figcaption></figure></li>
+            <li><figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 배구 순위 예측 발표 자료: 상관계수로 고른 변수"><img src="assets/img/kovo-vars.webp" width="1400" height="787" loading="lazy" alt="배구 순위 예측 발표 자료: 상관계수로 고른 변수"></button><figcaption>상관계수로 고른 변수</figcaption></figure></li>
+            <li><figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 배구 순위 예측 발표 자료: 두 모델의 성능 비교"><img src="assets/img/kovo-compare.webp" width="1400" height="787" loading="lazy" alt="배구 순위 예측 발표 자료: 두 모델의 성능 비교"></button><figcaption>두 모델의 성능 비교</figcaption></figure></li>
+            <li><figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 배구 순위 예측 발표 자료: 기대 승점으로 바꾼 이유"><img src="assets/img/kovo-idea.webp" width="1400" height="787" loading="lazy" alt="배구 순위 예측 발표 자료: 기대 승점으로 바꾼 이유"></button><figcaption>기대 승점으로 바꾼 이유</figcaption></figure></li>
+            <li><figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 배구 순위 예측 발표 자료: 7개 팀 체제 이후 데이터만 쓴 이유"><img src="assets/img/kovo-seven.webp" width="1400" height="787" loading="lazy" alt="배구 순위 예측 발표 자료: 7개 팀 체제 이후 데이터만 쓴 이유"></button><figcaption>7개 팀 체제 이후 데이터만 쓴 이유</figcaption></figure></li>
+          </ol></div>
+      </div></details>
+  </div>
+
+  <!-- 03 Visualization -->
+  <div class="panel" id="p-visualization">
+    <div class="p-head">
+      <h3><span class="nm">Visualization</span><em>읽는 순서까지 설계한 대시보드</em></h3>
+      <div><div class="role"><span>Tableau</span><span>Figma</span><span>Dashboard</span></div><p>서울 폭염 대시보드로 서울특별시장상 특별상을 받았습니다. 맛집, 독서, 청소년 도박을 다룬 작업도 함께 실었습니다.</p></div>
+    </div>
+    <article class="case" id="c-heat">
+      <p class="state">완료 · 서울특별시장상 특별상</p>
+      <h4>지금 서울시는: 데이터로 읽는 폭염</h4>
+      <figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 표지와 세로형 화면들로 구성된 서울 폭염 대시보드 전체 모습"><img src="assets/img/heat-overview.webp" width="1816" height="879" loading="lazy" alt="표지와 세로형 화면들로 구성된 서울 폭염 대시보드 전체 모습"></button><figcaption>팀이 만든 다섯 화면. 지금의 더위, 2100년의 기후, 피할 곳, 보호할 사람, 함께할 행동으로 이어집니다.</figcaption></figure>
+      <dl class="spec">
+        <div><dt>기간</dt><dd>2025.07–09</dd></div>
+        <div><dt>팀</dt><dd>더위사냥, 5명</dd></div>
+        <div><dt>내 역할</dt><dd>2100년 화면 전담, 기후 데이터 전처리</dd></div>
+        <div><dt>도구</dt><dd>Tableau, Figma</dd></div>
+      </dl>
+      <ul class="nums">
+        <li><b>25종</b>함께 쓴 공공데이터</li>
+        <li><b>19개 → 5장</b>차트를 이야기 순서로 정리</li>
+        <li><b>3일 → 1일</b>팀의 자료 탐색 시간</li>
+      </ul>
+
+      <section class="sec"><h5>배경</h5><div>
+        <p>폭염은 시민의 일상적인 위험이 됐지만 정보는 여러 기관에 흩어져 있었습니다. 지금 얼마나 위험하고 앞으로 어떻게 되는지, <b>한 번에 읽히는 이야기</b>가 필요했습니다.</p>
+      </div></section>
+
+      <section class="sec"><h5>내가 만든 화면</h5><div>
+        <div class="row">
+          <div><h6>두 개의 2100년을 나란히</h6><p>탄소를 줄인 미래(SSP1-2.6)와 그러지 못한 미래(SSP5-8.5)를 한 화면에서 비교합니다. 파랑은 저탄소, 빨강은 고탄소로 정해 어느 쪽인지 바로 알 수 있게 했습니다.</p></div>
+          <figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 2100년 서울의 예상 최고 기온과 평균 기온을 시나리오별로 보여주는 화면"><img src="assets/img/heat-2100.webp" width="1284" height="637" loading="lazy" alt="2100년 서울의 예상 최고 기온과 평균 기온을 시나리오별로 보여주는 화면"></button><figcaption>예상 최고 기온과 평균 기온을 두 시나리오로 비교</figcaption></figure>
+        </div>
+        <div class="row flip">
+          <div><h6>기온을 생활로 바꾸기</h6><p>몇 도가 오른다는 말은 멀게 느껴집니다. 계절이 며칠씩 남는지, 우리 구의 폭염일이 얼마나 느는지로 풀었습니다.</p></div>
+          <figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 계절 길이 변화와 구별 연평균 기온, 폭염·열대야 일수를 보여주는 화면"><img src="assets/img/heat-2100-detail.webp" width="1311" height="640" loading="lazy" alt="계절 길이 변화와 구별 연평균 기온, 폭염·열대야 일수를 보여주는 화면"></button><figcaption>계절 길이, 구별 연평균 기온, 폭염·열대야 일수</figcaption></figure>
+        </div>
+      </div></section>
+
+      <section class="sec"><h5>화면 뒤의 일</h5><div>
+        <ul class="cols">
+          <li><b>전처리</b>가로로 긴 기후 자료를 분석할 수 있는 형태로 바꾸고 결측치, 단위, 행정구 이름을 통일했습니다.</li>
+          <li><b>검증</b>구별 폭염 시간, 열대야 일수 같은 지표가 원본과 맞는지 확인했습니다.</li>
+          <li><b>흐름</b>지금, 미래, 대응, 보호, 참여로 이어지는 순서를 제안했습니다.</li>
+        </ul>
+      </div></section>
+
+      <section class="sec"><h5>팀의 다른 화면</h5><div>
+        <div class="deck" role="group" aria-label="서울 폭염 대시보드의 다른 화면"><div class="deck-bar"><b>서울 폭염 대시보드의 다른 화면</b><span class="n" aria-live="polite">1 / 4</span><button type="button" data-d="-1" aria-label="이전 장">←</button><button type="button" data-d="1" aria-label="다음 장">→</button></div>
+          <ol tabindex="0" aria-label="서울 폭염 대시보드의 다른 화면, 좌우 화살표로 넘기기">
+            <li><figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 서울 폭염 대시보드의 다른 화면: 지금: 폭염 시간과 특보 달력"><img src="assets/img/heat-now.webp" width="1314" height="655" loading="lazy" alt="서울 폭염 대시보드의 다른 화면: 지금: 폭염 시간과 특보 달력"></button><figcaption>지금: 폭염 시간과 특보 달력</figcaption></figure></li>
+            <li><figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 서울 폭염 대시보드의 다른 화면: 대응: 가까운 무더위쉼터 찾기"><img src="assets/img/heat-shelter.webp" width="1272" height="645" loading="lazy" alt="서울 폭염 대시보드의 다른 화면: 대응: 가까운 무더위쉼터 찾기"></button><figcaption>대응: 가까운 무더위쉼터 찾기</figcaption></figure></li>
+            <li><figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 서울 폭염 대시보드의 다른 화면: 보호: 온열질환과 취약계층"><img src="assets/img/heat-care.webp" width="1283" height="655" loading="lazy" alt="서울 폭염 대시보드의 다른 화면: 보호: 온열질환과 취약계층"></button><figcaption>보호: 온열질환과 취약계층</figcaption></figure></li>
+            <li><figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 서울 폭염 대시보드의 다른 화면: 참여: 해피수 나눔 참여소 찾기"><img src="assets/img/heat-join.webp" width="1260" height="648" loading="lazy" alt="서울 폭염 대시보드의 다른 화면: 참여: 해피수 나눔 참여소 찾기"></button><figcaption>참여: 해피수 나눔 참여소 찾기</figcaption></figure></li>
+          </ol></div>
+      </div></section>
+
+      <section class="sec"><h5>수상과 근거</h5><div>
+        <div class="gal" style="grid-template-columns:1.33fr 0.71fr">
+          <figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 시상식 무대에서 특별상 상패를 들고 선 더위사냥 팀 다섯 명"><img src="assets/img/award-team.webp" width="1500" height="1125" loading="lazy" alt="시상식 무대에서 특별상 상패를 들고 선 더위사냥 팀 다섯 명"></button><figcaption>2025 서울 데이터 허브 시각화 경진대회 시상식, 2025년 9월 19일</figcaption></figure>
+          <figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 서울특별시장 특별상 상장"><img src="assets/img/seoul-award.webp" width="1050" height="1478" loading="lazy" alt="서울특별시장 특별상 상장"></button><figcaption>서울특별시장 특별상 상장. 팀원 이름과 번호는 가렸습니다.</figcaption></figure>
+        </div>
+        <p class="links"><a href="https://public.tableau.com/app/profile/.41578675/viz/__17562797259910/Main" target="_blank" rel="noopener">대시보드 직접 보기<span class="sr"> 새 창</span></a><a href="https://www.yna.co.kr/view/AKR20250922015300004" target="_blank" rel="noopener">연합뉴스 수상 보도<span class="sr"> 새 창</span></a></p>
+      </div></section>
+    </article>
+
+    <h4 class="others">다른 시각화 프로젝트</h4>
+    <details class="proj" id="c-food"><summary>
+      <img src="assets/img/gangnam-types.webp" alt="" loading="lazy" width="1200" height="655">
+      <span class="s-t"><span class="s-h" role="heading" aria-level="5">방문 목적으로 고르는 강남역 맛집</span><span class="s-m">2024.12–2025.04 · BOAZ 팀 · 완료</span><span class="s-r">평점 대신 누구와 가는지로 식당을 고르게 했습니다.</span></span></summary>
+      <div class="body">
+        <dl class="spec">
+          <div><dt>데이터</dt><dd>강남역 1km 안 음식점과 리뷰</dd></div>
+          <div><dt>내 역할</dt><dd>전처리 단독 담당, 수집 구조와 키워드 분석 설계, 대시보드 제작</dd></div>
+          <div><dt>도구</dt><dd>Python, KoBERT, Tableau</dd></div>
+        </dl>
+        <section class="sec"><h6>문제</h6><div><p>강남역에는 식당도 리뷰도 너무 많습니다. 평점이 비슷한 식당 사이에서 <b>지금 내 상황에 맞는 곳</b>을 고르기 어려웠습니다.</p></div></section>
+        <section class="sec"><h6>과정</h6><div>
+          <div class="row"><p>식당마다 고유 번호로 정보, 메뉴, 리뷰를 모으는 구조를 만들었습니다. 의미 없는 말을 걸러 대표 키워드를 뽑고, KoBERT와 KMeans로 묶었을 때 유형이 가장 뚜렷했습니다.</p><figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 군집 방법 세 가지와 군집 결과 산점도, 유형 이름을 붙이는 코드"><img src="assets/img/gangnam-cluster.webp" width="1500" height="692" loading="lazy" alt="군집 방법 세 가지와 군집 결과 산점도, 유형 이름을 붙이는 코드"></button><figcaption>세 방법 중 TF-IDF, KoBERT, K-means를 이어 쓴 첫 번째를 골랐습니다.</figcaption></figure></div>
+          <div class="row"><p>첫 화면에서 가족·단체, 데이트, 친구, 혼밥 중 하나를 고르면 지도가 열립니다. 식당을 누르면 영업시간과 대표 메뉴가 바로 나옵니다.</p><figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 강남역 주변 식당 지도와 선택한 식당의 영업시간, 메뉴 정보"><img src="assets/img/gangnam-map.webp" width="1145" height="615" loading="lazy" alt="강남역 주변 식당 지도와 선택한 식당의 영업시간, 메뉴 정보"></button><figcaption>유형을 고른 뒤 보는 지도와 식당 상세 정보</figcaption></figure></div>
+        </div></section>
+        <section class="sec"><h6>돌아보며</h6><div><p>리뷰가 적은 식당은 유형을 정확히 나누기 어려웠습니다. 음식 종류 필터를 더하면 더 쓸모 있을 것입니다.</p></div></section>
+        <figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 가족과 단체, 데이트, 친구, 혼밥 네 유형을 고르는 첫 화면"><img src="assets/img/gangnam-types.webp" width="1200" height="655" loading="lazy" alt="가족과 단체, 데이트, 친구, 혼밥 네 유형을 고르는 첫 화면"></button><figcaption>방문 목적을 고르는 첫 화면</figcaption></figure>
+        <p class="links"><a href="https://public.tableau.com/app/profile/boaz.visualization/viz/_17444315102110/Title" target="_blank" rel="noopener">맛집 대시보드<span class="sr"> 새 창</span></a></p>
+      </div></details>
+
+    <details class="proj" id="c-read"><summary>
+      <img src="assets/img/reading-cover.webp" alt="" loading="lazy" width="1183" height="790">
+      <span class="s-t"><span class="s-h" role="heading" aria-level="5">청소년 독서 흥미 증진 대시보드</span><span class="s-m">2025.02–03 · BOAZ 팀 · 완료</span><span class="s-r">영상, 주간 계획, 가까운 도서관으로 책에 다가가게 했습니다.</span></span></summary>
+      <div class="body">
+        <dl class="spec">
+          <div><dt>데이터</dt><dd>독서 실태조사, 인기 대출도서, 북튜브 영상 75개</dd></div>
+          <div><dt>내 역할</dt><dd>데이터 수집과 전처리, 대시보드 제작</dd></div>
+          <div><dt>도구</dt><dd>Python, R, Gephi, Tableau, Mapbox</dd></div>
+        </dl>
+        <section class="sec"><h6>문제</h6><div><p>청소년의 독서율은 94%인데 성인이 되면 49%로 떨어집니다. 시간 부족과 디지털 콘텐츠가 이유였습니다. 그래서 <b>익숙한 영상에서 시작하는 독서</b>를 기획했습니다.</p></div></section>
+        <section class="sec"><h6>과정</h6><div>
+          <p>북튜브 영상에서 뽑은 키워드의 연결을 그리자 점이 너무 많아 아무것도 읽을 수 없었습니다. 그래서 팀은 연결이 많은 핵심 키워드만 남기고 무리별로 색을 나눴습니다.</p>
+          <div class="gal" style="grid-template-columns:1.18fr 1.18fr">
+            <figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 검은 사각형처럼 뭉친 네트워크 그래프"><img src="assets/img/reading-net-before.webp" width="1200" height="1015" loading="lazy" alt="검은 사각형처럼 뭉친 네트워크 그래프"></button><figcaption>처음: 모든 키워드를 그려 읽을 수 없는 상태</figcaption></figure>
+            <figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 색으로 무리를 나눈 키워드 네트워크 그래프"><img src="assets/img/reading-net-after.webp" width="1200" height="1021" loading="lazy" alt="색으로 무리를 나눈 키워드 네트워크 그래프"></button><figcaption>고친 뒤: 핵심 키워드와 연결만 남긴 상태</figcaption></figure>
+          </div>
+        </div></section>
+        <section class="sec"><h6>결과</h6><div>
+          <div class="deck" role="group" aria-label="독서 대시보드 화면"><div class="deck-bar"><b>독서 대시보드 화면</b><span class="n" aria-live="polite">1 / 4</span><button type="button" data-d="-1" aria-label="이전 장">←</button><button type="button" data-d="1" aria-label="다음 장">→</button></div>
+          <ol tabindex="0" aria-label="독서 대시보드 화면, 좌우 화살표로 넘기기">
+            <li><figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 독서 대시보드 화면: 네 갈래로 들어가는 첫 화면"><img src="assets/img/reading-cover.webp" width="1183" height="790" loading="lazy" alt="독서 대시보드 화면: 네 갈래로 들어가는 첫 화면"></button><figcaption>네 갈래로 들어가는 첫 화면</figcaption></figure></li>
+            <li><figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 독서 대시보드 화면: 북튜브로 책 추천 받기"><img src="assets/img/reading-booktube.webp" width="1170" height="711" loading="lazy" alt="독서 대시보드 화면: 북튜브로 책 추천 받기"></button><figcaption>북튜브로 책 추천 받기</figcaption></figure></li>
+            <li><figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 독서 대시보드 화면: 요일별 독서 계획 세우기"><img src="assets/img/reading-plan.webp" width="1185" height="787" loading="lazy" alt="독서 대시보드 화면: 요일별 독서 계획 세우기"></button><figcaption>요일별 독서 계획 세우기</figcaption></figure></li>
+            <li><figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 독서 대시보드 화면: 학교에서 가까운 도서관 찾기"><img src="assets/img/reading-library.webp" width="1200" height="795" loading="lazy" alt="독서 대시보드 화면: 학교에서 가까운 도서관 찾기"></button><figcaption>학교에서 가까운 도서관 찾기</figcaption></figure></li>
+          </ol></div>
+        </div></section>
+      </div></details>
+
+    <details class="proj" id="c-gamble"><summary>
+      <img src="assets/img/gamble-now.webp" alt="" loading="lazy" width="1300" height="848">
+      <span class="s-t"><span class="s-h" role="heading" aria-level="5">청소년 도박, 왜 개인의 일탈로만 보는가</span><span class="s-m">2025 · KOSSDA 데이터 공모전 · BOAZ 팀 · 완료</span><span class="s-r">개인이 아닌 환경의 문제라는 것을 그래프로 보였습니다.</span></span></summary>
+      <div class="body">
+        <dl class="spec">
+          <div><dt>내 역할</dt><dd>전처리 총괄, 모든 그래프 제작, 이야기 흐름 기획</dd></div>
+          <div><dt>제안</dt><dd>예방 교육과 플랫폼 정책 등 네 가지</dd></div>
+        </dl>
+        <ul class="nums"><li><b>16.1세</b>첫 도박 경험(4년 전 17.3세)</li><li><b>52.8%</b>도박 홍보물을 본 청소년</li><li><b>약 절반</b>친구의 권유로 시작</li></ul>
+        <section class="sec"><h6>과정</h6><div>
+          <div class="row"><p><b>점점 빨라진다.</b> 첫 경험 나이가 내려가는 흐름을 맨 앞에 두어 왜 지금 문제인지부터 보였습니다.</p><figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 첫 도박 경험 연령 추이와 도박 현황을 보여주는 그래프 모음"><img src="assets/img/gamble-now.webp" width="1300" height="848" loading="lazy" alt="첫 도박 경험 연령 추이와 도박 현황을 보여주는 그래프 모음"></button><figcaption>첫 도박 나이의 변화와 도박 동기</figcaption></figure></div>
+          <div class="row"><p><b>화면 속에서 시작된다.</b> 홍보물을 본 매체와 그 뒤의 행동을 이어 그리고, 온라인과 오프라인 참여를 겹쳐 비교했습니다.</p><figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 도박 홍보 노출 경로 흐름도와 유형별 참여율 그래프"><img src="assets/img/gamble-online.webp" width="1287" height="786" loading="lazy" alt="도박 홍보 노출 경로 흐름도와 유형별 참여율 그래프"></button><figcaption>홍보물을 본 경로와 온·오프라인 참여 비교</figcaption></figure></div>
+          <div class="row"><p><b>친구가 데려온다.</b> 유입 경로에서 친구 소개가 가장 길게 나타났습니다. 개인의 의지만으로 막기 어렵다는 근거입니다.</p><figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 청소년 도박 유입 경로와 권유 경험 그래프"><img src="assets/img/gamble-friend.webp" width="1257" height="901" loading="lazy" alt="청소년 도박 유입 경로와 권유 경험 그래프"></button><figcaption>유입 경로와 도박을 권유한 이유</figcaption></figure></div>
+          <div class="row"><p><b>돈이 먼저라는 생각.</b> 청소년의 95.87%가 돈이 중요하다고 답했습니다. 도박을 하는 이유도 상황별로 비교했습니다.</p><figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 돈의 중요성 인식과 구분별 도박 이유를 보여주는 그래프"><img src="assets/img/gamble-value.webp" width="1285" height="758" loading="lazy" alt="돈의 중요성 인식과 구분별 도박 이유를 보여주는 그래프"></button><figcaption>돈에 대한 인식과 상황별 도박 이유</figcaption></figure></div>
+        </div></section>
+      </div></details>
+  </div>
+
+  <!-- 04 AI & Security -->
+  <div class="panel" id="p-security">
+    <div class="p-head">
+      <h3><span class="nm">AI &amp; Security</span><em>AI로 일을 줄이고, 보안으로 넓히는 중</em></h3>
+      <div><div class="role"><span>MCP</span><span>Linux</span><span>Zero Trust</span></div><p>끝낸 일과 배우는 중인 일을 나눠 적었습니다. SKT ALEPH 과정에서 하는 두 가지는 아직 결과를 말할 단계가 아닙니다.</p></div>
+    </div>
+    <article class="case" id="c-mcp">
+      <p class="state">완료</p>
+      <h4>Claude와 MCP로 Figma 차트 배치 자동화</h4>
+      <ul class="nums">
+        <li><b>19개</b>배치를 자동화한 차트</li>
+        <li><b>3일 이상 → 하루</b>예상한 수작업과 실제 걸린 시간</li>
+      </ul>
+      <section class="sec"><h5>문제</h5><div><p>차트 19개를 Figma 화면에 하나씩 옮겨 맞추는 일이 남아 있었습니다. 손으로 하면 3일이 넘게 걸릴 것으로 예상했습니다.</p></div></section>
+      <section class="sec"><h5>행동</h5><div>
+        <p>AI가 다른 프로그램을 직접 다룰 수 있게 잇는 방식인 MCP로 Claude와 Figma를 연결하고, 반복되는 배치 작업을 맡겼습니다.</p>
+        <figure class="dia"><ol class="flow"><li>차트 19개</li><li>Claude</li><li>MCP로 Figma에 연결</li><li>화면에 배치</li></ol><figcaption>자동화한 작업의 흐름(개념 도식)</figcaption></figure>
+      </div></section>
+      <section class="sec"><h5>결과</h5><div><p>하루 만에 배치를 마쳤고, <b>남은 시간은 화면의 완성도</b>를 높이는 데 썼습니다.</p></div></section>
+    </article>
+
+    <h4 class="others">실습과 진행 중인 프로젝트</h4>
+    <details class="proj" id="c-hack"><summary>
+      <img src="assets/img/hack-k2.webp" alt="" loading="lazy" width="967" height="601">
+      <span class="s-t"><span class="s-h" role="heading" aria-level="5">해킹한 사람은 둘일까, 셋일까</span><span class="s-m">개인 실습 · Python · 완료</span><span class="s-r">접속 기록 334건을 묶어 공격자 수를 추정했습니다.</span></span></summary>
+      <div class="body">
+        <dl class="spec">
+          <div><dt>데이터</dt><dd>실습용 가상 사건의 접속 기록 334건</dd></div>
+          <div><dt>단서</dt><dd>해커들의 공격 횟수는 거의 같다</dd></div>
+          <div><dt>도구</dt><dd>Python, scikit-learn, seaborn</dd></div>
+        </dl>
+        <section class="sec"><h6>과정</h6><div>
+          <div class="row"><p><b>믿을 수 없는 정보부터 뺐습니다.</b> 접속 위치는 VPN으로 바꿀 수 있어 제외했습니다. 남은 정보의 관계를 보니 타이핑 속도와 무단 접근한 페이지 수가 강하게 이어져 있었습니다.</p><figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 접속 기록 변수들의 상관계수 히트맵"><img src="assets/img/hack-corr.webp" width="870" height="850" loading="lazy" alt="접속 기록 변수들의 상관계수 히트맵"></button><figcaption>타이핑 속도와 페이지 수의 상관계수는 -0.97</figcaption></figure></div>
+          <div class="row"><p><b>그림에서 두 무리가 보였습니다.</b> 거의 모든 조합에서 점이 두 덩어리로 갈렸습니다.</p><figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 여러 변수의 산점도가 두 무리로 나뉘어 있는 그림"><img src="assets/img/hack-pair.webp" width="1600" height="1659" loading="lazy" alt="여러 변수의 산점도가 두 무리로 나뉘어 있는 그림"></button><figcaption>변수끼리 짝지어 그린 산점도</figcaption></figure></div>
+          <p><b>셋과 둘을 모두 시험했습니다.</b> 셋으로 나누면 한 무리가 억지로 쪼개지고 공격 횟수도 달랐습니다. 둘로 나누자 167건씩 정확히 같았습니다.</p>
+          <div class="gal" style="grid-template-columns:1.63fr 1.61fr"><figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 세 군집으로 나눈 산점도"><img src="assets/img/hack-k3.webp" width="973" height="598" loading="lazy" alt="세 군집으로 나눈 산점도"></button><figcaption>셋으로 나눈 결과: 왼쪽 무리 안에 두 색이 섞입니다.</figcaption></figure><figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 두 군집으로 나눈 산점도"><img src="assets/img/hack-k2.webp" width="967" height="601" loading="lazy" alt="두 군집으로 나눈 산점도"></button><figcaption>둘로 나눈 결과: 깨끗하게 갈립니다.</figcaption></figure></div>
+        </div></section>
+        <section class="sec"><h6>결론</h6><div><p>단서에 맞는 답은 <b>해커 두 명</b>이었습니다. 다음에는 해킹 도구(Kali Linux) 사용 여부로도 나눠 보려 합니다.</p></div></section>
+      </div></details>
+
+    <details class="proj" id="c-linux"><summary>
+      <span class="s-n" aria-hidden="true">LAB<small>Linux</small></span>
+      <span class="s-t"><span class="s-h" role="heading" aria-level="5">Linux·Docker 인프라 실습</span><span class="s-m">SKT ALEPH · <b class="ing">진행 중</b></span><span class="s-r">서버를 직접 띄우고, 안 될 때 원인을 찾는 연습을 합니다.</span></span></summary>
+      <div class="body">
+        <section class="sec"><h6>하는 일</h6><div>
+          <p>Linux에서 Docker 컨테이너를 만들고 Nginx와 Apache 웹 서버를 구성합니다. 네트워크가 막히거나 서비스가 실행되지 않으면 원인을 찾아 해결합니다.</p>
+          <figure class="dia"><ol class="flow"><li>Linux</li><li>Docker 컨테이너</li><li>Nginx·Apache</li><li>접속 확인과 오류 해결</li></ol><figcaption>실습하는 순서(개념 도식)</figcaption></figure>
+        </div></section>
+        <section class="sec"><h6>왜 배우나</h6><div><p>분석을 넘어 데이터가 놓이는 시스템 인프라까지 이해를 넓히기 위해서입니다.</p></div></section>
+      </div></details>
+
+    <details class="proj" id="c-null"><summary>
+      <span class="s-n" aria-hidden="true">ZERO<small>trust</small></span>
+      <span class="s-t"><span class="s-h" role="heading" aria-level="5">Nulltrust 보안관제 캡스톤</span><span class="s-m">SKT ALEPH · <b class="ing">진행 중</b></span><span class="s-r">Zero Trust와 보안관제 자동화를 잇는 방법을 찾고 있습니다.</span></span></summary>
+      <div class="body">
+        <section class="sec"><h6>주제</h6><div><p>Zero Trust는 안쪽 사용자도 기본으로 믿지 않고 매번 확인하는 보안 원칙입니다. 이 원칙을 보안관제 자동화와 연결하는 방안을 공부하고 있습니다.</p></div></section>
+        <section class="sec"><h6>지금</h6><div><p>학습하며 진행하는 중이라 공개할 수 있는 결과는 아직 없습니다.</p></div></section>
+      </div></details>
+  </div>
+
+  <!-- 05 Leadership -->
+  <div class="panel" id="p-leadership">
+    <div class="p-head">
+      <h3><span class="nm">Leadership</span><em>함께 일하는 환경을 만드는 리더십</em></h3>
+      <div><div class="role"><span>Leadership</span><span>Communication</span><span>Collaboration</span></div><p>발표 동아리 회장, 기숙사 남사생장, 교육 활동에서 사람의 사정을 듣고 일이 되게 만든 경험입니다.</p></div>
+    </div>
+    <article class="case" id="c-let">
+      <p class="state">2026.03–12</p>
+      <h4>L.E.T. Speech Club 38기 회장</h4>
+      <figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: SPEAKERS 제2회 현수막을 들고 찍은 단체 사진"><img src="assets/img/speakers2-group.webp" width="1500" height="844" loading="lazy" alt="SPEAKERS 제2회 현수막을 들고 찍은 단체 사진"></button><figcaption>세 동아리가 함께 연 SPEAKERS 제2회. 저는 홍보 TF 팀장이었습니다(2026년 11월 14일).</figcaption></figure>
+      <dl class="spec">
+        <div><dt>활동</dt><dd>대학생 발표연합동아리</dd></div>
+        <div><dt>내 역할</dt><dd>37기 부원에서 38기 회장으로</dd></div>
+        <div><dt>맡은 일</dt><dd>모집, 정규 세션, 대외 협력, 행사 총괄</dd></div>
+      </dl>
+      <ul class="nums">
+        <li><b>42명</b>강남과 회기, 두 지역의 부원</li>
+        <li><b>9개 팀</b>총괄한 컨퍼런스의 발표팀</li>
+        <li><b>우수상</b>부원 때 받은 SPEAKERS 제1회 상</li>
+      </ul>
+
+      <section class="sec"><h5>운영</h5><div>
+        <div class="row">
+          <div><h6>책임을 묻기 전에 이유를 듣기</h6><p>신입 모집을 앞두고 학습부의 커리큘럼 준비가 자꾸 늦어졌습니다. 학습부장과 일대일로 이야기해 일정과 업무가 한쪽에 몰린 사정을 듣고, <b>일을 나눠서 할 수 있게</b> 했습니다.</p></div>
+          <figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: L.E.T. Speech Club 현수막을 펼치고 찍은 단체 사진"><img src="assets/img/let-group.webp" width="579" height="319" loading="lazy" alt="L.E.T. Speech Club 현수막을 펼치고 찍은 단체 사진"></button><figcaption>L.E.T. 정규 활동 단체 사진</figcaption></figure>
+        </div>
+      </div></section>
+      <section class="sec"><h5>대외 협력</h5><div>
+        <div class="row narrow">
+          <figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 푸른 바탕에 '선'이라고 적힌 SPEAKERS 제2회 포스터"><img src="assets/img/speakers2-poster.webp" width="391" height="384" loading="lazy" alt="푸른 바탕에 '선'이라고 적힌 SPEAKERS 제2회 포스터"></button><figcaption>SPEAKERS 제2회 포스터</figcaption></figure>
+          <div><h6>부탁보다 얻을 것을 먼저 보여주기</h6><p>홍보 TF 팀장으로 협찬 제안서를 쓰고 심사위원을 섭외했습니다. 도와 달라고만 하면 대화가 이어지지 않았습니다. 상대가 얻을 <b>홍보 효과를 먼저</b> 보여줘야 했습니다.</p></div>
+        </div>
+      </div></section>
+      <section class="sec"><h5>행사 총괄</h5><div>
+        <div class="row narrow">
+          <figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 하늘과 한강 풍경 위에 '시선'이라고 적힌 포스터"><img src="assets/img/let-conference-poster.webp" width="447" height="634" loading="lazy" alt="하늘과 한강 풍경 위에 '시선'이라고 적힌 포스터"></button><figcaption>38기 컨퍼런스 '시선' 포스터, 2026년 11월 28일</figcaption></figure>
+          <div><h6>주제부터 사회까지</h6><p>컨퍼런스의 주제와 평가 기준을 정하고, 장소 대관과 심사위원 섭외, 대본 작성까지 맡았습니다. 당일에는 공동 사회를 봤습니다.</p></div>
+        </div>
+        <div class="row">
+          <div><h6>무대를 밖으로</h6><p>정규 세션 말고도 한강공원에서 자유 주제로 말하는 게릴라 스피치, 다른 동아리와의 교류 세션, 모의면접을 기획했습니다.</p></div>
+          <figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 한강 다리 아래 무대에서 마이크를 들고 발표하는 오수민"><img src="assets/img/let-hangang.webp" width="1400" height="840" loading="lazy" alt="한강 다리 아래 무대에서 마이크를 들고 발표하는 오수민"></button><figcaption>한강공원에서 열린 게릴라 스피치</figcaption></figure>
+        </div>
+      </div></section>
+      <section class="sec"><h5>돌아보며</h5><div><p>리더의 일은 지시보다 <b>각자가 맡은 일을 할 수 있는 환경</b>을 만드는 것이라고 배웠습니다.</p>
+        <p class="links"><a href="#c-speakers">SPEAKERS 제1회 우수상 이야기</a></p></div></section>
+    </article>
+
+    <h4 class="others">다른 활동</h4>
+    <details class="proj" id="c-dorm"><summary>
+      <img src="assets/img/dorm-cardnews.webp" alt="" loading="lazy" width="1500" height="734">
+      <span class="s-t"><span class="s-h" role="heading" aria-level="5">기숙사 식당을 바꾼 남사생장</span><span class="s-m">2022.03–11 · 한국외대 글로벌캠퍼스</span><span class="s-r">학생, 학교, 운영사가 모두 받아들일 개선안을 만들었습니다.</span></span></summary>
+      <div class="body">
+        <section class="sec"><h6>문제</h6><div><p>식당 이용자가 줄어 적자가 나고, 메뉴 품질이 떨어져 이용자가 다시 줄어드는 악순환이 있었습니다.</p></div></section>
+        <section class="sec"><h6>행동</h6><div><p>모니터링단을 꾸려 의견을 모으고, 학교와 운영사, 조리팀장을 만나 <b>비용과 인력 안에서 가능한 안</b>을 협의했습니다.</p>
+          <figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 기숙사 식당 모니터링단 모집과 식당 개편을 알리는 카드뉴스"><img src="assets/img/dorm-cardnews.webp" width="1500" height="734" loading="lazy" alt="기숙사 식당 모니터링단 모집과 식당 개편을 알리는 카드뉴스"></button><figcaption>당시 배포한 카드뉴스. 왼쪽은 모니터링단 모집, 오른쪽은 식당 개편 안내입니다.</figcaption></figure></div></section>
+        <section class="sec"><h6>결과</h6><div><p>샐러드바, 수요일 셰프 코너, 라면 코너 개선이 실제로 운영됐습니다. 이후 자체 조사에서 만족한다는 응답은 <b>94%였습니다.</b></p></div></section>
+        <section class="sec"><h6>함께한 행사</h6><div><div class="gal" style="grid-template-columns:1.00fr 1.00fr 1.00fr">
+          <figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 2022 월드컵 단체 응원 안내 이미지"><img src="assets/img/dorm-worldcup.webp" width="594" height="594" loading="lazy" alt="2022 월드컵 단체 응원 안내 이미지"></button><figcaption>2022 월드컵 단체 응원. 몬스터 에너지와 협업했습니다.</figcaption></figure>
+          <figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: PHOTO DORM 사진전 안내 이미지"><img src="assets/img/dorm-photo.webp" width="700" height="700" loading="lazy" alt="PHOTO DORM 사진전 안내 이미지"></button><figcaption>PHOTO DORM. 학생들이 찍은 기숙사 풍경을 모았습니다.</figcaption></figure>
+          <figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 산책 MATE 안내 이미지"><img src="assets/img/dorm-walk.webp" width="595" height="594" loading="lazy" alt="산책 MATE 안내 이미지"></button><figcaption>산책 MATE. 산책 짝을 잇고 디저트39 커피를 나눴습니다.</figcaption></figure>
+        </div></div></section>
+      </div></details>
+
+    <details class="proj" id="c-speakers"><summary>
+      <img src="assets/img/speakers-stage.webp" alt="" loading="lazy" width="460" height="416">
+      <span class="s-t"><span class="s-h" role="heading" aria-level="5">SPEAKERS 제1회 우수상</span><span class="s-m">2026.05.09 · 대학생 연합 프레젠테이션 대회</span><span class="s-r">추상적인 '나다움'을 색의 삼원색으로 설명했습니다.</span></span></summary>
+      <div class="body"><div class="row">
+        <div><p>'나다움'은 사람마다 떠올리는 것이 다릅니다. 모두가 아는 색의 삼원색에 빗대어 제 이야기를 풀었습니다.</p><p>많은 정보를 전하는 것보다 <b>듣는 사람이 기억할 한마디</b>를 남기는 것이 발표라고 배웠습니다.</p></div>
+        <figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 무대 화면 옆에서 마이크를 들고 발표하는 오수민"><img src="assets/img/speakers-stage.webp" width="460" height="416" loading="lazy" alt="무대 화면 옆에서 마이크를 들고 발표하는 오수민"></button><figcaption>'나다움'을 발표하는 모습</figcaption></figure>
+      </div></div></details>
+
+    <details class="proj" id="c-boaz"><summary>
+      <img src="assets/img/boaz-team.webp" alt="" loading="lazy" width="1300" height="939">
+      <span class="s-t"><span class="s-h" role="heading" aria-level="5">BOAZ 24기와 데이터 학회 활동</span><span class="s-m">2024.09–2026.06 · BOAZ, BDA, BDAI</span><span class="s-r">함께 배우고, 배운 사람들이 다시 만나는 자리를 만들었습니다.</span></span></summary>
+      <div class="body">
+        <section class="sec"><h6>BOAZ 24기</h6><div><p>빅데이터 연합동아리 시각화 부문에서 2025년 1월부터 1년간 정규와 심화 과정을 마쳤습니다. 새벽고양이, 맛집, 독서, 도박 프로젝트를 여기서 했습니다.</p>
+          <div class="gal" style="grid-template-columns:1.38fr 2.08fr"><figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: BOAZ 컨퍼런스 현수막 앞에서 팀원들과 찍은 사진"><img src="assets/img/boaz-team.webp" width="1300" height="939" loading="lazy" alt="BOAZ 컨퍼런스 현수막 앞에서 팀원들과 찍은 사진"></button><figcaption>제23회 BOAZ 컨퍼런스에서 북적북적 팀과</figcaption></figure><figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 여러 종류의 그래프와 지도, 대시보드를 모은 이미지"><img src="assets/img/boaz-charts.webp" width="625" height="300" loading="lazy" alt="여러 종류의 그래프와 지도, 대시보드를 모은 이미지"></button><figcaption>정규 과정에서 연습한 그래프 모음</figcaption></figure></div></div></section>
+        <section class="sec"><h6>Re-connect</h6><div><p>수료생과 현업자를 잇는 네트워킹 행사를 기획했습니다. 프로그램을 짜고 참가자를 모집해 안내했습니다.</p>
+          <div class="gal" style="grid-template-columns:0.71fr 1.35fr"><figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: Re-connect 행사의 소개와 시간표가 적힌 포스터"><img src="assets/img/boaz-reconnect.webp" width="447" height="634" loading="lazy" alt="Re-connect 행사의 소개와 시간표가 적힌 포스터"></button><figcaption>행사 소개와 시간표를 담은 포스터</figcaption></figure><figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: Re-connect 행사 참가자들의 단체 사진"><img src="assets/img/reconnect-group.webp" width="521" height="387" loading="lazy" alt="Re-connect 행사 참가자들의 단체 사진"></button><figcaption>시범 행사를 마치고</figcaption></figure></div></div></section>
+        <section class="sec"><h6>BDA 9기</h6><div><p>2024.09–2025.03. 데이터 분석 모델링반 1조 조장으로 일정을 맞추고 복습을 이끌었습니다.</p></div></section>
+        <section class="sec"><h6>BDAI 12기</h6><div><p>2026.03–06. SQL로 지점별 매출 순위를 계산하고 고객을 나누는 실습을 했습니다.</p></div></section>
+      </div></details>
+
+    <details class="proj" id="c-teach"><summary>
+      <span class="s-n" aria-hidden="true">TEACH<small>&amp; care</small></span>
+      <span class="s-t"><span class="s-h" role="heading" aria-level="5">가르치고 상담한 경험</span><span class="s-m">2024.09–2025.08 · 보조강사, 교육봉사, 금융 상담</span><span class="s-r">상대가 막힌 곳을 먼저 찾고 설명을 바꿨습니다.</span></span></summary>
+      <div class="body">
+        <section class="sec"><h6>시계열분석 보조강사</h6><div><p>2025.07.01–04, 통계청 통계인재개발원. R로 SARIMA 모형을 실습하는 자료와 코드를 만들고, 교육생의 오류를 함께 풀었습니다. 이때 다시 공부한 내용이 <a href="#c-srt">SRT 수요예측 연구</a>의 바탕이 됐습니다.</p></div></section>
+        <section class="sec"><h6>현대해상 글샘 교육봉사</h6><div><p>2024.09–12, 주 2회 모두 52시간. 이주 배경 아동에게 한국어와 읽기를 가르쳤습니다. 아이마다 막히는 부분을 기록해 다음 수업의 자료와 질문을 바꿨습니다.</p></div></section>
+        <section class="sec"><h6>금융 상담</h6><div><p>2025.07–08, 한화생명금융서비스 FP 과정. 사회초년생의 돈을 쓸 시점에 맞춰 나누고, 보장이 겹친 보험을 찾아 비교해 설명했습니다.</p></div></section>
+        <p class="note">교육봉사 사진은 아이들의 얼굴과 신원을 지키기 위해 싣지 않았습니다.</p>
+      </div></details>
+  </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" aria-labelledby="t-about">
+  <div class="sec-title reveal"><h2 class="h2" id="t-about">About me</h2></div>
+  <div class="about">
+    <div class="card intro-card reveal">
+      <img src="assets/profile.webp" alt="오수민 프로필 사진" loading="lazy">
+      <div>
+        <h3 class="who">오수민 <span>SUMIN OH</span></h3>
+        <p>통계학을 전공하며 데이터를 기반으로 문제를 정의하고 분석 결과를 실질적인 의사결정으로 연결하는 역량을 쌓아왔습니다. SRT 수요예측 산학협력 연구와 기업협업 데이터 분석, 데이터 시각화 프로젝트를 통해 데이터 전처리부터 모델링, 시각화, 결과 전달까지 경험했습니다. 현재는 SKT ALEPH 과정을 통해 AI 기반 정보보안과 시스템 인프라에 대한 이해를 넓히고 있습니다. 금융·핀테크 분야에서 데이터와 기술을 활용해 고객과 비즈니스의 문제를 해결하는 데이터 분석가로 성장하고자 합니다.</p>
+      </div>
+    </div>
+    <div>
+      <h3 class="sub-h">일하는 방식 세 가지</h3>
+      <div class="sts">
+        <article class="card st reveal"><h4>같은 조건에서 비교해 정합니다</h4>
+          <dl><dt>상황</dt><dd>신용평가 모델은 연체를 잘 맞히면서 거절한 이유도 설명해야 했습니다.</dd>
+          <dt>행동</dt><dd>점수표, LightGBM, XGBoost를 같은 데이터와 세 지표로 비교했습니다.</dd>
+          <dt>결과</dt><dd>차이가 AUC 0.013뿐이라, 설명하기 쉬운 점수표를 기본 심사에 쓰자고 제안했습니다.</dd></dl>
+          <p><a href="#c-credit">비교 그래프</a><a href="https://www.kaggle.com/c/GiveMeSomeCredit" target="_blank" rel="noopener">공개 데이터<span class="sr"> 새 창</span></a></p></article>
+        <article class="card st reveal"><h4>복잡한 정보를 읽히게 만듭니다</h4>
+          <dl><dt>상황</dt><dd>폭염 정보가 여러 기관에 흩어져 시민이 한눈에 보기 어려웠습니다.</dd>
+          <dt>행동</dt><dd>두 가지 2100년을 나란히 비교하는 화면을 전담하고, 전체 이야기 순서를 제안했습니다.</dd>
+          <dt>결과</dt><dd>팀이 만든 대시보드로 서울특별시장상 특별상을 받았습니다.</dd></dl>
+          <p><a href="https://public.tableau.com/app/profile/.41578675/viz/__17562797259910/Main" target="_blank" rel="noopener">공개 대시보드<span class="sr"> 새 창</span></a><a href="https://www.yna.co.kr/view/AKR20250922015300004" target="_blank" rel="noopener">연합뉴스<span class="sr"> 새 창</span></a></p></article>
+        <article class="card st reveal"><h4>모두가 받아들일 답을 찾습니다</h4>
+          <dl><dt>상황</dt><dd>기숙사 식당이 적자와 품질 저하의 악순환에 빠져 있었습니다.</dd>
+          <dt>행동</dt><dd>모니터링단의 의견을 모아 학교, 운영사와 가능한 안을 협의했습니다.</dd>
+          <dt>결과</dt><dd>샐러드바 등이 실제로 운영됐고, 자체 조사의 만족 응답은 94%였습니다.</dd></dl>
+          <p><a href="#c-dorm">당시 카드뉴스와 과정</a></p></article>
+      </div>
+    </div>
+  </div>
+
+  <div class="tl-wrap">
+    <div class="card reveal">
+      <div class="tl"><div class="when">2026 — NOW</div><div><h3>SKT ALEPH</h3>
+        <ul><li>AI 기반 정보보안 교육</li><li>Linux·Docker 실습, 보안관제 캡스톤(진행 중)</li></ul><a class="go" href="#p-security">View work<span class="sr">: AI &amp; Security</span> →</a></div></div>
+      <div class="tl"><div class="when">2026.03 — NOW</div><div><h3>L.E.T. Speech Club</h3>
+        <ul><li>37기 부원, 38기 회장</li><li>정규 세션, 교류행사, 컨퍼런스 총괄</li></ul><a class="go" href="#c-let">View work<span class="sr">: L.E.T. 회장</span> →</a></div></div>
+      <div class="tl"><div class="when">2025.09 — 2025.12</div><div><h3>한국외대 통계학과 연구실</h3>
+        <ul><li>SR 산학협력 학부연구생</li><li>수요예측 모형 비교와 결과 발표</li></ul><a class="go" href="#c-srt">View work<span class="sr">: SRT 수요예측</span> →</a></div></div>
+      <div class="tl"><div class="when">2025.07 — 2025.09</div><div><h3>서울 데이터 허브 시각화 경진대회</h3>
+        <ul><li>2100년 기후 화면 전담</li><li>서울특별시장상 특별상</li></ul><a class="go" href="#c-heat">View work<span class="sr">: 서울 폭염</span> →</a></div></div>
+      <div class="tl"><div class="when">2025.01 — 2026.01</div><div><h3>BOAZ 24기</h3>
+        <ul><li>빅데이터 연합동아리 시각화 부문</li></ul><a class="go" href="#c-boaz">View work<span class="sr">: BOAZ</span> →</a></div></div>
+      <div class="tl"><div class="when">2021.03 — 2027.02</div><div><h3>한국외국어대학교 통계학과</h3>
+        <ul><li>글로벌캠퍼스, 졸업 예정</li></ul></div></div>
+    </div>
+    <div class="lists">
+      <div class="card reveal"><h3 class="mini-h">Skills</h3><div class="tags"><span>Python</span><span>Pandas</span><span>R</span><span>SQL</span><span>Tableau</span><span>Figma</span><span>Claude</span><span>Linux(학습 중)</span><span>Docker(학습 중)</span></div></div>
+      <div class="card reveal"><h3 class="mini-h">License</h3>
+        <div class="row"><span>TOEIC Speaking IH</span><span>2026.08</span></div>
+        <div class="row"><span>빅데이터분석기사</span><span>2026.07</span></div>
+        <div class="row"><span>생명보험·제3보험 설계사 시험 합격</span><span>2025.08</span></div>
+        <div class="row"><span>ADsP</span><span>2024.06</span></div>
+        <div class="row"><span>SQLD</span><span>2024.04</span></div>
+        <div class="row"><span>한국사능력검정시험 2급</span><span>2023.11</span></div></div>
+      <div class="card reveal"><h3 class="mini-h">Awards</h3>
+        <div class="row"><span>SPEAKERS 제1회 우수상</span><span>2026.05</span></div>
+        <div class="row"><span>서울 데이터 허브 시각화 경진대회 특별상</span><span>2025.09</span></div></div>
+      <div class="card reveal"><h3 class="mini-h">Training</h3>
+        <div class="row"><span>코리아 IT 아카데미 파이썬 AI 프로젝트 96시간</span><span>2024.08–12</span></div></div>
+      <div class="card reveal"><h3 class="mini-h">Writing</h3><p>책을 읽고 짧은 서평을 남기는 블로그 ‘책꽃피의 책방’을 씁니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" aria-labelledby="t-contact">
+  <div class="contact">
+    <div class="reveal">
+      <h2 class="h2" id="t-contact">Contact</h2>
+      <p class="contact-lead">데이터로 더 나은 의사결정을 함께 만들어 가고 싶습니다.<br>포트폴리오를 끝까지 봐주셔서 감사합니다.</p>
+    </div>
+    <div class="c-card card reveal">
+      <div class="row"><span>Name</span><b>오수민</b></div>
+      <div class="row"><span>Email</span><a href="mailto:ohsumin7338@naver.com"><b id="mail">ohsumin7338@naver.com</b></a></div>
+      <button class="copy" id="copy" type="button">Copy email</button>
+      <p class="note" id="copied" role="status"></p>
+    </div>
+  </div>
+  <div class="foot"><span>© 2026 SUMIN OH</span><a href="#top">Back to top ↑</a></div>
+</section>
+</main>
+
+<dialog class="lb" id="lb" aria-label="이미지 크게 보기"><button class="x" type="button" aria-label="닫기">✕</button><button class="pv" type="button" aria-label="이전 이미지">←</button><button class="nx" type="button" aria-label="다음 이미지">→</button><img alt=""><p aria-live="polite"></p></dialog>
+
+<script>
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+/* 움직임 줄이기를 켠 사람에게는 스크롤도 바로 이동한다 */
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const how = () => calm.matches ? 'auto' : 'smooth';
+
+/* 모바일 메뉴 */
+const topBar = $('.top'), burger = $('.burger');
+const menu = open => {
+  topBar.classList.toggle('open', open);
+  burger.setAttribute('aria-expanded', open);
+  burger.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+};
+burger.addEventListener('click', () => menu(!topBar.classList.contains('open')));
+$$('.nav a').forEach(a => a.addEventListener('click', () => menu(false)));
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && topBar.classList.contains('open')) { menu(false); burger.focus(); }
+});
+
+/* 탭 다섯 개. 스크립트가 꺼져 있으면 모든 내용이 차례로 보인다 */
+const tabs = $$('.tab');
+const tabOf = id => tabs.find(t => t.hash === '#' + id);
+function select(tab) {
+  tabs.forEach(t => {
+    const on = t === tab;
+    t.classList.toggle('on', on);
+    t.setAttribute('aria-selected', on);
+    t.tabIndex = on ? 0 : -1;
+    $(t.hash).classList.toggle('on', on);
+  });
+}
+$('.tabs').setAttribute('role', 'tablist');
+tabs.forEach((t, i) => {
+  const p = $(t.hash);
+  t.setAttribute('role', 'tab');
+  t.setAttribute('aria-controls', p.id);
+  p.setAttribute('role', 'tabpanel');
+  p.setAttribute('aria-labelledby', t.id);
+  t.addEventListener('click', e => {
+    e.preventDefault();
+    select(t);
+    const top = $('.tabs-wrap').getBoundingClientRect().top;
+    if (top < 70) toPanel('auto');
+  });
+  t.addEventListener('keydown', e => {
+    const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+    if (to !== undefined) {
+      e.preventDefault();
+      const next = tabs[(to + tabs.length) % tabs.length];
+      next.click();
+      next.focus({ preventScroll: true });
+    }
+    if (e.key === ' ') { e.preventDefault(); t.click(); }
+  });
+});
+select(tabs[0]);
+function toPanel(behavior) {
+  const y = $('.panels').getBoundingClientRect().top + scrollY - 64 - $('.tabs-wrap').offsetHeight;
+  scrollTo({ top: y, behavior });
+}
+
+/* 주소(#…)가 가리키는 탭이나 프로젝트를 열고 그 자리로 간다 */
+function openHash(hash) {
+  const el = hash.length > 1 && document.getElementById(hash.slice(1));
+  if (!el) return false;
+  const tab = tabOf(hash.slice(1));
+  if (tab) {
+    select(tab);
+    toPanel(how());
+    tab.focus({ preventScroll: true });
+    return true;
+  }
+  const panel = el.closest('.panel');
+  if (!panel) return false;
+  select(tabOf(panel.id));
+  if (el.matches('details')) el.open = true;
+  el.scrollIntoView({ behavior: how() });
+  const f = $('summary', el) || el;
+  if (!f.matches('summary')) f.tabIndex = -1;
+  f.focus({ preventScroll: true });
+  return true;
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a || a.classList.contains('tab')) return;
+  if (openHash(a.hash)) { e.preventDefault(); history.pushState(null, '', a.hash); }
+});
+addEventListener('popstate', () => openHash(location.hash));
+if (location.hash) addEventListener('load', () => openHash(location.hash));
+
+/* 여러 장 자료 넘겨 보기 */
+$$('.deck').forEach(d => {
+  const box = $('ol', d), n = box.children.length, [pv, nx] = $$('button[data-d]', d), count = $('.n', d);
+  let i = 0;
+  const paint = () => { count.textContent = `${i + 1} / ${n}`; pv.disabled = i === 0; nx.disabled = i === n - 1; };
+  const go = to => {
+    i = Math.max(0, Math.min(n - 1, to));
+    box.scrollTo({ left: box.children[i].offsetLeft - box.children[0].offsetLeft, behavior: how() });
+    paint();
+  };
+  [pv, nx].forEach(b => b.addEventListener('click', () => {
+    go(i + +b.dataset.d);
+    if (b.disabled) (b === pv ? nx : pv).focus();
+  }));
+  box.addEventListener('keydown', e => {
+    const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (k) { e.preventDefault(); go(i + k); }
+  });
+  box.addEventListener('scrollend', () => { i = Math.round(box.scrollLeft / (box.clientWidth || 1)); paint(); });
+  paint();
+});
+
+/* 이미지 크게 보기. 닫으면 눌렀던 이미지로 초점이 돌아간다 */
+const lb = $('#lb'), lbImg = $('img', lb), lbCap = $('p', lb);
+let set = [], at = 0;
+const show = k => {
+  at = (k + set.length) % set.length;
+  const b = set[at], img = $('img', b);
+  lbImg.src = img.currentSrc || img.src;
+  lbImg.alt = img.alt;
+  lbCap.textContent = b.nextElementSibling.textContent + (set.length > 1 ? ` (${at + 1}/${set.length})` : '');
+};
+$$('.zoom').forEach(b => b.addEventListener('click', () => {
+  const deck = b.closest('.deck');
+  set = deck ? $$('.zoom', deck) : [b];
+  $$('.pv,.nx', lb).forEach(x => x.hidden = set.length < 2);
+  show(set.indexOf(b));
+  lb.showModal();
+}));
+$('.pv', lb).addEventListener('click', () => show(at - 1));
+$('.nx', lb).addEventListener('click', () => show(at + 1));
+$('.x', lb).addEventListener('click', () => lb.close());
+lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+lb.addEventListener('keydown', e => {
+  if (set.length > 1 && e.key === 'ArrowLeft') show(at - 1);
+  if (set.length > 1 && e.key === 'ArrowRight') show(at + 1);
+});
+
+/* 나타나기와 현재 위치 표시 */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+}), { threshold: .1 });
+$$('.reveal').forEach(el => io.observe(el));
+const navIo = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) $$('.nav a').forEach(a => {
+    const on = a.hash === '#' + e.target.id;
+    a.classList.toggle('on', on);
+    on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
+  });
+}), { rootMargin: '-45% 0px -50%' });
+$$('main > section').forEach(s => navIo.observe(s));
+
+/* 이메일 복사 */
+$('#copy').addEventListener('click', async () => {
+  const say = $('#copied');
+  try { await navigator.clipboard.writeText($('#mail').textContent); say.textContent = '복사했습니다.'; }
+  catch { say.textContent = '복사하지 못했습니다. 주소를 직접 선택해 주세요.'; }
+});
+</script>
+</body>
+</html>
