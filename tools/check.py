@@ -6,7 +6,8 @@ import sys,os,mimetypes
 from urllib.parse import urlparse,unquote
 from playwright.sync_api import sync_playwright
 root,out=sys.argv[1:3]
-url='http://localhost:8765/'
+live=root.startswith('https://')
+url=root if live else 'http://localhost:8765/'
 FONTS=('https://fonts.googleapis.com/','https://fonts.gstatic.com/','https://cdn.jsdelivr.net/')
 TABS=['forecasting','analytics','visualization','security','leadership']
 sent=[0]
@@ -26,7 +27,7 @@ const big=parseFloat(s.fontSize)>=24||(parseFloat(s.fontSize)>=18.66&&s.fontWeig
 with sync_playwright() as p:
     b=p.chromium.launch(channel='chrome')
     def page(**k):
-        c=b.new_context(**k); c.route(url+'**',serve); return c,c.new_page()
+        c=b.new_context(**k); live or c.route(url+'**',serve); return c,c.new_page()
     for w,h in [(1366,768),(1920,1080),(1024,768),(820,1180),(390,844),(320,640)]:
         c,g=page(viewport={'width':w,'height':h}); logs=[];fails=[];ext=[]
         g.on('console',lambda m:logs.append(m.text) if m.type in('error','warning') else 0); g.on('pageerror',lambda e:logs.append(str(e)))
@@ -45,6 +46,9 @@ with sync_playwright() as p:
                 r=g.evaluate(CON); ok(f'{w} 탭 {t} 글자 대비',not r['bad'],f"{r['n']}개 요소, 최저 {r['min']} {r['bad']}")
         ok(f'{w}px 가로 넘침 0(탭 5개, 모두 펼침)',not bad,str(bad))
         g.evaluate("document.querySelectorAll('[loading]').forEach(i=>i.loading='eager')"); g.wait_for_timeout(900)
+        for _ in range(60):
+            if g.evaluate("[...document.images].filter(i=>!i.closest('dialog')).every(i=>i.complete)"): break
+            g.wait_for_timeout(500)
         br=g.evaluate("[...document.images].filter(i=>!i.closest('dialog')&&!(i.complete&&i.naturalWidth)).map(i=>i.src)")
         rt=g.evaluate("[...document.images].filter(i=>i.hasAttribute('width')&&Math.abs(i.naturalWidth/i.naturalHeight-i.getAttribute('width')/i.getAttribute('height'))>.01).map(i=>i.src)")
         ok(f'{w} 이미지 깨짐 0, 비율 일치',not br and not rt,str(br+rt)); ok(f'{w} 콘솔 오류·경고 0, 실패 요청 0, 글꼴 외 외부 요청 0',not logs+fails+ext,str(logs+fails+ext))
@@ -97,7 +101,7 @@ with sync_playwright() as p:
     ok('움직임 줄이기: CSS',g.evaluate("getComputedStyle(document.documentElement).scrollBehavior=='auto'&&getComputedStyle(document.querySelector('.fold')).transitionDuration=='0s'&&getComputedStyle(document.querySelector('#contact .reveal')).opacity==1"))
     y=g.evaluate("(()=>{document.querySelector('#desk .fold').click();return [scrollY,Math.round(document.querySelector('.panels').getBoundingClientRect().top)]})()"); ok('움직임 줄이기: JS 스크롤도 즉시 이동',y[0]>300,str(y)); c.close()
     c,g=page(java_script_enabled=False,viewport={'width':390,'height':844}); g.goto(url); ok('스크립트 꺼짐: 다섯 분야와 메뉴가 모두 보임',all(g.is_visible(x) for x in ['#p-'+t for t in TABS]+['#nav','#contact .c-card'])); c.close()
-    c,g=page(viewport={'width':1366,'height':768}); sent[0]=0; g.goto(url); g.wait_for_timeout(1000); print('INFO 첫 화면에서 불러온 용량 KB(글꼴 제외)',sent[0]//1024); c.close()
+    c,g=page(viewport={'width':1366,'height':768}); sent[0]=0; g.goto(url); g.wait_for_timeout(1000); live or print('INFO 첫 화면에서 불러온 용량 KB(글꼴 제외)',sent[0]//1024); c.close()
     b.close()
 print(sum(x[1] for x in R),'/',len(R))
 sys.exit(not all(x[1] for x in R))
