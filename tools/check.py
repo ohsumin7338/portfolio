@@ -9,7 +9,7 @@ root,out=sys.argv[1:3]
 live=root.startswith('https://')
 url=root if live else 'http://localhost:8765/'
 FONTS=('https://fonts.googleapis.com/','https://fonts.gstatic.com/','https://cdn.jsdelivr.net/')
-TABS=['forecasting','analytics','visualization','security','leadership']
+TABS=['forecasting','analytics','visualization','security','leadership','license']
 sent=[0]
 mimetypes.add_type('image/webp','.webp')
 def serve(r):
@@ -44,7 +44,7 @@ with sync_playwright() as p:
             if cut: bad.append((t,cut[:4]))
             if w in(1366,390):
                 r=g.evaluate(CON); ok(f'{w} 탭 {t} 글자 대비',not r['bad'],f"{r['n']}개 요소, 최저 {r['min']} {r['bad']}")
-        ok(f'{w}px 가로 넘침 0(탭 5개, 모두 펼침)',not bad,str(bad))
+        ok(f'{w}px 가로 넘침 0(탭 6개, 모두 펼침)',not bad,str(bad))
         g.evaluate("document.querySelectorAll('[loading]').forEach(i=>i.loading='eager')"); g.wait_for_timeout(900)
         for _ in range(60):
             if g.evaluate("[...document.images].filter(i=>!i.closest('dialog')).every(i=>i.complete)"): break
@@ -66,7 +66,7 @@ with sync_playwright() as p:
         if not r[1]: nofocus.append(r[0])
     ok('Tab으로 끝까지 이동, 초점 표시 항상 보임',seq[0].startswith('프로젝트로') and seq[-1].upper().startswith('BACK') and not nofocus,f'{len(seq)}곳, 처음 {seq[:3]}, 끝 {seq[-1]}, 초점없음 {nofocus}')
     g.focus('#tab-forecasting'); g.keyboard.press('ArrowRight'); ok('탭: 화살표 이동',g.evaluate("document.querySelector('#p-analytics').checkVisibility()&&document.activeElement.id=='tab-analytics'&&document.activeElement.getAttribute('aria-selected')=='true'"))
-    g.keyboard.press('End'); a=g.is_visible('#p-leadership'); g.keyboard.press('Home'); ok('탭: End와 Home',a and g.is_visible('#p-forecasting'))
+    g.keyboard.press('End'); a=g.is_visible('#p-license'); g.keyboard.press('Home'); ok('탭: End와 Home',a and g.is_visible('#p-forecasting'))
     ok('모든 사진에 보이는 설명이 있고 같은 사진이 두 번 나오지 않음',*g.evaluate('''()=>{const f=[...document.querySelectorAll('figure.fig')],s=f.map(x=>x.querySelector('img').getAttribute('src'));
       const bad=f.filter(x=>!x.querySelector('figcaption')?.textContent.trim()||getComputedStyle(x.querySelector('figcaption')).opacity!=1).map((x,i)=>s[i]),dup=s.filter((x,i)=>s.indexOf(x)!==i);return [!bad.length&&!dup.length,f.length+'장 '+bad.concat(dup)]}'''))
     ok('그래프와 화면 이미지는 잘리지 않음(object-fit: contain)',g.evaluate("[...document.querySelectorAll('.zoom img')].every(i=>getComputedStyle(i).objectFit=='contain')"))
@@ -92,7 +92,7 @@ with sync_playwright() as p:
         g.goto('about:blank'); g.goto(url); g.locator('#desk .fold').nth(i).click(); g.wait_for_timeout(1300)
         y=g.evaluate("Math.round(document.querySelector('.panels').getBoundingClientRect().top-document.querySelector('.tabs-wrap').getBoundingClientRect().bottom)")
         if not g.is_visible('#p-'+t) or abs(y)>3: bad.append((t,y))
-    ok('첫 화면 폴더 다섯 개 → 해당 탭',not bad,str(bad))
+    ok('첫 화면 폴더 여섯 개 → 해당 탭',not bad,str(bad))
     g.click('#copy'); g.wait_for_timeout(200); ok('이메일 복사',g.evaluate("navigator.clipboard.readText()")=='ohsumin7338@naver.com' and '복사했습니다' in g.inner_text('#copied'))
     c.close()
     c,g=page(viewport={'width':390,'height':844},has_touch=True,is_mobile=True); g.goto(url); g.tap('.burger'); g.wait_for_timeout(300); a=g.is_visible('#nav a'); g.screenshot(path=f'{out}/menu.png'); g.keyboard.press('Escape'); g.wait_for_timeout(400); ok('모바일 메뉴: 열기, Esc 닫기, 초점 복귀',a and not g.is_visible('#nav a') and g.evaluate("document.activeElement.className=='burger'"))
@@ -100,7 +100,7 @@ with sync_playwright() as p:
     c,g=page(reduced_motion='reduce',viewport={'width':1366,'height':768}); g.goto(url); g.wait_for_timeout(400)
     ok('움직임 줄이기: CSS',g.evaluate("getComputedStyle(document.documentElement).scrollBehavior=='auto'&&getComputedStyle(document.querySelector('.fold')).transitionDuration=='0s'&&getComputedStyle(document.querySelector('#contact .reveal')).opacity==1"))
     y=g.evaluate("(()=>{document.querySelector('#desk .fold').click();return [scrollY,Math.round(document.querySelector('.panels').getBoundingClientRect().top)]})()"); ok('움직임 줄이기: JS 스크롤도 즉시 이동',y[0]>300,str(y)); c.close()
-    c,g=page(java_script_enabled=False,viewport={'width':390,'height':844}); g.goto(url); ok('스크립트 꺼짐: 다섯 분야와 메뉴가 모두 보임',all(g.is_visible(x) for x in ['#p-'+t for t in TABS]+['#nav','#contact .c-card'])); c.close()
+    c,g=page(java_script_enabled=False,viewport={'width':390,'height':844}); g.goto(url); ok('스크립트 꺼짐: 여섯 분야와 메뉴가 모두 보임',all(g.is_visible(x) for x in ['#p-'+t for t in TABS]+['#nav','#contact .c-card'])); c.close()
     c,g=page(viewport={'width':1366,'height':768}); sent[0]=0; g.goto(url); g.wait_for_timeout(1000); live or print('INFO 첫 화면에서 불러온 용량 KB(글꼴 제외)',sent[0]//1024); c.close()
     b.close()
 print(sum(x[1] for x in R),'/',len(R))

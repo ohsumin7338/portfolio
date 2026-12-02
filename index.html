@@ -180,6 +180,18 @@ b{font-weight:700}
 .row p+p{margin-top:12px}
 .stack .fig{margin-top:16px}
 .lead-fig{margin-top:36px}
+.blog{display:block;font-size:15px;line-height:1.6}
+.blog img{display:block;width:100%;height:auto;margin-bottom:14px;border-radius:8px}
+.blog b{display:inline-block;margin-top:8px;font-weight:600;color:var(--blue);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--num)}
+.blog:hover b{text-decoration-color:currentColor}
+.blog>span{display:block}
+.lic>h4{font-size:18px;font-weight:700;color:var(--blue)}
+.lic ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;list-style:none}
+.lic li{display:flex;flex-direction:column;align-items:flex-start;min-height:150px;padding:20px 22px;background:#fff;border:1px solid var(--line);border-radius:8px}
+.lic b{font-size:20px;line-height:1.35;letter-spacing:-.02em}
+.lic em{font-style:normal;font-size:15px;color:var(--mute)}
+.lic span{margin-top:6px;font:600 15px var(--ui);color:var(--blue)}
+.lic a{margin-top:auto;padding-top:14px;font-size:15px;font-weight:600;color:var(--blue);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--num)}
 .gal{display:grid;gap:20px;align-items:start}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px 32px;list-style:none}
 .cols b{display:block;color:var(--blue)}
@@ -277,7 +289,7 @@ html:not(.js) .deck-bar button,html:not(.js) .deck-bar span{display:none}
 .lb .x{top:10px;right:16px}.lb .pv{left:11px;top:50%}.lb .nx{right:11px;top:50%}
 
 @media (min-width:761px) and (max-width:1100px){
-  .tabs{display:grid;grid-template-columns:repeat(5,1fr)}
+  .tabs{display:grid;grid-template-columns:repeat(6,auto)}
   .tab{margin-right:-12px;padding:13px 22px 13px 14px;font-size:12px;letter-spacing:0}
   .tab:last-child{margin-right:0}
   .tab small,.tab .arr{display:none}
@@ -300,13 +312,14 @@ html:not(.js) .deck-bar button,html:not(.js) .deck-bar span{display:none}
   .tabs-wrap{padding-top:10px}
   .tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:4px 0;padding-top:0;overflow:visible}
   .tab{grid-column:span 2;justify-content:center;margin:0;padding:13px 4px;font-size:12px;letter-spacing:0;clip-path:none;border-radius:8px 8px 0 0}
-  .tab:nth-child(n+4){grid-column:span 3}
   .tab small,.tab .arr{display:none}
   .panels{border-radius:0 0 14px 14px;padding:26px 16px}
   .panel .row,.gal,.split{grid-template-columns:1fr!important;gap:16px}
   .row.flip>:first-child{order:0}
   .row.narrow .fig{max-width:230px}
   .nums{padding:20px}
+  .lic ul{grid-template-columns:1fr;gap:12px}
+  .lic li{min-height:0}
   .flow{flex-direction:column}
   .flow li{min-height:50px}
   .flow li+li::before{left:50%;top:-16px;translate:-50% 0;border:6px solid transparent;border-top:9px solid var(--blue-2);border-bottom:0}
@@ -361,9 +374,9 @@ html:not(.js) .deck-bar button,html:not(.js) .deck-bar span{display:none}
     <p class="purpose">금융·핀테크 데이터 분석가를 찾는 채용 담당자께, 문제를 푼 과정과 공개된 근거를 보여드리는 페이지입니다.</p>
     <a class="select" href="#work"><i></i><i></i><i></i><i></i>View projects ↓</a>
     <ul class="evi">
-      <li><b>서울특별시장상 특별상</b><span>서울 폭염 대시보드</span><a href="https://public.tableau.com/app/profile/.41578675/viz/__17562797259910/Main" target="_blank" rel="noopener">대시보드<span class="sr"> 새 창</span></a><a href="https://www.yna.co.kr/view/AKR20250922015300004" target="_blank" rel="noopener">수상 보도<span class="sr"> 새 창</span></a></li>
+      <li><b>서울특별시장상 특별상</b><span>서울 데이터 허브 시각화 경진대회</span><a href="https://public.tableau.com/app/profile/.41578675/viz/__17562797259910/Main" target="_blank" rel="noopener">폭염 대시보드<span class="sr"> 새 창</span></a><a href="https://www.yna.co.kr/view/AKR20250922015300004" target="_blank" rel="noopener">수상 보도<span class="sr"> 새 창</span></a></li>
       <li><b>SR 수요예측 연구</b><span>통계학과 학부연구생</span><a href="#c-srt">연구 과정</a></li>
-      <li><b>L.E.T. 38기 회장</b><span>부원 42명의 발표 동아리</span><a href="#c-let">운영 이야기</a></li>
+      <li><b>L.E.T. Speech Club 38기 회장</b><span>국내 최대 규모의 대학생 연합 발표동아리</span><a href="#c-let">운영 이야기</a></li>
     </ul>
   </div>
   <div class="hero-r" id="desk">
@@ -373,6 +386,7 @@ html:not(.js) .deck-bar button,html:not(.js) .deck-bar span{display:none}
     <a class="fold l" href="#p-visualization" style="left:-2%;top:38%;rotate:4deg"><span class="ic"><b>03</b></span><span class="nm">Visualization</span></a>
     <a class="fold r" href="#p-security" style="right:5%;top:44%;rotate:-5deg"><span class="ic"><b>04</b></span><span class="nm">AI &amp; Security</span></a>
     <a class="fold l" href="#p-leadership" style="left:6%;top:72%;rotate:-3deg"><span class="ic"><b>05</b></span><span class="nm">Leadership</span></a>
+    <a class="fold r" href="#p-license" style="right:-1%;top:76%;rotate:3deg"><span class="ic"><b>06</b></span><span class="nm">License</span></a>
   </div>
 </section>
 
@@ -387,6 +401,7 @@ html:not(.js) .deck-bar button,html:not(.js) .deck-bar span{display:none}
       <a class="tab" id="tab-visualization" href="#p-visualization"><small aria-hidden="true">03</small><span class="nm">Visualization</span><span class="arr" aria-hidden="true">→</span></a>
       <a class="tab" id="tab-security" href="#p-security"><small aria-hidden="true">04</small><span class="nm">AI &amp; Security</span><span class="arr" aria-hidden="true">→</span></a>
       <a class="tab" id="tab-leadership" href="#p-leadership"><small aria-hidden="true">05</small><span class="nm">Leadership</span><span class="arr" aria-hidden="true">→</span></a>
+      <a class="tab" id="tab-license" href="#p-license"><small aria-hidden="true">06</small><span class="nm">License</span><span class="arr" aria-hidden="true">→</span></a>
     </div>
   </div>
 
@@ -920,6 +935,27 @@ html:not(.js) .deck-bar button,html:not(.js) .deck-bar span{display:none}
         <section class="sec"><h6>금융 상담</h6><div><p>2025.07–08, 한화생명금융서비스 FP 과정. 사회초년생의 돈을 쓸 시점에 맞춰 나누고, 보장이 겹친 보험을 찾아 비교해 설명했습니다.</p></div></section>
       </div></details>
   </div>
+
+  <!-- 06 License -->
+  <div class="panel" id="p-license">
+    <div class="p-head">
+      <h3><span class="nm">License</span><em>자격증과 어학</em></h3>
+      <div><div class="role"><span>Data</span><span>Finance</span><span>Language</span></div><p>데이터와 금융 분야의 자격, 어학 성적입니다. 관련된 프로젝트도 이어 두었습니다.</p></div>
+    </div>
+    <section class="sec lic"><h4>데이터</h4><ul>
+      <li><b>빅데이터분석기사</b><span>2026.07</span><a href="#c-credit">신용평가 모델링</a></li>
+      <li><b>ADsP</b><em>데이터분석 준전문가</em><span>2024.06</span></li>
+      <li><b>SQLD</b><em>SQL 개발자</em><span>2024.04</span><a href="#c-fin">가상 금융거래 DB 분석</a></li>
+    </ul></section>
+    <section class="sec lic"><h4>금융</h4><ul>
+      <li><b>생명보험설계사</b><em>자격시험 합격</em><span>2025.08</span><a href="#c-teach">금융 상담 경험</a></li>
+      <li><b>제3보험설계사</b><em>자격시험 합격</em><span>2025.08</span></li>
+    </ul></section>
+    <section class="sec lic"><h4>어학·역사</h4><ul>
+      <li><b>TOEIC Speaking IH</b><em>Intermediate High</em><span>2026.08</span></li>
+      <li><b>한국사능력검정시험 2급</b><span>2023.11</span></li>
+    </ul></section>
+  </div>
   </div>
 </section>
 
@@ -973,19 +1009,12 @@ html:not(.js) .deck-bar button,html:not(.js) .deck-bar span{display:none}
     </div>
     <div class="lists">
       <div class="card reveal"><h3 class="mini-h">Skills</h3><div class="tags"><span>Python</span><span>Pandas</span><span>R</span><span>SQL</span><span>Tableau</span><span>Figma</span><span>Claude</span><span>Linux(학습 중)</span><span>Docker(학습 중)</span></div></div>
-      <div class="card reveal"><h3 class="mini-h">License</h3>
-        <div class="row"><span>TOEIC Speaking IH</span><span>2026.08</span></div>
-        <div class="row"><span>빅데이터분석기사</span><span>2026.07</span></div>
-        <div class="row"><span>생명보험·제3보험 설계사 시험 합격</span><span>2025.08</span></div>
-        <div class="row"><span>ADsP</span><span>2024.06</span></div>
-        <div class="row"><span>SQLD</span><span>2024.04</span></div>
-        <div class="row"><span>한국사능력검정시험 2급</span><span>2023.11</span></div></div>
       <div class="card reveal"><h3 class="mini-h">Awards</h3>
         <div class="row"><span>SPEAKERS 제1회 우수상</span><span>2026.05</span></div>
         <div class="row"><span>서울 데이터 허브 시각화 경진대회 특별상</span><span>2025.09</span></div></div>
       <div class="card reveal"><h3 class="mini-h">Training</h3>
         <div class="row"><span>코리아 IT 아카데미 파이썬 AI 프로젝트 96시간</span><span>2024.08–12</span></div></div>
-      <div class="card reveal"><h3 class="mini-h">Writing</h3><p>책을 읽고 짧은 서평을 남기는 블로그 ‘책꽃피의 책방’을 씁니다.</p></div>
+      <div class="card reveal"><h3 class="mini-h">Writing</h3><a class="blog" href="https://blog.naver.com/bloom_page_in" target="_blank" rel="noopener"><img src="assets/img/blog-thumb.webp" width="780" height="300" loading="lazy" alt="책꽃피의 책방 블로그 첫 화면"><span>책을 읽고 짧은 서평을 남기는 블로그 ‘책꽃피의 책방’을 씁니다.</span><b>블로그 보기 ↗<span class="sr"> 새 창</span></b></a></div>
     </div>
   </div>
 </section>
@@ -1030,7 +1059,7 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && topBar.classList.contains('open')) { menu(false); burger.focus(); }
 });
 
-/* 탭 다섯 개. 스크립트가 꺼져 있으면 모든 내용이 차례로 보인다 */
+/* 탭 여섯 개. 스크립트가 꺼져 있으면 모든 내용이 차례로 보인다 */
 const tabs = $$('.tab');
 const tabOf = id => tabs.find(t => t.hash === '#' + id);
 function select(tab) {
