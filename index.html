@@ -179,6 +179,7 @@ b{font-weight:700}
 .panel .row.narrow{grid-template-columns:200px minmax(0,1fr)}
 .row p+p{margin-top:12px}
 .stack .fig{margin-top:16px}
+.lead-fig{margin-top:36px}
 .gal{display:grid;gap:20px;align-items:start}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px 32px;list-style:none}
 .cols b{display:block;color:var(--blue)}
@@ -192,10 +193,7 @@ b{font-weight:700}
 figcaption{margin-top:8px;font-size:14px;line-height:1.5;color:var(--mute)}
 
 /* 직접 그린 도식 */
-.race,.flow,.wire,.merge{background:#fff;border:1px solid var(--line);border-radius:8px;padding:20px 22px;list-style:none}
-.race li{display:grid;grid-template-columns:7.4em 1fr;gap:10px;padding:9px 0}
-.race li+li{border-top:1px solid var(--line)}
-.race b{color:var(--blue)}
+.flow,.merge{background:#fff;border:1px solid var(--line);border-radius:8px;padding:20px 22px;list-style:none}
 .flow{display:flex;gap:24px}
 .flow li{position:relative;flex:1;display:grid;place-items:center;min-height:92px;padding:8px;text-align:center;font-size:15px;font-weight:600;line-height:1.4;background:var(--panel);border-radius:5px}
 .flow li:last-child{background:var(--blue);color:#fff}
@@ -203,14 +201,6 @@ figcaption{margin-top:8px;font-size:14px;line-height:1.5;color:var(--mute)}
 .merge ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none}
 .merge li{padding:5px 12px;background:var(--panel);border-radius:5px;font-size:15px}
 .merge p{margin-top:14px;padding:11px;background:var(--blue);color:#fff;font-weight:600;text-align:center;border-radius:5px}
-.wire{color:var(--blue-2)}
-.wire>div{position:relative;display:grid;gap:10px;padding-bottom:28px}
-.wire span{position:absolute;left:0;bottom:2px;font-size:14px;font-weight:600;color:var(--blue)}
-.wire i,.wire em,.wire svg{display:block;background:var(--panel);border-radius:4px}
-.w1{grid-template-columns:repeat(3,1fr)}.w1 i{height:34px}
-.w2{grid-template-columns:1.5fr 1fr}.w2 svg{width:100%;height:84px;padding:8px}
-.w2 em{height:84px;background:repeating-linear-gradient(90deg,transparent 0 22px,#fff 22px 24px),repeating-linear-gradient(0deg,transparent 0 19px,#fff 19px 21px),linear-gradient(120deg,var(--pink),var(--folder) 55%,var(--blue-2))}
-.w3 i{height:9px}.w3{gap:7px}
 .tw{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:8px}
 table{width:100%;border-collapse:collapse;font-size:15px}
 th,td{padding:11px 18px;text-align:left;vertical-align:top}
@@ -248,7 +238,7 @@ details[open]>summary>img{display:none}
 .body .nums b{color:var(--blue)}
 .body .sec{margin-top:28px;padding-top:22px;grid-template-columns:104px minmax(0,1fr);border-color:var(--line)}
 .body .zoom{border-color:var(--btn-line)}
-.body .race,.body .flow{border-color:var(--btn-line)}
+.body .flow{border-color:var(--btn-line)}
 .body>.fig{margin-top:28px;max-width:720px}
 
 /* 여러 장 자료: 한 장씩 넘겨 본다 */
@@ -320,7 +310,6 @@ html:not(.js) .deck-bar button,html:not(.js) .deck-bar span{display:none}
   .flow{flex-direction:column}
   .flow li{min-height:50px}
   .flow li+li::before{left:50%;top:-16px;translate:-50% 0;border:6px solid transparent;border-top:9px solid var(--blue-2);border-bottom:0}
-  .race li{grid-template-columns:1fr;gap:0}
   summary{grid-template-columns:84px minmax(0,1fr) 22px;gap:14px;padding:14px}
   summary>img,.s-n{width:84px;height:84px}
   .s-n{font-size:22px}.s-n small{font-size:12px}
@@ -422,6 +411,7 @@ html:not(.js) .deck-bar button,html:not(.js) .deck-bar span{display:none}
         <li><b>약 2%</b>기존 방식 대비 예측 오차 개선</li>
         <li><b>SR 시스템 반영</b>제안한 예측 결과 시각화</li>
       </ul>
+      <div class="lead-fig"><figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 오르내림을 되풀이하며 이어지는 회색 실제 수요 선과, 점선 오른쪽에 이어지는 보라색 예측 수요 선"><img src="assets/img/srt-series.webp" width="1070" height="646" loading="lazy" alt="오르내림을 되풀이하며 이어지는 회색 실제 수요 선과, 점선 오른쪽에 이어지는 보라색 예측 수요 선"></button><figcaption>SRT 수요의 흐름과 예측. 회색은 실제 수요, 보라색은 예측한 구간입니다. 축의 숫자는 지웠습니다.</figcaption></figure></div>
 
       <section class="sec"><h5>배경</h5><div>
         <p>코로나19 이후 철도 수요의 추세와 계절 패턴이 달라졌습니다. 기존 연구는 코로나 기간을 빼고 예측했지만, 저는 <b>충격과 회복도 수요가 바뀐 과정</b>이라 모형에 담아야 한다고 판단했습니다.</p>
@@ -437,22 +427,23 @@ html:not(.js) .deck-bar button,html:not(.js) .deck-bar span{display:none}
             <tr><th scope="row">시계열 모형을 쓸 수 있나</th><td>ADF 검정으로 정상성 확인</td></tr>
             <tr><th scope="row">과거가 얼마나 이어지나</th><td>ACF·PACF로 자기상관과 계절성 진단, AIC로 후보 비교</td></tr>
           </tbody></table></div>
+        <figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 월요일부터 일요일까지 요일마다 하나씩 그린 선그래프 일곱 개"><img src="assets/img/srt-weekday.webp" width="1111" height="622" loading="lazy" alt="월요일부터 일요일까지 요일마다 하나씩 그린 선그래프 일곱 개"></button><figcaption>요일별로 나눈 월별 평균 수요. 일곱 요일 모두 오르내림이 되풀이되고, 폭은 요일마다 다릅니다.</figcaption></figure>
+        <div class="gal" style="grid-template-columns:0.86fr 0.86fr">
+          <figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 시차 0에서 1로 시작해 낮아졌다가 1.0과 2.0 근처에서 다시 높아지는 자기상관 막대"><img src="assets/img/srt-acf.webp" width="546" height="634" loading="lazy" alt="시차 0에서 1로 시작해 낮아졌다가 1.0과 2.0 근처에서 다시 높아지는 자기상관 막대"></button><figcaption>ACF: 1년 간격(1.0, 2.0)에서 다시 높아져 해마다 되풀이되는 계절성이 보입니다.</figcaption></figure>
+          <figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 첫 막대가 0.87 정도로 가장 높고 나머지는 대부분 점선 안에 있는 부분자기상관 막대"><img src="assets/img/srt-pacf.webp" width="546" height="634" loading="lazy" alt="첫 막대가 0.87 정도로 가장 높고 나머지는 대부분 점선 안에 있는 부분자기상관 막대"></button><figcaption>PACF: 첫 시차에서 가장 크고, 뒤로는 대부분 점선 안에 있습니다.</figcaption></figure>
+        </div>
       </div></section>
 
       <section class="sec"><h5>모델링</h5><div>
-        <div class="row">
-          <div><h6>네 가지 방법으로 구현</h6><p>통계 모형은 R로, LSTM과 LightGBM은 Python으로 만들었습니다. SARIMAX에는 코로나 충격기와 회복기를 나타내는 변수를 넣었습니다.</p></div>
-          <figure class="dia"><ol class="race">
-            <li><b>SARIMA</b>추세와 계절성을 담은 기준 모형</li>
-            <li><b>SARIMAX</b>코로나19 충격과 회복을 변수로 반영</li>
-            <li><b>ARIMA-LSTM</b>남은 오차를 딥러닝으로 보정</li>
-            <li><b>LightGBM</b>시계열 특성을 학습하는 머신러닝</li>
-          </ol><figcaption>직접 구현한 네 모형(개념 도식)</figcaption></figure>
-        </div>
-        <div class="row">
-          <div><h6>통계 모형이 놓친 부분은 딥러닝으로</h6><p>ARIMA 예측과 실제값의 차이를 LSTM이 학습해 최종 예측을 보정하게 했습니다.</p></div>
-          <figure class="dia"><ol class="flow"><li>ARIMA 예측</li><li>실제값과의 차이</li><li>LSTM이 차이를 학습</li><li>보정한 예측</li></ol><figcaption>ARIMA-LSTM이 예측을 보정하는 순서(개념 도식)</figcaption></figure>
-        </div>
+        <p>네 가지 방법을 직접 구현했습니다. 통계 모형은 R로, LSTM과 LightGBM은 Python으로 만들었습니다.</p>
+        <div class="tw" tabindex="0" role="region" aria-label="직접 구현한 네 모형 표"><table>
+          <thead><tr><th scope="col">모형</th><th scope="col">쓴 이유와 방법</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">SARIMA</th><td>추세와 계절성을 담은 기준 모형</td></tr>
+            <tr><th scope="row">SARIMAX</th><td>코로나 충격기와 회복기를 나타내는 변수를 넣음</td></tr>
+            <tr><th scope="row">ARIMA-LSTM</th><td>ARIMA 예측과 실제값의 차이를 LSTM이 학습해 예측을 보정</td></tr>
+            <tr><th scope="row">LightGBM</th><td>시계열 특성을 학습하는 머신러닝 모형</td></tr>
+          </tbody></table></div>
       </div></section>
 
       <section class="sec"><h5>검증</h5><div>
@@ -472,16 +463,7 @@ html:not(.js) .deck-bar button,html:not(.js) .deck-bar span{display:none}
           <div class="yes"><dt>반영됨</dt><dd>수요예측 결과의 <b>시각화</b>가 수익관리시스템에 반영됐습니다.</dd></div>
           <div><dt>반영되지 않음</dt><dd>예측 <b>모형 자체</b>가 시스템에 배포된 것은 아닙니다.</dd></div>
         </dl>
-        <div class="row">
-          <div><h6>표를 읽는 화면에서, 판단을 돕는 화면으로</h6><p>기존 화면은 표가 중심이라 어디서 이상이 생겼는지 찾기 어려웠습니다. 요약 지표로 알아차리고, 그래프로 좁히고, 표로 확인하는 순서를 제안했습니다. 예시는 실제 업무 구조를 본뜬 가상 데이터로 만들었습니다.</p></div>
-          <figure class="dia">
-            <div class="wire" role="img" aria-label="위에는 요약 지표 세 칸, 가운데에는 추이 그래프와 히트맵, 아래에는 상세 표가 놓인 화면 구조">
-              <div class="w1"><i></i><i></i><i></i><span>1. 요약 지표</span></div>
-              <div class="w2"><svg viewBox="0 0 120 50" preserveAspectRatio="none" aria-hidden="true"><path d="M2 38 20 28 38 33 56 16 74 24 96 10 118 18" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><em></em><span>2. 추이와 분포</span></div>
-              <div class="w3"><i></i><i></i><i></i><span>3. 상세 표</span></div>
-            </div><figcaption>제안한 화면의 정보 순서(개념 도식, 실제 화면 아님)</figcaption>
-          </figure>
-        </div>
+        <div><h6>표를 읽는 화면에서, 판단을 돕는 화면으로</h6><p>기존 화면은 표가 중심이라 어디서 이상이 생겼는지 찾기 어려웠습니다. 요약 지표로 알아차리고, 그래프로 좁히고, 표로 확인하는 순서를 제안했습니다. 예시는 실제 업무 구조를 본뜬 가상 데이터로 만들었습니다.</p></div>
       </div></section>
 
       <section class="sec"><h5>돌아보며</h5><div>
@@ -489,7 +471,7 @@ html:not(.js) .deck-bar button,html:not(.js) .deck-bar span{display:none}
           <li><b>배운 것</b>새 방법을 제안하는 것만으로는 설득할 수 없습니다. 같은 조건에서 비교한 결과가 합의의 바탕이 됐습니다.</li>
           <li><b>아쉬운 것</b>노선, 시간대, 역별로 나눈 예측과 실제 운영에 얼마나 도움이 됐는지까지는 확인하지 못했습니다.</li>
         </ul>
-        <p class="note">연구 데이터와 내부 화면은 비공개라 실제 그래프 대신 직접 그린 개념 도식으로 설명했습니다.</p>
+        <p class="note">수요의 실제 값과 날짜는 그래프에서 지웠고, SR의 내부 화면은 싣지 않았습니다.</p>
       </div></section>
     </article>
   </div>
