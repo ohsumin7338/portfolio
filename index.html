@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>SUMIN OH Portfolio</title>
+<title>OH SUMIN Portfolio</title>
 <meta name="description" content="한국외대 통계학과 오수민의 데이터 분석 포트폴리오. 문제를 푼 과정과 공개된 근거를 정리했습니다.">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="icon" href="data:,">
@@ -195,6 +195,8 @@ b{font-weight:700}
 .gal{display:grid;gap:20px;align-items:start}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px 32px;list-style:none}
 .cols b{display:block;color:var(--blue)}
+.cols b.in{display:inline;color:inherit}
+.sec>div>.row+.cols{margin-top:28px}
 .note{font-size:14px;color:var(--mute)}
 .links{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:24px}
 
@@ -353,13 +355,16 @@ html:not(.js) .deck-bar button,html:not(.js) .deck-bar span{display:none}
   .js .reveal{opacity:1;transform:none}
 }
 @media print{.js .panel{display:block}.js .reveal{opacity:1;transform:none}.tabs-wrap,.top{position:static}}
+.fig:has(img[src*="bdai-sql"]){max-width:560px}
+.fig:has(img[src*="cert-research"]){max-width:520px}
+.sec>div{min-width:0}
 </style>
 </head>
 <body>
 <a class="skip" href="#work">프로젝트로 건너뛰기</a>
 
 <header class="top">
-  <a class="logo" href="#top" aria-label="SUMIN OH, 처음으로"><span class="logo-fold"></span>SUMIN OH</a>
+  <a class="logo" href="#top" aria-label="OH SUMIN, 처음으로"><span class="logo-fold"></span>OH SUMIN</a>
   <button class="burger" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav"><i></i><i></i><i></i></button>
   <nav class="nav" id="nav" aria-label="주요 메뉴"><a href="#work"><span data-ko="프로젝트">Projects</span></a><a href="#about"><span data-ko="소개">About me</span></a><a href="#contact"><span data-ko="연락처">Contact</span></a></nav>
 </header>
@@ -368,14 +373,14 @@ html:not(.js) .deck-bar button,html:not(.js) .deck-bar span{display:none}
 <!-- HERO -->
 <section class="hero" id="top">
   <div class="hero-l">
-    <p class="script">SUMIN OH — 2026</p>
+    <p class="script">OH SUMIN — 2026</p>
     <h1 class="display">Portfolio</h1>
     <p class="lead">데이터에서 답을 찾고,<br>분석을 의사결정으로 연결하는 오수민입니다.</p>
-    <p class="purpose">금융·핀테크 데이터 분석가를 찾는 채용 담당자께, 문제를 푼 과정과 공개된 근거를 보여드리는 페이지입니다.</p>
+    <p class="purpose">데이터로 문제를 정의하고 결과까지 만든 과정을 담았습니다. 프로젝트마다 맡은 역할과 공개된 근거를 함께 정리했습니다.</p>
     <a class="select" href="#work"><i></i><i></i><i></i><i></i>View projects ↓</a>
     <ul class="evi">
       <li><b>서울특별시장상 특별상</b><span>서울 데이터 허브 시각화 경진대회</span><a href="https://public.tableau.com/app/profile/.41578675/viz/__17562797259910/Main" target="_blank" rel="noopener">폭염 대시보드<span class="sr"> 새 창</span></a><a href="https://www.yna.co.kr/view/AKR20250922015300004" target="_blank" rel="noopener">수상 보도<span class="sr"> 새 창</span></a></li>
-      <li><b>SR 수요예측 연구</b><span>통계학과 학부연구생</span><a href="#c-srt">연구 과정</a></li>
+      <li><b>SRT 수요예측 연구</b><span>통계학과 학부연구생</span><a href="#c-srt">연구 과정</a></li>
       <li><b>L.E.T. Speech Club 38기 회장</b><span>국내 최대 규모의 대학생 연합 발표동아리</span><a href="#c-let">운영 이야기</a></li>
     </ul>
   </div>
@@ -488,6 +493,12 @@ html:not(.js) .deck-bar button,html:not(.js) .deck-bar span{display:none}
         </ul>
         <p class="note">수요의 실제 값과 날짜는 그래프에서 지웠고, SR의 내부 화면은 싣지 않았습니다.</p>
       </div></section>
+
+      <section class="sec"><h5>참여 확인</h5><div>
+        <p>한국외대 연구산학협력단이 발급한 연구과제 참여확인서입니다. 과제명은 'SR_MaaS 통합정보시스템 구축사업 중 수요예측 자문', 참여 기간은 2025.09.01–12.31, 역할은 보조연구원입니다.</p>
+        <figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: SR_MaaS 통합정보시스템 구축사업 중 수요예측 자문 과제에 보조연구원으로 참여했음을 증명하는 확인서. 발급번호, 주민등록번호, 연구책임자 이름, 연구비는 흐리게 가림"><img src="assets/img/cert-research.webp" width="570" height="585" loading="lazy" alt="SR_MaaS 통합정보시스템 구축사업 중 수요예측 자문 과제에 보조연구원으로 참여했음을 증명하는 확인서. 발급번호, 주민등록번호, 연구책임자 이름, 연구비는 흐리게 가림"></button><figcaption>연구과제 참여확인서</figcaption></figure>
+        <p class="note">발급번호, 주민등록번호, 연구책임자 이름, 연구비는 가렸습니다.</p>
+      </div></section>
     </article>
   </div>
 
@@ -495,7 +506,7 @@ html:not(.js) .deck-bar button,html:not(.js) .deck-bar span{display:none}
   <div class="panel" id="p-analytics">
     <div class="p-head">
       <h3><span class="nm">Data Analytics</span><em>흩어진 데이터를 정리해 다음 행동까지 제안</em></h3>
-      <div><div class="role"><span>Python</span><span>SQL</span><span>Business Analytics</span></div><p>기업 협업, 금융 데이터, 공모전에서 한 다섯 가지 분석입니다. 프로젝트마다 문제와 역할, 쓰임을 따로 정리했습니다.</p></div>
+      <div><div class="role"><span>Python</span><span>SQL</span><span>Business Analytics</span></div><p>기업 협업, 금융 데이터, 공모전, 졸업논문에서 한 여섯 가지 분석입니다. 프로젝트마다 문제와 역할, 쓰임을 따로 정리했습니다.</p></div>
     </div>
     <article class="case" id="c-cat">
       <p class="state">완료</p>
@@ -548,6 +559,37 @@ html:not(.js) .deck-bar button,html:not(.js) .deck-bar span{display:none}
     </article>
 
     <h4 class="others">다른 분석 프로젝트</h4>
+    <details class="proj" id="c-thesis"><summary>
+      <img src="assets/img/thesis-forecast.webp" alt="" loading="lazy" width="1081" height="433">
+      <span class="s-t"><span class="s-h" role="heading" aria-level="5">시계열분석으로 내국인 출국자 수 예측하기</span><span class="s-m">2026.06 · 학사학위논문 · 3명 · 완료</span><span class="s-r">코로나19의 충격과 회복을 변수로 넣어, 계절성과 함께 예측했습니다.</span></span></summary>
+      <div class="body">
+        <dl class="spec">
+          <div><dt>형태</dt><dd>한국외대 통계학과 학사학위논문(공동 저자 3명)</dd></div>
+          <div><dt>데이터</dt><dd>한국관광공사·KOSIS 월별 내국인 출국자 수, 2003.01–2026.02</dd></div>
+          <div><dt>방법</dt><dd>ARIMA, SARIMA, SARIMAX, Walk-Forward 검증</dd></div>
+        </dl>
+        <ul class="nums"><li><b>278개월</b>분석한 월별 자료</li><li><b>5.27%</b>최종 모형의 평균 오차율(MAPE)</li><li><b>75.68%</b>다음 달 증감 방향을 맞힌 비율</li></ul>
+        <section class="sec"><h6>문제</h6><div><p>내국인 출국자 수는 관광·항공 산업과 공항 운영 계획의 기초 자료입니다. 그런데 2020년에는 코로나19로 2019년보다 약 85% 줄었고, 2025년에는 2019년보다 약 2.9% 많아질 만큼 회복했습니다. 긴 추세와 계절성에 <b>큰 단절까지 겹친 자료</b>를 어떻게 예측할지가 과제였습니다.</p></div></section>
+        <section class="sec"><h6>과정</h6><div>
+          <div class="row"><div><h6>코로나19 구간을 지우지 않기</h6><p>충격기(2020.03–2022.05)와 회복기(2022.06 이후)를 더미 변수로 만들었습니다. 달은 사인·코사인 값으로 바꿔 12월과 1월이 이웃한 달로 읽히게 했습니다.</p></div><figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 2003년부터 오르던 출국자 수가 2020년에 바닥으로 떨어졌다가 2022년 중반부터 다시 오르는 선그래프"><img src="assets/img/thesis-series.webp" width="783" height="302" loading="lazy" alt="2003년부터 오르던 출국자 수가 2020년에 바닥으로 떨어졌다가 2022년 중반부터 다시 오르는 선그래프"></button><figcaption>월별 내국인 출국자 수. 파란 칸이 코로나19 충격기, 점선부터 회복기입니다.</figcaption></figure></div>
+          <div class="row"><div><h6>계절성과 정상성 확인</h6><p>월별 평균은 1월과 7–8월에 높았고, 시계열 분해에서도 12개월 주기가 뚜렷했습니다. ADF 검정에서 원자료는 정상성을 충족하지 못했지만(p=0.077), 1차 차분과 12개월 계절 차분을 함께 하자 p&lt;0.001이 됐습니다.</p></div><figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 출국자 수를 추세, 12개월 주기의 계절 성분, 잔차로 나눈 네 개의 그래프"><img src="assets/img/thesis-decomp.webp" width="778" height="341" loading="lazy" alt="출국자 수를 추세, 12개월 주기의 계절 성분, 잔차로 나눈 네 개의 그래프"></button><figcaption>시계열 분해: 위에서부터 원자료, 추세, 계절, 잔차</figcaption></figure></div>
+          <div class="gal" style="grid-template-columns:2.17fr 1.74fr"><figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 1월부터 12월까지 월별 평균 출국자 수를 세 기간으로 나눠 그린 선그래프"><img src="assets/img/thesis-season.webp" width="789" height="363" loading="lazy" alt="1월부터 12월까지 월별 평균 출국자 수를 세 기간으로 나눠 그린 선그래프"></button><figcaption>월별 평균 출국자 수. 전체 기간, 코로나 이전, 회복기 모두 1월과 여름에 높습니다.</figcaption></figure><figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 원자료와 차분 후 자료의 자기상관과 부분자기상관 그래프 네 개"><img src="assets/img/thesis-acf.webp" width="774" height="445" loading="lazy" alt="원자료와 차분 후 자료의 자기상관과 부분자기상관 그래프 네 개"></button><figcaption>위는 원자료, 아래는 차분한 뒤의 ACF·PACF. 12시차에 남은 자기상관으로 계절 차수를 정했습니다.</figcaption></figure></div>
+          <div class="row"><div><h6>실제 운영처럼 검증하기</h6><p>무작위가 아니라 시간 순서로 학습(2003–2021), 검증(2022), 평가(2023.01–2026.02) 구간을 나눴습니다. 평가 구간에서는 한 달을 예측하고 실제값을 더해 다시 적합하는 <b>Walk-Forward 방식</b>으로 세 모형을 같은 조건에서 비교했습니다.</p></div><figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 파란 학습 구간, 주황 검증 구간, 초록 평가 구간으로 색을 나눈 출국자 수 선그래프"><img src="assets/img/thesis-split.webp" width="784" height="300" loading="lazy" alt="파란 학습 구간, 주황 검증 구간, 초록 평가 구간으로 색을 나눈 출국자 수 선그래프"></button><figcaption>학습, 검증, 평가 구간을 시간 순서로 나눈 결과</figcaption></figure></div>
+        </div></section>
+        <section class="sec"><h6>결과</h6><div>
+          <div class="tw" tabindex="0" role="region" aria-label="세 모형의 Walk-Forward 성능 비교 표"><table>
+            <thead><tr><th scope="col">모형</th><th scope="col">MAE</th><th scope="col">RMSE</th><th scope="col">MAPE</th><th scope="col">R²</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">ARIMA</th><td>168,534</td><td>214,638</td><td>7.10%</td><td>0.69</td></tr>
+              <tr><th scope="row">SARIMA</th><td>118,831</td><td>150,986</td><td>5.23%</td><td>0.85</td></tr>
+              <tr><th scope="row">SARIMAX</th><td>117,014</td><td>149,020</td><td>5.27%</td><td>0.85</td></tr>
+            </tbody></table></div>
+          <p class="note">차수: ARIMA(3,1,3), SARIMA(0,1,2)(0,1,1)<sub>12</sub>, SARIMAX(0,1,1)(1,1,1)<sub>12</sub></p>
+          <p>계절성을 넣자 오차가 크게 줄었습니다(MAPE 7.10% → 5.23%). MAPE는 SARIMA가 근소하게 낮았지만, 큰 오차에 민감한 RMSE와 MAE가 가장 낮고 증감 방향을 75.68% 맞힌 <b>SARIMAX를 최종 모형</b>으로 골랐습니다.</p>
+          <figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 실제 출국자 수 선과 ARIMA, SARIMA, SARIMAX 예측 선을 겹쳐 그린 그래프"><img src="assets/img/thesis-forecast.webp" width="1081" height="433" loading="lazy" alt="실제 출국자 수 선과 ARIMA, SARIMA, SARIMAX 예측 선을 겹쳐 그린 그래프"></button><figcaption>2023년 1월부터 2026년 2월까지 실제값과 세 모형의 Walk-Forward 예측</figcaption></figure>
+        </div></section>
+        <section class="sec"><h6>한계</h6><div><p>외생 변수가 코로나19 구간에 한정돼 환율, 항공 공급, 2008–2009년 금융위기 같은 요인은 담지 못했습니다. 검증 구간인 2022년이 급격한 회복기라 모형 선택에 그 특성이 섞였을 수 있습니다.</p></div></section>
+      </div></details>
     <details class="proj" id="c-credit"><summary>
       <img src="assets/img/credit-s-cover.webp" alt="" loading="lazy" width="1500" height="844">
       <span class="s-t"><span class="s-h" role="heading" aria-level="5">신용평가 머신러닝 모델링</span><span class="s-m">개인 프로젝트 · 완료</span><span class="s-r">연체 위험을 예측하고, 등급과 승인 기준까지 정했습니다.</span></span></summary>
@@ -844,12 +886,12 @@ html:not(.js) .deck-bar button,html:not(.js) .deck-bar span{display:none}
   <div class="panel" id="p-leadership">
     <div class="p-head">
       <h3><span class="nm">Leadership</span><em>함께 일하는 환경을 만드는 리더십</em></h3>
-      <div><div class="role"><span>Leadership</span><span>Communication</span><span>Collaboration</span></div><p>발표 동아리 회장, 기숙사 남사생장, 교육 활동에서 사람의 사정을 듣고 일이 되게 만든 경험입니다.</p></div>
+      <div><div class="role"><span>Leadership</span><span>Communication</span><span>Collaboration</span></div><p>42명 동아리의 회장, 세 연합동아리가 함께 연 대회의 홍보 TF 팀장, 기숙사 남사생장을 맡았습니다. 구성원의 의견을 모으고 역할을 나눠, 계획을 실제 행사와 변화로 옮겼습니다.</p></div>
     </div>
     <article class="case" id="c-let">
       <p class="state">2026.03–12</p>
       <h4>L.E.T. Speech Club 38기 회장</h4>
-      <figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: SPEAKERS 제2회 현수막을 들고 찍은 단체 사진"><img src="assets/img/speakers2-group.webp" width="1500" height="844" loading="lazy" alt="SPEAKERS 제2회 현수막을 들고 찍은 단체 사진"></button><figcaption>세 동아리가 함께 연 SPEAKERS 제2회. 저는 홍보 TF 팀장이었습니다(2026년 11월 14일).</figcaption></figure>
+      <figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: SPEAKERS 제2회 현수막을 들고 찍은 단체 사진"><img src="assets/img/speakers2-group.webp" width="1500" height="844" loading="lazy" alt="SPEAKERS 제2회 현수막을 들고 찍은 단체 사진"></button><figcaption>L.E.T. Speech Club X PTSTAR X PRISM — 세 개의 연합동아리가 함께 개최한 SPEAKERS 제2회에서 저는 홍보TF팀 팀장이었습니다.</figcaption></figure>
       <dl class="spec">
         <div><dt>활동</dt><dd>대학생 발표연합동아리</dd></div>
         <div><dt>내 역할</dt><dd>37기 부원에서 38기 회장으로</dd></div>
@@ -863,15 +905,26 @@ html:not(.js) .deck-bar button,html:not(.js) .deck-bar span{display:none}
 
       <section class="sec"><h5>운영</h5><div>
         <div class="row">
-          <div><h6>책임을 묻기 전에 이유를 듣기</h6><p>신입 모집을 앞두고 학습부의 커리큘럼 준비가 자꾸 늦어졌습니다. 학습부장과 일대일로 이야기해 일정과 업무가 한쪽에 몰린 사정을 듣고, <b>일을 나눠서 할 수 있게</b> 했습니다.</p></div>
+          <div><h6>회장으로서 맡은 일</h6><p>42명 규모의 동아리와 임원진 운영을 총괄했습니다. 신입 부원 모집과 면접, 강남·회기 지역별 정규 세션, 임원진 업무 분담과 일정 관리, OB 네트워크 관리와 월간 활동 보고를 맡았습니다.</p>
+            <p>커리큘럼은 정규 발표 세션, 심화 토론, 즉흥 발표를 연습하는 PPT 스왑 PT, OB 면접관을 섭외한 모의면접으로 짰습니다.</p></div>
           <figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: L.E.T. Speech Club 현수막을 펼치고 찍은 단체 사진"><img src="assets/img/let-group.webp" width="579" height="319" loading="lazy" alt="L.E.T. Speech Club 현수막을 펼치고 찍은 단체 사진"></button><figcaption>L.E.T. 정규 활동 단체 사진</figcaption></figure>
         </div>
+        <ul class="cols">
+          <li><b>운영: 일정·인력 관리</b>정규 세션과 여러 행사를 동시에 진행하며, 누가 언제 무엇을 맡을지 정하고 일정과 자원을 관리하는 힘을 길렀습니다.</li>
+          <li><b>기획: 목적에 맞는 설계</b>부원들의 발표 실력과 교류를 함께 키운다는 목적에 맞춰 프로그램을 짜고, 계획을 실제 세션과 행사로 옮겼습니다.</li>
+          <li><b>배운 것: 환경을 만드는 일</b>학습부의 준비가 자꾸 늦어졌을 때 책임을 묻기보다 일대일로 사정을 듣고 업무를 다시 나눴습니다. 리더의 일은 지시보다 <b class="in">각자 맡은 일을 할 수 있는 환경</b>을 만드는 것이었습니다.</li>
+        </ul>
       </div></section>
       <section class="sec"><h5>대외 협력</h5><div>
         <div class="row narrow">
           <figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 푸른 바탕에 '선'이라고 적힌 SPEAKERS 제2회 포스터"><img src="assets/img/speakers2-poster.webp" width="391" height="384" loading="lazy" alt="푸른 바탕에 '선'이라고 적힌 SPEAKERS 제2회 포스터"></button><figcaption>SPEAKERS 제2회 포스터</figcaption></figure>
-          <div><h6>부탁보다 얻을 것을 먼저 보여주기</h6><p>홍보 TF 팀장으로 협찬 제안서를 쓰고 심사위원을 섭외했습니다. 도와 달라고만 하면 대화가 이어지지 않았습니다. 상대가 얻을 <b>홍보 효과를 먼저</b> 보여줘야 했습니다.</p></div>
+          <div><h6>SPEAKERS 제2회 홍보 TF 팀장</h6><p>L.E.T. Speech Club, PTSTAR, PRISM 세 연합동아리가 함께 연 대학생 프레젠테이션 대회에서 홍보 TF를 이끌었습니다. <b>심사위원 소개, 협찬사 컨택, 행사 홍보와 일반 청중 안내, 홍보 영상 제작</b>까지 총괄했습니다.</p></div>
         </div>
+        <ul class="cols">
+          <li><b>대외 커뮤니케이션</b>협찬사에는 도와 달라고만 하기보다, 상대가 얻을 홍보 효과를 먼저 제시해야 대화가 이어진다는 것을 배웠습니다.</li>
+          <li><b>홍보 기획</b>청중 안내와 홍보 영상을 준비하며, 누구에게 무엇을 먼저 알려야 사람이 모이는지 정하는 힘을 길렀습니다.</li>
+          <li><b>협업 조율</b>세 동아리와 TF 팀원 사이에서 일을 나누고 일정을 맞춰, 여러 갈래의 준비를 대회 당일 하나로 모았습니다.</li>
+        </ul>
       </div></section>
       <section class="sec"><h5>행사 총괄</h5><div>
         <div class="row narrow">
@@ -879,11 +932,11 @@ html:not(.js) .deck-bar button,html:not(.js) .deck-bar span{display:none}
           <div><h6>주제부터 사회까지</h6><p>컨퍼런스의 주제와 평가 기준을 정하고, 장소 대관과 심사위원 섭외, 대본 작성까지 맡았습니다. 당일에는 공동 사회를 봤습니다.</p></div>
         </div>
         <div class="row">
-          <div><h6>무대를 밖으로</h6><p>정규 세션 말고도 한강공원에서 자유 주제로 말하는 게릴라 스피치, 다른 동아리와의 교류 세션, 모의면접을 기획했습니다.</p></div>
+          <div><h6>무대를 밖으로</h6><p>정규 세션 말고도 한강공원에서 자유 주제로 말하는 게릴라 스피치와 다른 동아리와의 교류 세션을 기획했습니다.</p></div>
           <figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 한강 다리 아래 무대에서 마이크를 들고 발표하는 오수민"><img src="assets/img/let-hangang.webp" width="1400" height="840" loading="lazy" alt="한강 다리 아래 무대에서 마이크를 들고 발표하는 오수민"></button><figcaption>한강공원에서 열린 게릴라 스피치</figcaption></figure>
         </div>
       </div></section>
-      <section class="sec"><h5>돌아보며</h5><div><p>리더의 일은 지시보다 <b>각자가 맡은 일을 할 수 있는 환경</b>을 만드는 것이라고 배웠습니다.</p>
+      <section class="sec"><h5>돌아보며</h5><div><p>부원, 임원진, 다른 동아리, 외부 기업까지 상대가 달라질 때마다 <b>상대의 상황을 먼저 이해하고 목적에 맞게 말하는 것</b>이 일을 움직이는 바탕이었습니다.</p>
         <p class="links"><a href="#c-speakers">SPEAKERS 제1회 우수상 이야기</a></p></div></section>
     </article>
 
@@ -907,7 +960,8 @@ html:not(.js) .deck-bar button,html:not(.js) .deck-bar span{display:none}
       <img src="assets/img/speakers-stage.webp" alt="" loading="lazy" width="460" height="416">
       <span class="s-t"><span class="s-h" role="heading" aria-level="5">SPEAKERS 제1회 우수상</span><span class="s-m">2026.05.09 · 대학생 연합 프레젠테이션 대회</span><span class="s-r">추상적인 '나다움'을 색의 삼원색으로 설명했습니다.</span></span></summary>
       <div class="body"><div class="row">
-        <div><p>'나다움'은 사람마다 떠올리는 것이 다릅니다. 모두가 아는 색의 삼원색에 빗대어 제 이야기를 풀었습니다.</p><p>많은 정보를 전하는 것보다 <b>듣는 사람이 기억할 한마디</b>를 남기는 것이 발표라고 배웠습니다.</p></div>
+        <div><p>'나다움'은 사람마다 떠올리는 것이 다릅니다. 모두가 아는 색의 삼원색에 빗대어 제 이야기를 풀었습니다.</p><p>많은 정보를 전하는 것보다 <b>듣는 사람이 기억할 한마디</b>를 남기는 것이 발표라고 배웠습니다.</p>
+          <p class="links"><a href="https://naver.me/FRoSVOpr" target="_blank" rel="noopener">발표 영상 보기(L.E.T. 카페, 8분 45초)<span class="sr"> 새 창</span></a></p></div>
         <figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 무대 화면 옆에서 마이크를 들고 발표하는 오수민"><img src="assets/img/speakers-stage.webp" width="460" height="416" loading="lazy" alt="무대 화면 옆에서 마이크를 들고 발표하는 오수민"></button><figcaption>'나다움'을 발표하는 모습</figcaption></figure>
       </div></div></details>
 
@@ -919,20 +973,29 @@ html:not(.js) .deck-bar button,html:not(.js) .deck-bar span{display:none}
           <div class="gal" style="grid-template-columns:1.38fr 2.08fr"><figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: BOAZ 컨퍼런스 현수막 앞에서 팀원들과 찍은 사진"><img src="assets/img/boaz-team.webp" width="1300" height="939" loading="lazy" alt="BOAZ 컨퍼런스 현수막 앞에서 팀원들과 찍은 사진"></button><figcaption>제23회 BOAZ 컨퍼런스에서 북적북적 팀과</figcaption></figure><figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 여러 종류의 그래프와 지도, 대시보드를 모은 이미지"><img src="assets/img/boaz-charts.webp" width="625" height="300" loading="lazy" alt="여러 종류의 그래프와 지도, 대시보드를 모은 이미지"></button><figcaption>정규 과정에서 연습한 그래프 모음</figcaption></figure></div></div></section>
         <section class="sec"><h6>Re-connect</h6><div><p>수료생과 현업자를 잇는 네트워킹 행사를 기획했습니다. 프로그램을 짜고 참가자를 모집해 안내했습니다.</p>
           <div class="gal" style="grid-template-columns:0.71fr 1.35fr"><figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: Re-connect 행사의 소개와 시간표가 적힌 포스터"><img src="assets/img/boaz-reconnect.webp" width="447" height="634" loading="lazy" alt="Re-connect 행사의 소개와 시간표가 적힌 포스터"></button><figcaption>행사 소개와 시간표를 담은 포스터</figcaption></figure><figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: Re-connect 행사 참가자들의 단체 사진"><img src="assets/img/reconnect-group.webp" width="521" height="387" loading="lazy" alt="Re-connect 행사 참가자들의 단체 사진"></button><figcaption>시범 행사를 마치고</figcaption></figure></div></div></section>
-        <section class="sec"><h6>BDA 9기</h6><div><p>2024.09–2025.03. 데이터 분석 모델링반 1조 조장으로 일정을 맞추고 복습을 이끌었습니다.</p></div></section>
-        <section class="sec"><h6>BDAI 12기</h6><div><p>2026.03–06. SQL로 지점별 매출 순위를 계산하고 고객을 나누는 실습을 했습니다.</p></div></section>
+        <section class="sec"><h6>BDA 9기</h6><div><p>2024.09–2025.03, 빅데이터분석학회 데이터 분석 모델링반(ML1) 1조 조장. Python으로 전처리부터 모델 구현과 평가까지 배웠습니다. 타이타닉 데이터로 분류 임계값에 따라 정밀도와 재현율이 어떻게 바뀌는지 비교하고, KNN의 거리 방식, K-means의 군집 수, 경사하강법 선형회귀를 직접 구현해 결과를 비교했습니다.</p>
+          <p>조장으로서 온라인·오프라인 복습 일정을 맞추고, 조원들과 코드와 실습 결과를 나누며 활동일지를 정리했습니다. 모델을 <b>지표 하나로 판단하지 않고 조건을 바꿔 비교하는 습관</b>을 여기서 들였습니다.</p>
+          <div class="gal" style="grid-template-columns:0.70fr 1.45fr"><figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 빅데이터분석학회 BDA 9기 데이터 분석 모델링반(ML1) 수료증"><img src="assets/img/bda-cert.webp" width="487" height="699" loading="lazy" alt="빅데이터분석학회 BDA 9기 데이터 분석 모델링반(ML1) 수료증"></button><figcaption>BDA 9기 데이터 분석 모델링반 수료증</figcaption></figure><figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 화상회의로 주피터 노트북과 강의 자료를 띄워 함께 복습하는 화면 네 장. 다른 조원의 얼굴과 이름은 흐리게 가림"><img src="assets/img/bda-study.webp" width="1327" height="916" loading="lazy" alt="화상회의로 주피터 노트북과 강의 자료를 띄워 함께 복습하는 화면 네 장. 다른 조원의 얼굴과 이름은 흐리게 가림"></button><figcaption>조원들과 온라인으로 복습한 화면. K-means 군집, 이상치 탐지, 결정계수, 경사하강법 회귀를 함께 풀었습니다.</figcaption></figure></div>
+          <p class="note">다른 조원의 얼굴과 이름은 알아볼 수 없게 가렸습니다.</p></div></section>
+        <section class="sec"><h6>BDAI 12기</h6><div><p>2026.03–06, AI 빅데이터분석학회 데이터 분석 입문반(SQL). 고객·주문·직원·지점 테이블을 JOIN과 CTE로 엮어 지점별 매출 순위를 RANK로 구했습니다. NTILE로 RFM 점수를 매겨 VIP, 이탈 위험, 휴면 우수 고객으로 나누고, 구매 이력이 없는 고객은 신용한도를 기준으로 잠재고객을 골랐습니다.</p>
+          <p>복잡한 문제를 단계로 나눠 CTE로 쌓아 가는 쿼리 습관과, <b>고객 유형에 맞는 지표를 고르는 법</b>을 배웠습니다.</p>
+          <figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: MySQL Workbench 화면. 고객별 주문 횟수와 이전 주문과의 간격을 윈도우 함수로 구하는 쿼리와 결과 표"><img src="assets/img/bdai-sql.webp" width="538" height="331" loading="lazy" alt="MySQL Workbench 화면. 고객별 주문 횟수와 이전 주문과의 간격을 윈도우 함수로 구하는 쿼리와 결과 표"></button><figcaption>MySQL Workbench에서 윈도우 함수로 고객별 주문 수와 주문 사이 간격을 구한 실습</figcaption></figure></div></section>
       </div></details>
 
     <details class="proj" id="c-teach"><summary>
       <span class="s-n" aria-hidden="true">TEACH<small>&amp; care</small></span>
-      <span class="s-t"><span class="s-h" role="heading" aria-level="5">가르치고 상담한 경험</span><span class="s-m">2024.09–2025.08 · 보조강사, 교육봉사, 금융 상담</span><span class="s-r">상대가 막힌 곳을 먼저 찾고 설명을 바꿨습니다.</span></span></summary>
+      <span class="s-t"><span class="s-h" role="heading" aria-level="5">가르치고 상담한 경험</span><span class="s-m">2024.09–2025.09 · 보조강사, 교육봉사, 금융 상담</span><span class="s-r">상대가 막힌 곳을 먼저 찾고 설명을 바꿨습니다.</span></span></summary>
       <div class="body">
-        <section class="sec"><h6>시계열분석 보조강사</h6><div><p>2025.07.01–04, 통계청 통계인재개발원. R로 SARIMA 모형을 실습하는 자료와 코드를 만들고, 교육생의 오류를 함께 풀었습니다. 이때 다시 공부한 내용이 <a href="#c-srt">SRT 수요예측 연구</a>의 바탕이 됐습니다.</p>
-          <figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 교육생들이 컴퓨터 앞에 앉아 있고 앞쪽 화면 두 개에 시계열모형의 적합 절차 강의 자료가 떠 있는 강의실"><img src="assets/img/teach-class.webp" width="1050" height="645" loading="lazy" alt="교육생들이 컴퓨터 앞에 앉아 있고 앞쪽 화면 두 개에 시계열모형의 적합 절차 강의 자료가 떠 있는 강의실"></button><figcaption>통계인재개발원 시계열분석 강의실. 화면은 모형의 차수를 AIC로 정하는 단원입니다.</figcaption></figure></div></section>
+        <section class="sec"><h6>시계열분석 보조강사</h6><div><p>2025.07.01–04, 국가데이터처 국가데이터인재개발원 시계열분석(1기) 과정, 강의 25시간. R로 SARIMA 모형을 실습하는 자료와 코드를 만들고, 교육생의 오류를 함께 풀었습니다. 이때 다시 공부한 내용이 <a href="#c-srt">SRT 수요예측 연구</a>의 바탕이 됐습니다.</p>
+          <div class="gal" style="grid-template-columns:1.63fr 0.68fr"><figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 교육생들이 컴퓨터 앞에 앉아 있고 앞쪽 화면 두 개에 시계열모형의 적합 절차 강의 자료가 떠 있는 강의실"><img src="assets/img/teach-class.webp" width="1050" height="645" loading="lazy" alt="교육생들이 컴퓨터 앞에 앉아 있고 앞쪽 화면 두 개에 시계열모형의 적합 절차 강의 자료가 떠 있는 강의실"></button><figcaption>시계열분석 강의실. 화면은 모형의 차수를 AIC로 정하는 단원입니다.</figcaption></figure><figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 시계열분석(1기) 과정, 2025년 7월 1일부터 4일까지 강의시간 25시간을 증명하는 강의확인서. 문서번호와 생년월일은 흐리게 가림"><img src="assets/img/cert-teach.webp" width="496" height="730" loading="lazy" alt="시계열분석(1기) 과정, 2025년 7월 1일부터 4일까지 강의시간 25시간을 증명하는 강의확인서. 문서번호와 생년월일은 흐리게 가림"></button><figcaption>국가데이터인재개발원장이 발급한 강의확인서(보조강사, 25시간)</figcaption></figure></div>
+          <p class="note">강의확인서의 문서번호와 생년월일은 가렸습니다.</p></div></section>
         <section class="sec"><h6>현대해상 글샘 교육봉사</h6><div><p>2024.09–12, 주 2회 모두 52시간. 이주 배경 아동에게 한국어와 읽기를 가르쳤습니다. 아이마다 막히는 부분을 기록해 다음 수업의 자료와 질문을 바꿨습니다.</p>
           <div class="gal" style="grid-template-columns:1.38fr 1.40fr"><figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 서 있는 오수민이 활동지를 읽고 아이 두 명이 책상에 앉아 있는 교실. 아이들 얼굴은 흐리게 가림"><img src="assets/img/volunteer-read.webp" width="1248" height="905" loading="lazy" alt="서 있는 오수민이 활동지를 읽고 아이 두 명이 책상에 앉아 있는 교실. 아이들 얼굴은 흐리게 가림"></button><figcaption>그림책 「무지개 물고기」를 화면에 띄우고 활동지를 함께 읽는 수업</figcaption></figure><figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 오수민과 아이 세 명이 책상에 둘러앉아 교재를 보는 모습. 아이들 얼굴과 이름표는 흐리게 가림"><img src="assets/img/volunteer-table.webp" width="1200" height="855" loading="lazy" alt="오수민과 아이 세 명이 책상에 둘러앉아 교재를 보는 모습. 아이들 얼굴과 이름표는 흐리게 가림"></button><figcaption>한 책상에 둘러앉아 교재를 함께 보는 수업</figcaption></figure></div>
           <p class="note">아이들의 얼굴과 이름은 알아볼 수 없게 가렸습니다.</p></div></section>
-        <section class="sec"><h6>금융 상담</h6><div><p>2025.07–08, 한화생명금융서비스 FP 과정. 사회초년생의 돈을 쓸 시점에 맞춰 나누고, 보장이 겹친 보험을 찾아 비교해 설명했습니다.</p></div></section>
+        <section class="sec"><h6>한화생명금융서비스 FP 실무과정</h6><div><p>2025년 7월 한화생명금융서비스 WM컨설팅 지사의 금융캠퍼스 교육을 수료하고, 이와 이어진 FP(Financial Planner) 실무과정을 7월부터 9월까지 경험했습니다. 재무설계와 예금·적금·채권·ETF·ISA·연금·보험 같은 금융상품을 배우고, 생명보험설계사와 제3보험설계사 자격을 딴 뒤 실제 고객을 상담했습니다.</p>
+          <p>사회초년생 고객의 소득과 소비 습관, 재무목표를 듣고 돈을 쓸 시점에 맞춰 단기·중기·장기로 나눠 설계했습니다. 부모님이 대신 들어 준 보험의 보장이 겹친 것을 찾아 비교해 설명했습니다. 상품을 권하기 전에 <b>고객이 지금 가진 것을 정확히 알도록 돕는 것</b>이 신뢰의 출발점이라는 것을 배웠습니다.</p>
+          <div class="gal" style="grid-template-columns:0.71fr 0.75fr"><figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 한화생명금융서비스 WM컨설팅 지사 금융캠퍼스 교육 수료증. 발급번호와 발급자 이름, 직인은 흐리게 가림"><img src="assets/img/fp-cert.webp" width="1272" height="1800" loading="lazy" alt="한화생명금융서비스 WM컨설팅 지사 금융캠퍼스 교육 수료증. 발급번호와 발급자 이름, 직인은 흐리게 가림"></button><figcaption>2025년 7월 금융캠퍼스 교육 수료증</figcaption></figure><figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 생명보험·제3보험 모집인 등록자격시험 모의고사 문제지를 손에 든 사진"><img src="assets/img/fp-exam.webp" width="1350" height="1800" loading="lazy" alt="생명보험·제3보험 모집인 등록자격시험 모의고사 문제지를 손에 든 사진"></button><figcaption>설계사 자격시험을 준비하며 푼 생명보험·제3보험 모집인 등록자격시험 모의고사</figcaption></figure></div>
+          <p class="note">수료증의 발급번호와 발급자 이름, 직인은 가렸습니다.</p></div></section>
       </div></details>
   </div>
 
@@ -966,7 +1029,7 @@ html:not(.js) .deck-bar button,html:not(.js) .deck-bar span{display:none}
     <div class="card intro-card reveal">
       <img src="assets/profile.webp" alt="오수민 프로필 사진" loading="lazy">
       <div>
-        <h3 class="who">오수민 <span>SUMIN OH</span></h3>
+        <h3 class="who">오수민 <span>OH SUMIN</span></h3>
         <p>통계학을 전공하며 데이터를 기반으로 문제를 정의하고 분석 결과를 실질적인 의사결정으로 연결하는 역량을 쌓아왔습니다. SRT 수요예측 산학협력 연구와 기업협업 데이터 분석, 데이터 시각화 프로젝트를 통해 데이터 전처리부터 모델링, 시각화, 결과 전달까지 경험했습니다. 현재는 SKT ALEPH 과정을 통해 AI 기반 정보보안과 시스템 인프라에 대한 이해를 넓히고 있습니다. 금융·핀테크 분야에서 데이터와 기술을 활용해 고객과 비즈니스의 문제를 해결하는 데이터 분석가로 성장하고자 합니다.</p>
       </div>
     </div>
@@ -999,7 +1062,7 @@ html:not(.js) .deck-bar button,html:not(.js) .deck-bar span{display:none}
       <div class="tl"><div class="when">2026.03 — NOW</div><div><h3>L.E.T. Speech Club</h3>
         <ul><li>37기 부원, 38기 회장</li><li>정규 세션, 교류행사, 컨퍼런스 총괄</li></ul><a class="go" href="#c-let">View work<span class="sr">: L.E.T. 회장</span> →</a></div></div>
       <div class="tl"><div class="when">2025.09 — 2025.12</div><div><h3>한국외대 통계학과 연구실</h3>
-        <ul><li>SR 산학협력 학부연구생</li><li>수요예측 모형 비교와 결과 발표</li></ul><a class="go" href="#c-srt">View work<span class="sr">: SRT 수요예측</span> →</a></div></div>
+        <ul><li>SRT 수요예측 산학협력 학부연구생</li><li>수요예측 모형 비교와 결과 발표</li></ul><a class="go" href="#c-srt">View work<span class="sr">: SRT 수요예측</span> →</a></div></div>
       <div class="tl"><div class="when">2025.07 — 2025.09</div><div><h3>서울 데이터 허브 시각화 경진대회</h3>
         <ul><li>2100년 기후 화면 전담</li><li>서울특별시장상 특별상</li></ul><a class="go" href="#c-heat">View work<span class="sr">: 서울 폭염</span> →</a></div></div>
       <div class="tl"><div class="when">2025.01 — 2026.01</div><div><h3>BOAZ 24기</h3>
@@ -1033,7 +1096,7 @@ html:not(.js) .deck-bar button,html:not(.js) .deck-bar span{display:none}
       <p class="note" id="copied" role="status"></p>
     </div>
   </div>
-  <div class="foot"><span>© 2026 SUMIN OH</span><a href="#top">Back to top ↑</a></div>
+  <div class="foot"><span>© 2026 OH SUMIN</span><a href="#top">Back to top ↑</a></div>
 </section>
 </main>
 
