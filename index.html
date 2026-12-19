@@ -624,19 +624,34 @@ html:not(.js) .deck-bar button,html:not(.js) .deck-bar span{display:none}
 
     <details class="proj" id="c-fin"><summary>
       <span class="s-n" aria-hidden="true">12<small>tables</small></span>
-      <span class="s-t"><span class="s-h" role="heading" aria-level="5">가상 금융거래 DB 분석</span><span class="s-m">SQL · <b class="ing">진행 중</b></span><span class="s-r">거래를 자주 할수록 투자성과가 좋은지 데이터로 확인하고 있습니다.</span></span></summary>
+      <span class="s-t"><span class="s-h" role="heading" aria-level="5">가상 금융거래 DB 분석</span><span class="s-m">2026.12 · SQL 수업 팀 프로젝트 · 3명 · 완료</span><span class="s-r">거래 빈도는 무엇에 따라 달라지는지, 많이 거래할수록 성과가 좋은지 확인했습니다.</span></span></summary>
       <div class="body">
         <dl class="spec">
-          <div><dt>데이터</dt><dd>12개 테이블, 체결 기록 150만 건 이상(가상)</dd></div>
-          <div><dt>하는 일</dt><dd>정합성 검증, 관계 분석</dd></div>
-          <div><dt>상태</dt><dd>분석 중이며 결론은 아직 없습니다.</dd></div>
+          <div><dt>데이터</dt><dd>가상 고객 3만 명의 2년 거래, 12개 테이블</dd></div>
+          <div><dt>내 역할</dt><dd>팀장. 투자성향과 연령대별 분석, 발표</dd></div>
+          <div><dt>도구</dt><dd>SQL(SQLite)</dd></div>
         </dl>
-        <section class="sec"><h6>질문</h6><div><p>거래 빈도와 투자성과는 어떤 관계가 있을까?</p></div></section>
+        <ul class="nums"><li><b>151만 건</b>분석에 쓴 정상 체결</li><li><b>9,304건</b>결합 방법을 바꿔 되살린 체결</li><li><b>43.8%</b>2년간 301회 이상 거래한 고객의 매도 승률(팀 분석)</li></ul>
+        <section class="sec"><h6>질문</h6><div><p>개인투자자의 거래 빈도는 무엇에 따라 달라지고, <b>많이 거래할수록 성과가 좋아질까?</b></p></div></section>
         <section class="sec"><h6>과정</h6><div>
-          <div class="row"><p>고객, 계좌, 주문, 체결을 잇기 전에 <b>빠지거나 두 번 세어진 기록</b>이 없는지부터 확인합니다.</p>
-          <figure class="dia"><ol class="flow"><li>고객</li><li>계좌</li><li>주문</li><li>체결</li></ol><figcaption>SQL로 이어 보는 순서(개념 도식)</figcaption></figure></div>
+          <div class="row"><div><h6>결합하면서 사라지는 거래 찾기</h6><p>종목코드 매핑표로 테이블을 이으면 상장폐지 종목 2개가 빠져 체결 9,304건이 사라졌습니다. 표준코드에서 6자리 단축코드를 뽑아 직접 잇자 <b>정상 체결 1,509,289건이 그대로</b> 남았습니다. 이 차이로 공격투자형이 선호하는 업종 3위가 바뀌었습니다.</p></div>
+          <figure class="dia"><ol class="flow"><li>고객</li><li>계좌</li><li>체결</li><li>종목</li></ol><figcaption>SQL로 이어 본 순서(개념 도식)</figcaption></figure></div>
+          <h6>투자성향과 연령대를 함께 보기</h6>
+          <p>전체로 보면 공격적인 성향일수록 조금 더 자주 거래했습니다(안정형 43.9회, 공격투자형 52.5회). 그런데 연령대를 나누자 이 순서가 유지되지 않았습니다. 반면 <b>20대 이하는 모든 성향에서 60대의 1.5배 이상</b> 거래했습니다.</p>
+          <div class="tw" tabindex="0" role="region" aria-label="연령대와 투자성향별 고객 1인당 평균 체결 수 표"><table>
+            <thead><tr><th scope="col">연령대</th><th scope="col">안정형</th><th scope="col">안정추구형</th><th scope="col">위험중립형</th><th scope="col">적극투자형</th><th scope="col">공격투자형</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">20대 이하</th><td>61.7</td><td>68.3</td><td>67.6</td><td>65.7</td><td>62.8</td></tr>
+              <tr><th scope="row">30대</th><td>51.1</td><td>51.0</td><td>48.0</td><td>46.7</td><td>48.2</td></tr>
+              <tr><th scope="row">40대</th><td>41.0</td><td>46.4</td><td>44.4</td><td>47.7</td><td>47.0</td></tr>
+              <tr><th scope="row">50대</th><td>39.3</td><td>43.8</td><td>42.8</td><td>44.3</td><td>39.0</td></tr>
+              <tr><th scope="row">60대</th><td>37.8</td><td>37.7</td><td>39.6</td><td>38.0</td><td>41.7</td></tr>
+              <tr><th scope="row">70대 이상</th><td>36.2</td><td>36.1</td><td>47.6</td><td>41.0</td><td>41.5</td></tr>
+            </tbody></table></div>
+          <p class="note">고객 1인당 2년간 평균 체결 수(회). 거래가 없는 고객도 포함했고, 출생연도가 없는 439명은 뺐습니다.</p>
         </div></section>
-        <p class="note">공개할 수 있는 결과 화면은 아직 없습니다.</p>
+        <section class="sec"><h6>결과</h6><div><p>팀원들의 분석까지 합치자, 2년간 301회 이상 거래한 고객의 매도 승률은 43.8%로 가장 낮았습니다. 101회에서 300회 사이인 고객은 54.0%였습니다. 다섯 성향 모두 같은 결과여서, 투자성향 진단만으로는 과잉매매 위험을 가려내기 어렵다고 봤습니다. 팀은 <b>거래 빈도 같은 행동 지표</b>를 함께 보자고 제안했습니다.</p></div></section>
+        <section class="sec"><h6>한계</h6><div><p>거래 기록은 수업용 가상 데이터이고 기간도 2년뿐입니다. 잦은 매매가 손실의 원인이라고 단정할 수는 없습니다.</p></div></section>
       </div></details>
 
     <details class="proj" id="c-npp"><summary>
