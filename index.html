@@ -290,6 +290,36 @@ html:not(.js) .deck-bar button,html:not(.js) .deck-bar span{display:none}
 .lb button:focus-visible{outline-color:var(--folder)}
 .lb .x{top:10px;right:16px}.lb .pv{left:11px;top:50%}.lb .nx{right:11px;top:50%}
 
+/* 금융거래 DB: 단계별 글과 표, SQL */
+.sec>h5 small,.sec>h6 small{display:block;margin-top:4px;font-size:13px;font-weight:600;letter-spacing:-.01em;color:var(--blue-2)}
+.pt>*+*{margin-top:14px}
+.pt>h6+p{margin-top:0}
+.pt>p{max-width:46em}
+.sec>div>.pt+.pt,.sec>div>.row+.pt{margin-top:44px}
+.flow li:has(small){place-content:center}
+.cols.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+.rank td{white-space:nowrap}
+.flow small,.rank small{display:block;font:500 13px var(--ui);color:var(--mute)}
+.flow li:last-child small{color:#fff}
+.sql{background:#1B2B40;border-color:#1B2B40}
+.sql pre{padding:18px 22px;font:400 14px/1.75 Consolas,Menlo,"Pretendard","Malgun Gothic",monospace;letter-spacing:0;color:#E8EFF8;white-space:pre}
+.sql b{font-weight:700;color:#A8C5E8}
+.sql i{font-style:normal;color:#B9C6D6}
+.bars,.heat,.rank,.wide{min-width:620px}
+.bars th,.bars td,.heat th,.heat td{vertical-align:middle}
+.bars tbody td{font-weight:600}
+.bars tbody td::before{content:"";display:block;width:var(--w);height:10px;margin-bottom:4px;background:var(--num);border-radius:0 4px 4px 0}
+.bars tbody tr:first-child td::before,.bars tbody tr:last-child td::before{background:var(--blue)}
+.heat thead th+th,.heat td{text-align:center}
+.heat td{border-left:2px solid #fff}
+.heat tbody tr{border-top:2px solid #fff}
+.k0{background:#F6F9FD}.k1{background:#EAF1F9}.k2{background:#DAE6F4}.k3{background:#C4D7EE}.k4{background:#A8C5E8;font-weight:700}
+.hot{background:#F8DFD5;color:#7C2A0D;font-weight:700}
+.vs td:last-child{font-weight:700;color:#A03A16}
+.vs td.ok{color:var(--blue)}
+.case-lead{max-width:44em;margin-top:12px;font-size:17px}
+.zoom img[src*="zt-arch"]{max-height:none}
+
 @media (min-width:761px) and (max-width:1100px){
   .tabs{display:grid;grid-template-columns:repeat(6,auto)}
   .tab{margin-right:-12px;padding:13px 22px 13px 14px;font-size:12px;letter-spacing:0}
@@ -327,6 +357,7 @@ html:not(.js) .deck-bar button,html:not(.js) .deck-bar span{display:none}
   .flow li+li::before{left:50%;top:-16px;translate:-50% 0;border:6px solid transparent;border-top:9px solid var(--blue-2);border-bottom:0}
   summary{grid-template-columns:84px minmax(0,1fr) 22px;gap:14px;padding:14px}
   summary>img,.s-n{width:84px;height:84px}
+  summary>img[src*="fin-thumb"]{object-position:right}
   .s-n{font-size:22px}.s-n small{font-size:12px}
   .s-h{font-size:17px}
   .s-r{font-size:15px}
@@ -623,35 +654,135 @@ html:not(.js) .deck-bar button,html:not(.js) .deck-bar span{display:none}
       </div></details>
 
     <details class="proj" id="c-fin"><summary>
-      <span class="s-n" aria-hidden="true">12<small>tables</small></span>
-      <span class="s-t"><span class="s-h" role="heading" aria-level="5">가상 금융거래 DB 분석</span><span class="s-m">2026.12 · SQL 수업 팀 프로젝트 · 3명 · 완료</span><span class="s-r">거래 빈도는 무엇에 따라 달라지는지, 많이 거래할수록 성과가 좋은지 확인했습니다.</span></span></summary>
+      <img src="assets/img/fin-thumb.webp" alt="" loading="lazy" width="1200" height="754">
+      <span class="s-t"><span class="s-h" role="heading" aria-level="5">금융거래 DB 거래 빈도와 투자성과 분석</span><span class="s-m">2026.11–12 · SQL 수업 팀 프로젝트 · 3명 · 완료</span><span class="s-r">공격적인 투자자가 더 자주 거래하는지, 자주 거래하면 더 버는지를 가상 고객 3만 명의 기록으로 확인했습니다.</span></span></summary>
       <div class="body">
         <dl class="spec">
-          <div><dt>데이터</dt><dd>가상 고객 3만 명의 2년 거래, 12개 테이블</dd></div>
-          <div><dt>내 역할</dt><dd>팀장. 투자성향과 연령대별 분석, 발표</dd></div>
+          <div><dt>데이터</dt><dd>수업용 가상 고객 3만 명의 2년 거래, 12개 테이블</dd></div>
+          <div><dt>내 역할</dt><dd>팀장. 투자성향과 연령대별 거래 분석, 발표</dd></div>
           <div><dt>도구</dt><dd>SQL(SQLite)</dd></div>
         </dl>
-        <ul class="nums"><li><b>151만 건</b>분석에 쓴 정상 체결</li><li><b>9,304건</b>결합 방법을 바꿔 되살린 체결</li><li><b>43.8%</b>2년간 301회 이상 거래한 고객의 매도 승률(팀 분석)</li></ul>
-        <section class="sec"><h6>질문</h6><div><p>개인투자자의 거래 빈도는 무엇에 따라 달라지고, <b>많이 거래할수록 성과가 좋아질까?</b></p></div></section>
-        <section class="sec"><h6>과정</h6><div>
-          <div class="row"><div><h6>결합하면서 사라지는 거래 찾기</h6><p>종목코드 매핑표로 테이블을 이으면 상장폐지 종목 2개가 빠져 체결 9,304건이 사라졌습니다. 표준코드에서 6자리 단축코드를 뽑아 직접 잇자 <b>정상 체결 1,509,289건이 그대로</b> 남았습니다. 이 차이로 공격투자형이 선호하는 업종 3위가 바뀌었습니다.</p></div>
-          <figure class="dia"><ol class="flow"><li>고객</li><li>계좌</li><li>체결</li><li>종목</li></ol><figcaption>SQL로 이어 본 순서(개념 도식)</figcaption></figure></div>
-          <h6>투자성향과 연령대를 함께 보기</h6>
-          <p>전체로 보면 공격적인 성향일수록 조금 더 자주 거래했습니다(안정형 43.9회, 공격투자형 52.5회). 그런데 연령대를 나누자 이 순서가 유지되지 않았습니다. 반면 <b>20대 이하는 모든 성향에서 60대의 1.5배 이상</b> 거래했습니다.</p>
-          <div class="tw" tabindex="0" role="region" aria-label="연령대와 투자성향별 고객 1인당 평균 체결 수 표"><table>
+        <ul class="nums"><li><b>151만 건</b>분석에 쓴 정상 체결</li><li><b>1.2배</b>안정형보다 공격투자형이 더 자주 거래한 정도</li><li><b>1.5배 이상</b>모든 성향에서 20대 이하가 60대보다 더 자주 거래한 정도</li><li><b>43.8%</b>2년간 301회 이상 거래한 고객의 매도 승률(팀 분석)</li></ul>
+        <section class="sec"><h6>문제</h6><div>
+          <p>같은 2년 동안 고객 한 명의 체결 수는 1회에서 970회까지 벌어졌습니다. <b>무엇이 이 차이를 만드는지, 많이 거래할수록 성과도 좋은지</b>를 문제로 정하고 네 가지 질문으로 나눴습니다.</p>
+          <ol class="cols two">
+            <li><b>1. 투자자 특성</b>투자성향과 나이에 따라 거래 횟수, 금액, 사는 종목이 다른가? 제가 맡은 질문입니다.</li>
+            <li><b>2. 시장 상황</b>시장이 떨어지면 거래가 늘어나는가?</li>
+            <li><b>3. 투자성과</b>자주 거래한 고객이 더 벌었는가? 비용을 빼도 그런가?</li>
+            <li><b>4. 교차 확인</b>성향과 연도를 나눠 봐도 같은 결과가 나오는가?</li>
+          </ol>
+        </div></section>
+        <section class="sec"><h6>데이터 검증</h6><div>
+          <div class="pt"><h6>집계를 틀리게 만드는 기록부터 걸렀습니다</h6><p>체결 152만 건을 바로 집계하지 않고, 결과를 바꿀 수 있는 기록을 팀이 먼저 찾아 처리 기준을 정했습니다.</p>
+          <div class="tw" tabindex="0" role="region" aria-label="데이터에서 찾은 문제와 처리 기준 표"><table class="wide">
+            <thead><tr><th scope="col">찾은 문제</th><th scope="col">규모</th><th scope="col">그대로 두면</th><th scope="col">처리</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">취소 체결</th><td>15,092건</td><td>같은 매매가 두 번 집계됨</td><td>정상 체결만 사용</td></tr>
+              <tr><th scope="row">종목코드 매핑 누락</th><td>9,304건</td><td>상장폐지 종목 2개의 거래가 사라짐</td><td>표준코드 속 단축코드로 결합</td></tr>
+              <tr><th scope="row">거래가 없는 고객</th><td>5,825명</td><td>성향별 평균 거래 횟수가 부풀려짐</td><td>0건으로 남겨 평균에 포함</td></tr>
+              <tr><th scope="row">실현손익이 빈 매도</th><td>566건</td><td>손실로 세면 승률이 낮아짐</td><td>승률 계산에서 제외</td></tr>
+              <tr><th scope="row">액면분할</th><td>2종목</td><td>주가가 약 80% 떨어진 것처럼 보임</td><td>시세 대신 실현손익 사용</td></tr>
+            </tbody></table></div></div>
+          <div class="pt"><h6>결합 방법에 따라 업종 순위가 바뀌었습니다</h6><p>종목코드 매핑표를 거치면 매핑표에 없는 상장폐지 종목의 체결 9,304건이 빠졌습니다. 표준코드에서 6자리 단축코드를 뽑아 바로 잇자 <b>정상 체결 1,509,289건이 그대로</b> 남았습니다. 그 결과 공격투자형이 세 번째로 많이 산 업종이 조선·방산·기계(829억 원)에서 바이오·헬스(879억 원)로 바뀌었습니다.</p>
+          <figure class="dia"><ol class="flow"><li>고객<small>cust</small></li><li>계좌<small>acct</small></li><li>체결<small>trd</small></li><li>종목<small>stk_mst</small></li></ol><figcaption>고객에서 종목까지 SQL로 이은 순서</figcaption></figure>
+          <div class="tw sql" tabindex="0" role="region" aria-label="종목을 잇는 SQL, 고치기 전과 후"><pre><i>-- 고치기 전: 매핑표를 거쳐 결합. 상장폐지 종목의 체결이 빠짐</i>
+<b>JOIN</b> stk_cd_map <b>AS</b> 매핑 <b>ON</b> 거래.shrt_cd = 매핑.shrt_cd
+<b>JOIN</b> stk_mst    <b>AS</b> 종목 <b>ON</b> 매핑.std_cd = 종목.std_cd
+
+<i>-- 고친 뒤: 표준코드의 4~9번째 자리가 단축코드</i>
+<b>JOIN</b> stk_mst    <b>AS</b> 종목 <b>ON</b> <b>SUBSTR</b>(종목.std_cd, 4, 6) = 거래.shrt_cd</pre></div></div>
+        </div></section>
+        <section class="sec"><h6>투자성향<small>내가 맡은 분석</small></h6><div>
+          <div class="pt"><h6>공격적일수록 자주 거래했지만, 더 크게 거래하지는 않았습니다</h6><p>고객 1인당 체결 수는 안정형 43.9회에서 공격투자형 52.5회로 늘었습니다. 반면 거래금액은 공격투자형이 2.55억 원으로 안정형 2.70억 원보다 적었습니다. 사는 상품도 달라서, 공격적일수록 ETF 비중이 줄고 개별 주식 비중이 커졌습니다.</p>
+          <div class="tw" tabindex="0" role="region" aria-label="투자성향별 체결 수, 거래금액, ETF 비중 표"><table class="bars">
+            <thead><tr><th scope="col">투자성향</th><th scope="col">1인당 체결 수</th><th scope="col">1인당 거래금액</th><th scope="col">매수금액 중 ETF</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">안정형</th><td style="--w:83.6%">43.9회</td><td style="--w:94.1%">2.70억 원</td><td style="--w:100%">11.3%</td></tr>
+              <tr><th scope="row">안정추구형</th><td style="--w:93.3%">49.0회</td><td style="--w:100%">2.87억 원</td><td style="--w:84.1%">9.5%</td></tr>
+              <tr><th scope="row">위험중립형</th><td style="--w:96%">50.4회</td><td style="--w:95.1%">2.73억 원</td><td style="--w:71.7%">8.1%</td></tr>
+              <tr><th scope="row">적극투자형</th><td style="--w:99.2%">52.1회</td><td style="--w:92.7%">2.66억 원</td><td style="--w:61.9%">7.0%</td></tr>
+              <tr><th scope="row">공격투자형</th><td style="--w:100%">52.5회</td><td style="--w:88.9%">2.55억 원</td><td style="--w:60.2%">6.8%</td></tr>
+            </tbody></table></div>
+          <p class="note">2년 합계이며 거래가 없는 고객도 평균에 넣었습니다. ETF는 모두 수업용 가상 상품입니다.</p></div>
+          <div class="pt"><h6>나이를 함께 보자 성향의 순서가 흐려졌습니다</h6><p>성향의 차이로 보인 것이 나이 때문일 수 있어 연령대와 교차했습니다. 30대에서는 안정형(51.1회)이 공격투자형(48.2회)보다 오히려 자주 거래했고, 다른 연령대에서도 성향 순서가 유지되지 않았습니다. 반면 <b>20대 이하는 모든 성향에서 60대의 1.5배 이상</b> 거래했습니다. 거래 빈도는 투자성향보다 나이에 따라 더 크게 달랐습니다.</p>
+          <div class="tw" tabindex="0" role="region" aria-label="연령대와 투자성향별 고객 1인당 평균 체결 수 표"><table class="heat">
             <thead><tr><th scope="col">연령대</th><th scope="col">안정형</th><th scope="col">안정추구형</th><th scope="col">위험중립형</th><th scope="col">적극투자형</th><th scope="col">공격투자형</th></tr></thead>
             <tbody>
-              <tr><th scope="row">20대 이하</th><td>61.7</td><td>68.3</td><td>67.6</td><td>65.7</td><td>62.8</td></tr>
-              <tr><th scope="row">30대</th><td>51.1</td><td>51.0</td><td>48.0</td><td>46.7</td><td>48.2</td></tr>
-              <tr><th scope="row">40대</th><td>41.0</td><td>46.4</td><td>44.4</td><td>47.7</td><td>47.0</td></tr>
-              <tr><th scope="row">50대</th><td>39.3</td><td>43.8</td><td>42.8</td><td>44.3</td><td>39.0</td></tr>
-              <tr><th scope="row">60대</th><td>37.8</td><td>37.7</td><td>39.6</td><td>38.0</td><td>41.7</td></tr>
-              <tr><th scope="row">70대 이상</th><td>36.2</td><td>36.1</td><td>47.6</td><td>41.0</td><td>41.5</td></tr>
+              <tr><th scope="row">20대 이하</th><td class="k4">61.7</td><td class="k4">68.3</td><td class="k4">67.6</td><td class="k4">65.7</td><td class="k4">62.8</td></tr>
+              <tr><th scope="row">30대</th><td class="k3">51.1</td><td class="k3">51.0</td><td class="k2">48.0</td><td class="k2">46.7</td><td class="k2">48.2</td></tr>
+              <tr><th scope="row">40대</th><td class="k1">41.0</td><td class="k2">46.4</td><td class="k1">44.4</td><td class="k2">47.7</td><td class="k2">47.0</td></tr>
+              <tr><th scope="row">50대</th><td class="k0">39.3</td><td class="k1">43.8</td><td class="k1">42.8</td><td class="k1">44.3</td><td class="k0">39.0</td></tr>
+              <tr><th scope="row">60대</th><td class="k0">37.8</td><td class="k0">37.7</td><td class="k0">39.6</td><td class="k0">38.0</td><td class="k1">41.7</td></tr>
+              <tr><th scope="row">70대 이상</th><td class="k0">36.2</td><td class="k0">36.1</td><td class="k2">47.6</td><td class="k1">41.0</td><td class="k1">41.5</td></tr>
             </tbody></table></div>
-          <p class="note">고객 1인당 2년간 평균 체결 수(회). 거래가 없는 고객도 포함했고, 출생연도가 없는 439명은 뺐습니다.</p>
+          <p class="note">고객 1인당 2년간 평균 체결 수(회). 색이 진할수록 자주 거래했습니다. 출생연도가 없는 439명은 뺐습니다.</p>
+          <div class="tw sql" tabindex="0" role="region" aria-label="연령대와 투자성향을 교차 집계한 SQL"><pre><b>WITH</b> 고객별거래 <b>AS</b> (
+  <b>SELECT</b> 고객.cust_id, 고객.invst_grd_cd,
+         <b>CASE WHEN</b> 고객.birth_yr <b>IS NULL THEN</b> '미상'
+              <b>WHEN</b> 2024 - 고객.birth_yr &lt; 30 <b>THEN</b> '20대 이하'
+              <i>-- 30대부터 60대까지 같은 방식</i>
+              <b>ELSE</b> '70대 이상' <b>END AS</b> 연령대,
+         <b>COUNT</b>(거래.trd_no) <b>AS</b> 거래건수
+  <b>FROM</b> cust <b>AS</b> 고객
+  <b>LEFT JOIN</b> acct <b>AS</b> 계좌 <b>ON</b> 고객.cust_id = 계좌.cust_id
+  <b>LEFT JOIN</b> trd <b>AS</b> 거래 <b>ON</b> 계좌.acct_id = 거래.acct_id
+                       <b>AND</b> 거래.trd_stat_cd = '0'  <i>-- 거래가 없는 고객도 0건으로 남김</i>
+  <b>GROUP BY</b> 고객.cust_id
+)
+<b>SELECT</b> 연령대, 코드.cd_nm <b>AS</b> 투자성향, <b>ROUND</b>(<b>AVG</b>(거래건수), 2) <b>AS</b> 평균거래건수
+<b>FROM</b> 고객별거래
+<b>JOIN</b> cmn_cd <b>AS</b> 코드 <b>ON</b> 코드.cd_grp = 'INVST_GRD' <b>AND</b> 코드.cd = 고객별거래.invst_grd_cd
+<b>GROUP BY</b> 연령대, 코드.cd, 코드.cd_nm;</pre></div></div>
+          <div class="pt"><h6>많이 산 업종은 1, 2위까지 같고 3위부터 갈렸습니다</h6><p>다섯 성향 모두 이차전지와 반도체·전자를 가장 많이 샀습니다. 3위는 안정형부터 위험중립형까지 조선·방산·기계였고, 적극투자형과 공격투자형은 바이오·헬스였습니다. 금융은 안정형과 안정추구형의 5위 안에만 들었습니다.</p>
+          <div class="tw" tabindex="0" role="region" aria-label="투자성향별 매수금액 상위 다섯 업종 표"><table class="rank">
+            <thead><tr><th scope="col">투자성향</th><th scope="col">1위</th><th scope="col">2위</th><th scope="col">3위</th><th scope="col">4위</th><th scope="col">5위</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">안정형</th><td>이차전지<small>627</small></td><td>반도체·전자<small>622</small></td><td>조선·방산·기계<small>506</small></td><td>금융<small>495</small></td><td>바이오·헬스<small>425</small></td></tr>
+              <tr><th scope="row">안정추구형</th><td>이차전지<small>1,095</small></td><td>반도체·전자<small>1,038</small></td><td>조선·방산·기계<small>789</small></td><td>바이오·헬스<small>709</small></td><td>금융<small>604</small></td></tr>
+              <tr><th scope="row">위험중립형</th><td>이차전지<small>2,147</small></td><td>반도체·전자<small>1,867</small></td><td>조선·방산·기계<small>1,372</small></td><td>바이오·헬스<small>1,313</small></td><td>화학·철강·에너지<small>856</small></td></tr>
+              <tr><th scope="row">적극투자형</th><td>이차전지<small>1,954</small></td><td>반도체·전자<small>1,691</small></td><td class="k2">바이오·헬스<small>1,182</small></td><td>조선·방산·기계<small>1,144</small></td><td>화학·철강·에너지<small>698</small></td></tr>
+              <tr><th scope="row">공격투자형</th><td>이차전지<small>1,528</small></td><td>반도체·전자<small>1,283</small></td><td class="k2">바이오·헬스<small>879</small></td><td>조선·방산·기계<small>829</small></td><td>화학·철강·에너지<small>508</small></td></tr>
+            </tbody></table></div>
+          <p class="note">2년간 주식 매수금액 기준(억 원). ETF는 뺐습니다.</p></div>
         </div></section>
-        <section class="sec"><h6>결과</h6><div><p>팀원들의 분석까지 합치자, 2년간 301회 이상 거래한 고객의 매도 승률은 43.8%로 가장 낮았습니다. 101회에서 300회 사이인 고객은 54.0%였습니다. 다섯 성향 모두 같은 결과여서, 투자성향 진단만으로는 과잉매매 위험을 가려내기 어렵다고 봤습니다. 팀은 <b>거래 빈도 같은 행동 지표</b>를 함께 보자고 제안했습니다.</p></div></section>
-        <section class="sec"><h6>한계</h6><div><p>거래 기록은 수업용 가상 데이터이고 기간도 2년뿐입니다. 잦은 매매가 손실의 원인이라고 단정할 수는 없습니다.</p></div></section>
+        <section class="sec"><h6>시장 상황<small>팀 분석</small></h6><div>
+          <div class="row"><div><h6>하락장에 거래가 늘어난 것처럼 보였습니다</h6><p>코스피가 2% 넘게 떨어진 달은 2% 넘게 오른 달보다 1인당 체결이 4.5% 많았습니다. 그런데 하락한 9개월 중 6개월이 1인당 거래가 전반적으로 많았던 2024년에 몰려 있었습니다.</p><p>각 달을 그해 월평균과 비교해 연도 차이를 걷어내자 격차는 1%대로 줄었습니다. 전체 체결 중 매수 비중도 57.7~58.3%로 거의 같았습니다. <b>시장이 바뀌어도 거래 행동은 크게 달라지지 않았습니다.</b></p></div><figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 하락한 달과 상승한 달의 체결 차이가 연도 보정 뒤 코스피 4.5에서 1.3, 코스닥 6.8에서 1.4로 줄어든 막대그래프"><img src="assets/img/fin-market.webp" width="1400" height="825" loading="lazy" alt="하락한 달과 상승한 달의 체결 차이가 연도 보정 뒤 코스피 4.5에서 1.3, 코스닥 6.8에서 1.4로 줄어든 막대그래프"></button><figcaption>보정한 값은 그해 월평균을 100으로 놓고 계산한 차이입니다.</figcaption></figure></div>
+        </div></section>
+        <section class="sec"><h6>투자성과<small>팀 분석</small></h6><div>
+          <div class="row"><div><h6>300회를 넘긴 고객은 평균적으로 손실을 봤습니다</h6><p>매도 승률은 31~100회 구간에서 55.1%로 가장 높았고, 301회 이상에서 43.8%로 떨어졌습니다. 수수료와 거래세를 뺀 1인당 손익도 101~300회 고객은 301만 원 이익, 301회 이상 고객은 <b>580만 원 손실</b>이었습니다.</p><p>301회 이상 고객은 1,344명뿐이지만 전체 체결의 41%를 차지했습니다.</p></div><figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 거래 횟수가 301회 이상인 구간에서 매도 승률이 43.8%로 떨어지고 1인당 손익이 580만 원 손실로 바뀌는 그래프"><img src="assets/img/fin-freq.webp" width="1400" height="1300" loading="lazy" alt="거래 횟수가 301회 이상인 구간에서 매도 승률이 43.8%로 떨어지고 1인당 손익이 580만 원 손실로 바뀌는 그래프"></button><figcaption>2년간 거래 횟수로 나눈 다섯 구간의 매도 승률과 손익</figcaption></figure></div>
+          <div class="pt"><h6>자주 거래한 고객은 더 많은 종목을 더 짧게 사고팔았습니다</h6><p>301회 이상 고객은 평균 100개 종목을 2.4일 간격으로 거래했고, 마지막으로 산 뒤 평균 4.4일 만에 팔았습니다. 주식 12개 업종 모두에서 손실이 나 <b>특정 업종보다 짧게 사고파는 방식의 차이</b>로 봤습니다.</p>
+          <div class="tw" tabindex="0" role="region" aria-label="101~300회 고객과 301회 이상 고객의 매매 방식 비교 표"><table class="vs">
+            <thead><tr><th scope="col">비교 항목(평균)</th><th scope="col">101~300회</th><th scope="col">301회 이상</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">거래한 종목 수</th><td>41개</td><td>100개</td></tr>
+              <tr><th scope="row">거래 간격</th><td>5.8일</td><td>2.4일</td></tr>
+              <tr><th scope="row">마지막으로 산 뒤 팔기까지</th><td>29.1일</td><td>4.4일</td></tr>
+              <tr><th scope="row">이익을 낸 고객 비율(비용을 빼기 전)</th><td>63.1%</td><td>32.0%</td></tr>
+              <tr><th scope="row">손실을 본 업종(비용을 뺀 뒤)</th><td>12개 중 5개</td><td>12개 모두</td></tr>
+            </tbody></table></div>
+          <p>수수료와 거래세는 모든 구간에서 거래금액의 0.11~0.13%로 비슷했습니다. 하지만 거래가 잦은 301회 이상 고객은 비용이 쌓여 손실이 36.8억 원에서 77.9억 원으로 커졌습니다.</p></div>
+        </div></section>
+        <section class="sec"><h6>교차 확인<small>팀 분석</small></h6><div>
+          <div class="pt"><h6>성향과 연도를 나눠도 결과가 같았습니다</h6><p>공격적인 고객이 몰려서 생긴 결과인지, 2024년 하락장 때문인지 다시 확인했습니다. 301회 이상 고객의 승률은 <b>다섯 성향 모두 43.3~44.2%</b>였고, 2023년 45.5%와 2024년 42.4%로 두 해 모두 가장 낮았습니다.</p>
+          <div class="tw" tabindex="0" role="region" aria-label="투자성향과 거래 횟수별 매도 승률 표"><table class="heat">
+            <thead><tr><th scope="col">매도 승률</th><th scope="col">1~10회</th><th scope="col">11~30회</th><th scope="col">31~100회</th><th scope="col">101~300회</th><th scope="col">301회 이상</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">안정형</th><td class="k2">52.2%</td><td class="k2">52.3%</td><td class="k4">55.8%</td><td class="k4">55.1%</td><td class="hot">43.9%</td></tr>
+              <tr><th scope="row">안정추구형</th><td class="k1">51.1%</td><td class="k1">50.9%</td><td class="k4">55.1%</td><td class="k2">53.8%</td><td class="hot">43.3%</td></tr>
+              <tr><th scope="row">위험중립형</th><td class="k2">52.2%</td><td class="k1">50.2%</td><td class="k3">54.9%</td><td class="k3">54.3%</td><td class="hot">43.6%</td></tr>
+              <tr><th scope="row">적극투자형</th><td class="k0">47.1%</td><td class="k2">52.0%</td><td class="k4">55.2%</td><td class="k2">53.7%</td><td class="hot">43.9%</td></tr>
+              <tr><th scope="row">공격투자형</th><td class="k2">52.7%</td><td class="k2">52.0%</td><td class="k3">54.8%</td><td class="k2">53.7%</td><td class="hot">44.2%</td></tr>
+            </tbody></table></div></div>
+        </div></section>
+        <section class="sec"><h6>인사이트와 제안</h6><div>
+          <ol class="cols">
+            <li><b>성향보다 나이</b>설문으로 정한 투자성향만으로는 실제 거래 빈도를 설명하기 어려웠습니다.</li>
+            <li><b>하락장보다 연도</b>하락장에 거래가 늘었다는 결과는 대부분 2024년의 영향이었습니다.</li>
+            <li><b>횟수가 곧 성과는 아님</b>300회를 넘긴 고객은 성향, 연도와 관계없이 승률이 가장 낮았습니다.</li>
+          </ol>
+          <p>그래서 팀은 투자성향 진단에 <b>거래 빈도 같은 행동 지표</b>를 더해 과잉매매 위험을 살피자고 제안했습니다. 전체 고객의 실현손익 185.7억 원이 수수료와 거래세를 빼면 96.4억 원으로 줄어드는 만큼, 잦은 매매의 비용을 고객에게 알릴 필요도 있다고 봤습니다.</p>
+        </div></section>
+        <section class="sec"><h6>한계</h6><div><p>고객과 거래는 수업용 가상 데이터이고 기간도 2년뿐이라, 시장의 영향과 연도의 영향을 완전히 나누기 어렵습니다. 함께 나타난 관계를 본 분석이므로 잦은 매매가 손실의 원인이라고 단정할 수 없습니다.</p></div></section>
       </div></details>
 
     <details class="proj" id="c-npp"><summary>
@@ -842,24 +973,138 @@ html:not(.js) .deck-bar button,html:not(.js) .deck-bar span{display:none}
   <div class="panel" id="p-security">
     <div class="p-head">
       <h3><span class="nm">AI &amp; Security</span><em>AI로 일을 줄이고, 보안으로 넓히는 중</em></h3>
-      <div><div class="role"><span>MCP</span><span>Linux</span><span>Zero Trust</span></div><p>끝낸 일과 배우는 중인 일을 나눠 적었습니다. SKT ALEPH 과정에서 하는 두 가지는 아직 결과를 말할 단계가 아닙니다.</p></div>
+      <div><div class="role"><span>Zero Trust</span><span>Linux</span><span>MCP</span></div><p>위협을 찾아 AI로 요약하고 알리는 보안관제 자동화와, 반복 작업을 AI에 맡긴 일을 담았습니다. 끝낸 일과 진행 중인 일은 나눠 적었습니다.</p></div>
     </div>
-    <article class="case" id="c-mcp">
-      <p class="state">완료</p>
-      <h4>Claude와 MCP로 Figma 차트 배치 자동화</h4>
+    <article class="case" id="c-zero">
+      <p class="state"><b class="ing">진행 중</b> · 2026.12.18까지 확인한 내용</p>
+      <h4>Zero Trust 보안관제 자동화</h4>
+      <p class="case-lead">Linux 서버에서 수상한 로그인을 탐지하고, AI가 요약한 경보를 Slack으로 보내는 과정을 자동화했습니다. 관제 화면으로 바로 들어오는 길은 막았습니다.</p>
+      <dl class="spec">
+        <div><dt>기간</dt><dd>2026.11 – 진행 중</dd></div>
+        <div><dt>소속</dt><dd>SKT ALEPH 교육 과정, 개인 프로젝트</dd></div>
+        <div><dt>환경</dt><dd>VMware에 올린 Kali, Rocky, Ubuntu Linux</dd></div>
+        <div><dt>도구</dt><dd>Wazuh, Shuffle, Gemini API, Slack, Cloudflare, nftables, Docker</dd></div>
+      </dl>
       <ul class="nums">
-        <li><b>19개</b>배치를 자동화한 차트</li>
-        <li><b>3일 이상 → 하루</b>예상한 수작업과 실제 걸린 시간</li>
+        <li><b>평균 16.7초</b>테스트 경보 3건을 자동으로 처리한 시간</li>
+        <li><b>3건 중 3건</b>AI 요약과 Slack 수신까지 확인</li>
+        <li><b>2등급 → 5등급</b>잘못 표시된 위험 등급을 찾아 수정</li>
+        <li><b>직접 접속 차단</b>관리자 접속과 로그 수집은 유지</li>
       </ul>
-      <section class="sec"><h5>문제</h5><div><p>차트 19개를 Figma 화면에 하나씩 옮겨 맞추는 일이 남아 있었습니다. 손으로 하면 3일이 넘게 걸릴 것으로 예상했습니다.</p></div></section>
-      <section class="sec"><h5>행동</h5><div>
-        <p>AI가 다른 프로그램을 직접 다룰 수 있게 잇는 방식인 MCP로 Claude와 Figma를 연결하고, 반복되는 배치 작업을 맡겼습니다.</p>
-        <figure class="dia"><ol class="flow"><li>차트 19개</li><li>Claude</li><li>MCP로 Figma에 연결</li><li>화면에 배치</li></ol><figcaption>자동화한 작업의 흐름(개념 도식)</figcaption></figure>
+      <div class="lead-fig"><figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: Zero Trust 보안관제 자동화 전체 구성도"><picture><source media="(max-width:760px)" srcset="assets/img/zt-arch-m.webp" width="1140" height="2295"><img src="assets/img/zt-arch.webp" width="2100" height="1350" loading="lazy" alt="전체 구성도. Kali Linux가 Rocky Linux에 SSH 로그인 실패를 반복하면 로그가 Ubuntu 관제 서버의 Wazuh로 가고, Shuffle이 Gemini 요약을 받아 Slack으로 알린다. 관리자는 Cloudflare를 거쳐 관제 화면에 들어오고, Rocky에서 바로 들어오는 접속은 방화벽이 막는다."></picture></button><figcaption>전체 구성. 번호는 경보 한 건이 지나가는 순서입니다.</figcaption></figure></div>
+
+      <section class="sec"><h5>문제</h5><div>
+        <p>많은 위협을 <b>바로 알 수 있는 수단이 없었습니다.</b> 그래서 위험도와 요약을 자동으로 전달할 필요가 있었습니다. 만들면서 두 가지를 함께 확인했습니다.</p>
+        <ul class="cols two">
+          <li><b>AI가 보낸 알림을 그대로 믿어도 될까</b>분석 문장만 보내면 위험 등급이나 출발지가 틀려도 알아차리기 어렵습니다.</li>
+          <li><b>관제 화면은 누가 열 수 있을까</b>같은 내부망에 있는 다른 서버에서도 관제 화면의 로그인 주소로 바로 연결됐습니다.</li>
+        </ul>
+        <p>Zero Trust는 안쪽에 있는 사용자도 기본으로 믿지 않고 매번 확인하는 보안 원칙입니다. 이 프로젝트에서는 접속 경로와 AI 요약을 모두 확인할 대상으로 두었습니다.</p>
       </div></section>
-      <section class="sec"><h5>결과</h5><div><p>하루 만에 배치를 마쳤고, <b>남은 시간은 화면의 완성도</b>를 높이는 데 썼습니다.</p></div></section>
+
+      <section class="sec"><h5>서버 구성</h5><div>
+        <p>공격하는 서버, 공격받는 서버, 지켜보는 서버를 나눴습니다.</p>
+        <div class="tw" tabindex="0" role="region" aria-label="세 Linux 서버의 역할 표"><table>
+          <thead><tr><th scope="col">서버</th><th scope="col">역할</th><th scope="col">하는 일</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Kali Linux</th><td>공격 실습</td><td>없는 계정으로 SSH 로그인을 반복해서 실패시킴</td></tr>
+            <tr><th scope="row">Rocky Linux</th><td>감시 대상</td><td>로그인 기록을 Wazuh Agent가 관제 서버로 보냄</td></tr>
+            <tr><th scope="row">Ubuntu Linux</th><td>관제 서버</td><td>Wazuh와 Shuffle을 Docker로 실행. 방화벽과 Cloudflare 터널도 여기서 동작</td></tr>
+          </tbody></table></div>
+      </div></section>
+
+      <section class="sec"><h5>1. 탐지<small>Kali, Rocky, Wazuh</small></h5><div>
+        <p>Kali에서 Rocky로 없는 계정의 로그인을 반복했습니다. Wazuh는 한 번의 시도를 규칙 5710(5등급)으로, <b>같은 출발지에서 되풀이된 시도를 규칙 5712(10등급)</b>로 구분해 잡아냈습니다.</p>
+        <figure class="dia"><ol class="flow"><li>12:13:34<small>반복 시도 탐지</small></li><li>12:13:36<small>방화벽 차단 명령 실행</small></li><li>12:23:36<small>차단 해제 명령 실행</small></li></ol><figcaption>2026.12.09 Wazuh에 남은 기록. 명령이 실행된 것까지 확인했고, 실제로 접속이 막혔는지는 따로 시험해야 합니다.</figcaption></figure>
+      </div></section>
+
+      <section class="sec"><h5>2. 알림 자동화<small>Shuffle, Gemini, Slack</small></h5><div>
+        <p>경보가 생기면 Shuffle이 받아 Gemini에 요약을 맡기고 결과를 Slack으로 보냅니다. 알림을 설계하면서 두 가지를 정했습니다.</p>
+        <div class="tw" tabindex="0" role="region" aria-label="알림을 설계하며 정한 것 표"><table>
+          <thead><tr><th scope="col">결정</th><th scope="col">이유</th><th scope="col">감수한 점</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">원본 값과 AI 요약을 나눠 표시</th><td>AI가 틀려도 원본으로 바로 확인</td><td>요약의 품질은 따로 평가해야 함</td></tr>
+            <tr><th scope="row">로그 속 지시는 무시하고, 침해를 단정하지 않게 요청</th><td>근거 없는 단정이 판단을 흐릴 수 있음</td><td>대응은 사람이 직접 결정해야 함</td></tr>
+          </tbody></table></div>
+        <figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: Slack에 도착한 보안 알림"><picture><source media="(max-width:760px)" srcset="assets/img/zt-alert-m.webp" width="1280" height="484"><img src="assets/img/zt-alert.webp" width="2100" height="303" loading="lazy" alt="Slack에 도착한 보안 알림. 위쪽에는 규칙 5710, 5등급, 발생 시각, 이벤트 ID, 대상, 출발지가 원본 값으로 있고, 아래쪽에는 Gemini가 쓴 관측 사실, 위험도, 권장 조치가 있다."></picture></button><figcaption>실제로 받은 알림(2026.12.17 오후 12:29). 서버의 내부 주소는 가렸고, 출발지는 테스트용으로 넣은 주소입니다.</figcaption></figure>
+      </div></section>
+
+      <section class="sec"><h5>3. 검증<small>원본과 대조</small></h5><div>
+        <p><b>전송에 성공했다고 내용까지 맞는 것은 아니었습니다.</b> 도착한 알림을 이벤트 ID로 찾아 원본과 대조했고, 잘못 표시된 두 가지를 찾아 고쳤습니다.</p>
+        <figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 오류를 고치기 전과 고친 뒤의 Slack 알림"><picture><source media="(max-width:760px)" srcset="assets/img/zt-fix-m.webp" width="1240" height="1504"><img src="assets/img/zt-fix.webp" width="2100" height="654" loading="lazy" alt="고치기 전과 뒤의 Slack 알림 비교. 위험 등급이 2로 표시되던 것이 5로 바뀌었고, 새 경보에 붙던 과거 경보 재처리라는 문구가 사라졌다."></picture></button><figcaption>실제 Slack 화면의 일부. 네 알림은 서로 다른 테스트 경보입니다.</figcaption></figure>
+        <div class="tw" tabindex="0" role="region" aria-label="찾은 오류와 원인 표"><table>
+          <thead><tr><th scope="col">증상</th><th scope="col">원인</th><th scope="col">조치</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">5등급 경보가 2로 표시</th><td>연동 코드가 5~7등급을 2로 바꿔 보냄</td><td>AI와 Slack 모두 원본 등급을 쓰도록 교체</td></tr>
+            <tr><th scope="row">새 경보에 과거 재처리 문구</th><td>AI 요청문에 과거 경보를 언급한 지시가 남음</td><td>지시를 지우고 새 알림으로 확인</td></tr>
+            <tr><th scope="row">경보가 Shuffle에 도착하지 않음</th><td>연동 코드의 제외 목록에 규칙 5710이 있음</td><td>5710만 목록에서 빼고 나머지는 유지</td></tr>
+          </tbody></table></div>
+      </div></section>
+
+      <section class="sec"><h5>4. 접근통제<small>Cloudflare, nftables</small></h5><div>
+        <div class="row"><p>관리자는 Cloudflare에서 본인 확인을 거쳐 관제 화면에 들어옵니다. 그런데 같은 내부망의 Rocky에서는 <b>이 확인을 거치지 않고 로그인 화면까지</b> 바로 갈 수 있었습니다.</p><figure class="fig"><button class="zoom" type="button" aria-label="크게 보기: 차단하기 전 Rocky에서 관제 화면에 접속한 결과"><img src="assets/img/zt-direct.webp" width="1456" height="472" loading="lazy" alt="터미널 화면. Rocky에서 관제 서버로 접속하자 302 응답과 함께 로그인 주소가 돌아왔다."></button><figcaption>차단하기 전 Rocky에서 접속한 결과. 로그인 화면으로 안내하는 응답이 돌아왔습니다.</figcaption></figure></div>
+        <p>그래서 Ubuntu 방화벽에서 관제 화면으로 바로 들어오는 접속만 막았습니다. Docker가 접속을 컨테이너로 넘기기 전에 걸러야 해서, <b>규칙을 그보다 앞 단계에</b> 두었습니다.</p>
+        <div class="tw sql" tabindex="0" role="region" aria-label="관제 화면 직접 접속을 막는 방화벽 규칙"><pre>table inet aleph_zt_guard {
+    chain protect_dashboard {
+        type filter <b>hook prerouting priority -110</b>; policy accept;
+        iifname "ens33" fib daddr type local <b>tcp dport 443 counter drop</b>
+    }
+}</pre></div>
+        <p>시험할 때는 10분 뒤 자동으로 되돌아가게 예약했습니다. 허용할 길과 막을 길을 같은 시간대에 확인한 다음 상시 규칙으로 바꿨습니다.</p>
+        <div class="tw" tabindex="0" role="region" aria-label="방화벽 적용 전후 접속 비교 표"><table class="vs">
+          <thead><tr><th scope="col">경로</th><th scope="col">적용 전</th><th scope="col">적용 뒤</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">관리자 PC에서 Cloudflare를 거쳐 접속</th><td>접속 가능</td><td class="ok">접속 유지</td></tr>
+            <tr><th scope="row">Rocky에서 관제 화면으로 직접 접속</th><td>로그인 화면으로 연결</td><td>5초 뒤 시간 초과</td></tr>
+            <tr><th scope="row">Rocky의 로그 수집</th><td>연결됨</td><td class="ok">연결 유지</td></tr>
+          </tbody></table></div>
+        <div class="pt"><h6>들어온 뒤의 권한도 나눴습니다</h6><p>통합 로그인(Keycloak)으로 역할을 전달하고, 계정마다 할 수 있는 일을 확인했습니다.</p>
+        <div class="tw" tabindex="0" role="region" aria-label="역할별 권한 확인 결과 표"><table>
+          <thead><tr><th scope="col">역할</th><th scope="col">준 권한</th><th scope="col">확인한 결과</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">관리자</th><td>전체 관리</td><td>관리자 역할만 적용된 것을 확인</td></tr>
+            <tr><th scope="row">분석가</th><td>경보 조회</td><td>경보 897건 조회 성공, 역할 관리 요청은 거부</td></tr>
+            <tr><th scope="row">일반 사용자</th><td>없음</td><td>관제 화면 진입 차단</td></tr>
+          </tbody></table></div></div>
+      </div></section>
+
+      <section class="sec"><h5>결과</h5><div>
+        <p>등급 오류를 고친 뒤 Rocky에서 만든 테스트 경보 3건이 <b>모두 자동으로 처리돼 Slack에 도착</b>했습니다. 시간은 Shuffle이 시작해서 끝날 때까지 쟀습니다.</p>
+        <div class="tw" tabindex="0" role="region" aria-label="테스트 경보 3건의 처리 시간과 확인 결과 표"><table>
+          <thead><tr><th scope="col">시작과 완료(2026.12.17)</th><th scope="col">걸린 시간</th><th scope="col">받은 알림에서 확인한 것</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">12:29:13 → 12:29:32</th><td>19초</td><td>원본 등급 5가 그대로 표시됨</td></tr>
+            <tr><th scope="row">15:24:57 → 15:25:15</th><td>18초</td><td>등급은 맞지만 과거 재처리 문구가 잘못 붙음</td></tr>
+            <tr><th scope="row">15:33:49 → 15:34:02</th><td>13초</td><td>등급과 문구 모두 정상</td></tr>
+          </tbody></table></div>
+      </div></section>
+
+      <section class="sec"><h5>한계와 다음</h5><div>
+        <ul class="cols">
+          <li><b>말할 수 있는 범위</b>교육 환경의 테스트 3건이라 운영 성과로 볼 수 없습니다. Kali로 만든 반복 시도 경보는 나중에 기록을 다시 넣어 전달만 확인했습니다.</li>
+          <li><b>아직 시험하지 못한 것</b>허용하지 않은 계정이 거부되는지, 서버를 다시 켠 뒤에도 차단이 유지되는지 확인해야 합니다.</li>
+          <li><b>다음에 할 일</b>같은 경보를 넣으면 기대한 요약이 나오는지 자동으로 검사하고, 반복되는 경보는 묶어서 보내려 합니다.</li>
+        </ul>
+      </div></section>
     </article>
 
-    <h4 class="others">실습과 진행 중인 프로젝트</h4>
+    <h4 class="others">다른 프로젝트와 실습</h4>
+    <details class="proj" id="c-mcp"><summary>
+      <span class="s-n" aria-hidden="true">MCP<small>Figma</small></span>
+      <span class="s-t"><span class="s-h" role="heading" aria-level="5">Claude와 MCP로 Figma 차트 배치 자동화</span><span class="s-m">완료</span><span class="s-r">3일 넘게 걸릴 차트 19개 배치를 하루 만에 마쳤습니다.</span></span></summary>
+      <div class="body">
+        <ul class="nums">
+          <li><b>19개</b>배치를 자동화한 차트</li>
+          <li><b>3일 이상 → 하루</b>예상한 수작업과 실제 걸린 시간</li>
+        </ul>
+        <section class="sec"><h6>문제</h6><div><p>차트 19개를 Figma 화면에 하나씩 옮겨 맞추는 일이 남아 있었습니다. 손으로 하면 3일이 넘게 걸릴 것으로 예상했습니다.</p></div></section>
+        <section class="sec"><h6>행동</h6><div>
+          <p>AI가 다른 프로그램을 직접 다룰 수 있게 잇는 방식인 MCP로 Claude와 Figma를 연결하고, 반복되는 배치 작업을 맡겼습니다.</p>
+          <figure class="dia"><ol class="flow"><li>차트 19개</li><li>Claude</li><li>MCP로 Figma에 연결</li><li>화면에 배치</li></ol><figcaption>자동화한 작업의 흐름(개념 도식)</figcaption></figure>
+        </div></section>
+        <section class="sec"><h6>결과</h6><div><p>하루 만에 배치를 마쳤고, <b>남은 시간은 화면의 완성도</b>를 높이는 데 썼습니다.</p></div></section>
+      </div></details>
+
     <details class="proj" id="c-hack"><summary>
       <img src="assets/img/hack-k2.webp" alt="" loading="lazy" width="967" height="601">
       <span class="s-t"><span class="s-h" role="heading" aria-level="5">해킹한 사람은 둘일까, 셋일까</span><span class="s-m">개인 실습 · Python · 완료</span><span class="s-r">접속 기록 334건을 묶어 공격자 수를 추정했습니다.</span></span></summary>
@@ -887,14 +1132,6 @@ html:not(.js) .deck-bar button,html:not(.js) .deck-bar span{display:none}
           <figure class="dia"><ol class="flow"><li>Linux</li><li>Docker 컨테이너</li><li>Nginx·Apache</li><li>접속 확인과 오류 해결</li></ol><figcaption>실습하는 순서(개념 도식)</figcaption></figure>
         </div></section>
         <section class="sec"><h6>왜 배우나</h6><div><p>분석을 넘어 데이터가 놓이는 시스템 인프라까지 이해를 넓히기 위해서입니다.</p></div></section>
-      </div></details>
-
-    <details class="proj" id="c-null"><summary>
-      <span class="s-n" aria-hidden="true">ZERO<small>trust</small></span>
-      <span class="s-t"><span class="s-h" role="heading" aria-level="5">Nulltrust 보안관제 캡스톤</span><span class="s-m">SKT ALEPH · <b class="ing">진행 중</b></span><span class="s-r">Zero Trust와 보안관제 자동화를 잇는 방법을 찾고 있습니다.</span></span></summary>
-      <div class="body">
-        <section class="sec"><h6>주제</h6><div><p>Zero Trust는 안쪽 사용자도 기본으로 믿지 않고 매번 확인하는 보안 원칙입니다. 이 원칙을 보안관제 자동화와 연결하는 방안을 공부하고 있습니다.</p></div></section>
-        <section class="sec"><h6>지금</h6><div><p>학습하며 진행하는 중이라 공개할 수 있는 결과는 아직 없습니다.</p></div></section>
       </div></details>
   </div>
 
@@ -1024,7 +1261,7 @@ html:not(.js) .deck-bar button,html:not(.js) .deck-bar span{display:none}
     <section class="sec lic"><h4>데이터</h4><ul>
       <li><b>빅데이터분석기사</b><span>2026.07</span><a href="#c-credit">신용평가 모델링</a></li>
       <li><b>ADsP</b><em>데이터분석 준전문가</em><span>2024.06</span></li>
-      <li><b>SQLD</b><em>SQL 개발자</em><span>2024.04</span><a href="#c-fin">가상 금융거래 DB 분석</a></li>
+      <li><b>SQLD</b><em>SQL 개발자</em><span>2024.04</span><a href="#c-fin">금융거래 DB 분석</a></li>
     </ul></section>
     <section class="sec lic"><h4>금융</h4><ul>
       <li><b>생명보험설계사</b><em>자격시험 합격</em><span>2025.08</span><a href="#c-teach">금융 상담 경험</a></li>
@@ -1074,7 +1311,7 @@ html:not(.js) .deck-bar button,html:not(.js) .deck-bar span{display:none}
   <div class="tl-wrap">
     <div class="card reveal">
       <div class="tl"><div class="when">2026 — NOW</div><div><h3>SKT ALEPH</h3>
-        <ul><li>AI 기반 정보보안 교육</li><li>Linux·Docker 실습, 보안관제 캡스톤(진행 중)</li></ul><a class="go" href="#p-security">View work<span class="sr">: AI &amp; Security</span> →</a></div></div>
+        <ul><li>AI 기반 정보보안 교육, Linux·Docker 실습</li><li>Zero Trust 보안관제 자동화(진행 중)</li></ul><a class="go" href="#p-security">View work<span class="sr">: AI &amp; Security</span> →</a></div></div>
       <div class="tl"><div class="when">2026.03 — NOW</div><div><h3>L.E.T. Speech Club</h3>
         <ul><li>37기 부원, 38기 회장</li><li>정규 세션, 교류행사, 컨퍼런스 총괄</li></ul><a class="go" href="#c-let">View work<span class="sr">: L.E.T. 회장</span> →</a></div></div>
       <div class="tl"><div class="when">2025.09 — 2025.12</div><div><h3>한국외대 통계학과 연구실</h3>
