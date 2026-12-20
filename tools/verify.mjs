@@ -290,7 +290,7 @@ try {
   if (a.errors.length) console.log(a.errors);
 
   if (!prod) {
-    const was = execFileSync('git', ['show', 'main:index.html'], { encoding: 'utf8', maxBuffer: 1e8 }).split('\n');
+    const was = execFileSync('git', ['show', 'origin/main:index.html'], { encoding: 'utf8', maxBuffer: 1e8 }).split('\n');
     const now = readFileSync('public/index.html', 'utf8').split('\n');
     let i = 0; for (const line of now) if (line === was[i] || (was[i]?.includes('id="nav"') && line.replace('<a href="#private"><span data-ko="비공개">Private</span></a>', '') === was[i])) i++;
     check('C11', `1번 페이지 ${was.length}줄이 순서대로 모두 남음(메뉴 한 칸과 새 구역만 추가)`, i === was.length);

@@ -1,6 +1,6 @@
 # 검증 기록 (로컬 http://localhost:3008)
 
-2026. 12. 20. 오후 2:10:09에 `npm run verify`가 자동으로 쓴 파일입니다. 41개 중 **41개 통과**.
+2026. 12. 20. 오후 2:19:12에 `npm run verify`가 자동으로 쓴 파일입니다. 41개 중 **41개 통과**.
 
 - 실제 크롬과 크롬의 **가상 인증기**로 실행했습니다. 사람이 쓰는 구글 비밀번호 관리자나 Windows Hello로 한 기록이 아닙니다.
 - 시험 계정 두 개와 그 안의 내용은 모두 지어낸 것이고(`seed.example.json`), 검사가 끝나면 지웁니다.
@@ -48,7 +48,7 @@
 | - | 두 개를 동시에 지워도 하나는 남음 | 통과 |
 | C46 | 모두 잃으면 새 등록 링크로 복구 | 통과 |
 | - | 화면 오류와 보안 정책 위반 없음 | 통과 |
-| C11 | 1번 페이지 1267줄이 순서대로 모두 남음(메뉴 한 칸과 새 구역만 추가) | 통과 |
+| C11 | 1번 페이지 1505줄이 순서대로 모두 남음(메뉴 한 칸과 새 구역만 추가) | 통과 |
 
 ## 1. 로그인 없이 열기 (C15~C18)
 
@@ -64,7 +64,7 @@ GET /api/notes
 **거절: 쿠키 없이 실제로 있는 자료 하나를 직접 요청**
 
 ```http
-GET /api/notes/522bc179-f9a6-416d-a497-f6f7b7c4858e
+GET /api/notes/51434676-b558-4c29-ba7e-bdaddb49106c
 
 → HTTP 401
 {"error":{"code":"UNAUTHENTICATED","message":"패스키로 들어와야 볼 수 있습니다."}}
@@ -77,8 +77,8 @@ GET /api/notes/522bc179-f9a6-416d-a497-f6f7b7c4858e
 
 ```json
 {
-  "첫 번째": "kjY8M_f9TUHrV0x-hJsvo3ueLXwnCLfbfvQjmHbvnuI",
-  "두 번째": "JbeFtF7FcEmNSHqqJGp66jwXwYLNCc7GPTTJ6KHrNTY"
+  "첫 번째": "SURxuoS5S-26rztRDigAz9gXLBZ5Z1bllxkqMRmqPrw",
+  "두 번째": "rTUOckSDIWKuT0-J1HzYoTDxoUj2S4Wb8X6hbqi9H7A"
 }
 ```
 
@@ -88,11 +88,11 @@ GET /api/notes/522bc179-f9a6-416d-a497-f6f7b7c4858e
 {
   "멈추기 전 서버": {
     "패스키": 0,
-    "챌린지": 22
+    "챌린지": 32
   },
   "멈춘 뒤 서버": {
     "패스키": 0,
-    "챌린지": 22
+    "챌린지": 32
   }
 }
 ```
@@ -104,17 +104,17 @@ POST /api/register/verify
 {
   "name": "노트북",
   "response": {
-    "id": "gHBFzovfwcOrfmmXSKxSOnlJbKMN2K8nhUBO3xsohpU",
-    "rawId": "gHBFzovfwcOrfmmXSKxSOnlJbKMN2K8nhUBO3xsohpU",
+    "id": "ygk3J6riVASYXd1d-88k5kaGwXjFA21KBROfXyc7f-o",
+    "rawId": "ygk3J6riVASYXd1d-88k5kaGwXjFA21KBROfXyc7f-o",
     "response": {
-      "attestationObject": "o2NmbXRkbm9uZWdhdHRTdG10oGhhdXRoRGF0YVikSZYN5YgOjGh0NBcPZHZgW4_krrmihjLHmVzzuoMdl2NFAAAAAQECAwQFBgcIAQIDBAUGBwgAIIBwRc6L38HDq35pl0isUjp5SWyjDdivJ4VATt8bKIaVpQECAyYgASFYILiG6gxZH4WK4lHfGJWApJmWuhOySugG61YDgHi6kVc6IlggtcwaaKv_ZPLjiTErrcAhY6v2APnsPqefo3mvuJsw6jo",
-      "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoibXYzU0RpaUdITHJnaDVVTUsxQ0gzLW9BSU8tZkRBaXFqQzZhRG9rRlFBMCIsIm9yaWdpbiI6Imh0dHA6Ly9sb2NhbGhvc3Q6MzAwOCIsImNyb3NzT3JpZ2luIjpmYWxzZSwib3RoZXJfa2V5c19jYW5fYmVfYWRkZWRfaGVyZSI6ImRvIG5vdCBjb21wYXJlIGNsaWVudERhdGFKU09OIGFnYWluc3QgYSB0ZW1wbGF0ZS4gU2VlIGh0dHBzOi8vZ29vLmdsL3lhYlBleCJ9",
+      "attestationObject": "o2NmbXRkbm9uZWdhdHRTdG10oGhhdXRoRGF0YVikSZYN5YgOjGh0NBcPZHZgW4_krrmihjLHmVzzuoMdl2NFAAAAAQECAwQFBgcIAQIDBAUGBwgAIMoJNyeq4lQEmF3dXfvPJOZGhsF4xQNtSgUTn18nO3_qpQECAyYgASFYIJJP_4BL6CHEFnzX7g2hUpoa2SxrusWEv6Xwrex6_T3bIlggwvN1YsWlbiVCokCWn1LRcXKa0RdHa93bBwnHypZCC10",
+      "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoibWZvblNKS2N3ZzZJeC1UVHh3Z0hmalVHVWMtbEE3Vkd4aVRwcFA2NlJmUSIsIm9yaWdpbiI6Imh0dHA6Ly9sb2NhbGhvc3Q6MzAwOCIsImNyb3NzT3JpZ2luIjpmYWxzZX0",
       "transports": [
         "internal"
       ],
       "publicKeyAlgorithm": -7,
-      "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEuIbqDFkfhYriUd8YlYCkmZa6E7JK6AbrVgOAeLqRVzq1zBpoq_9k8uOJMSutwCFjq_YA-ew-p5-jea-4mzDqOg",
-      "authenticatorData": "SZYN5YgOjGh0NBcPZHZgW4_krrmihjLHmVzzuoMdl2NFAAAAAQECAwQFBgcIAQIDBAUGBwgAIIBwRc6L38HDq35pl0isUjp5SWyjDdivJ4VATt8bKIaVpQECAyYgASFYILiG6gxZH4WK4lHfGJWApJmWuhOySugG61YDgHi6kVc6IlggtcwaaKv_ZPLjiTErrcAhY6v2APnsPqefo3mvuJsw6jo"
+      "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEkk__gEvoIcQWfNfuDaFSmhrZLGu6xYS_pfCt7Hr9PdvC83VixaVuJUKiQJafUtFxcprRF0dr3dsHCcfKlkILXQ",
+      "authenticatorData": "SZYN5YgOjGh0NBcPZHZgW4_krrmihjLHmVzzuoMdl2NFAAAAAQECAwQFBgcIAQIDBAUGBwgAIMoJNyeq4lQEmF3dXfvPJOZGhsF4xQNtSgUTn18nO3_qpQECAyYgASFYIJJP_4BL6CHEFnzX7g2hUpoa2SxrusWEv6Xwrex6_T3bIlggwvN1YsWlbiVCokCWn1LRcXKa0RdHa93bBwnHypZCC10"
     },
     "type": "public-key",
     "clientExtensionResults": {
@@ -137,8 +137,8 @@ POST /api/register/verify
   "kty(키 종류)": 2,
   "alg(알고리즘)": -7,
   "crv(곡선)": 1,
-  "x(공개 좌표)": "uIbqDFkfhYriUd8YlYCkmZa6E7JK6AbrVgOAeLqRVzo",
-  "y(공개 좌표)": "tcwaaKv_ZPLjiTErrcAhY6v2APnsPqefo3mvuJsw6jo"
+  "x(공개 좌표)": "kk__gEvoIcQWfNfuDaFSmhrZLGu6xYS_pfCt7Hr9Pds",
+  "y(공개 좌표)": "wvN1YsWlbiVCokCWn1LRcXKa0RdHa93bBwnHypZCC10"
 }
 ```
 
@@ -146,17 +146,17 @@ POST /api/register/verify
 
 ```json
 {
-  "id": "gHBFzovfwcOrfmmXSKxSOnlJbKMN2K8nhUBO3xsohpU",
+  "id": "ygk3J6riVASYXd1d-88k5kaGwXjFA21KBROfXyc7f-o",
   "account_id": "(계정 A)",
   "name": "노트북",
-  "public_key": "a5010203262001215820b886ea0c591f858ae251df189580a49996ba13b24ae806eb56038078ba91573a225820b5cc1a68abff64f2e389312badc02163abf600f9ec3ea79fa379afb89b30ea3a",
+  "public_key": "a5010203262001215820924fff804be821c4167cd7ee0da1529a1ad92c6bbac584bfa5f0adec7afd3ddb225820c2f37562c5a56e2542a240969f52d171729ad117476bdddb0709c7ca96420b5d",
   "counter": "1",
   "transports": [
     "internal"
   ],
   "aaguid": "01020304-0506-0708-0102-030405060708",
   "backed_up": false,
-  "created_at": "2026-12-20T05:10:17.339Z",
+  "created_at": "2026-12-20T05:19:19.023Z",
   "last_used_at": null
 }
 ```
@@ -178,8 +178,8 @@ POST /api/register/options
 
 ```json
 {
-  "첫 번째": "rNt6u6B29an49Akhz0qqB3V4WQDuzJuSdB25qYLamxU",
-  "두 번째": "a0ZmrXhJqQpzTXEjLIlxvxgO_CSyTPe5n6ReZENgxdc"
+  "첫 번째": "JozMqYx-SV-gPdR7ErDlX0AmTt1q6j-PY8EavJxCQiw",
+  "두 번째": "pwtv8q0DLh_d-YxUu8r4vALr0s_rAqHpLE0w276K8E0"
 }
 ```
 
@@ -188,7 +188,7 @@ POST /api/register/options
 ```http
 POST /api/login/verify
 Cookie: __Host-flow=(가림)
-{"response":{"id":"gHBFzovfwcOrfmmXSKxSOnlJbKMN2K8nhUBO3xsohpU","rawId":"gHBFzovfwcOrfmmXSKxSOnlJbKMN2K8nhUBO3xsohpU","response":{"authenticatorData":"SZYN5YgOjGh0NBcPZHZgW4_krrmihjLHmVzzuoMdl2MFAAAAAw","clientDataJSON":"eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoick50NnU2QjI5YW40OUFraHowcXFCM1Y0V1FEdXpKdVNkQjI1cVlMYW14VSIsIm9yaWdpbiI6Imh0dHA6Ly9sb2NhbGhvc3Q6MzAwOCIsImNyb3NzT3JpZ2luIjpmYWxzZX0","signature":"MEQCIBcarDipMflhI2rbBjjWiapyuLi03sNYftCoVXLhIt49AiAwxUG5paVeHuFpT9EmrzmEGAQjLWcKTsg2xcTjGFDxvw","userHandle":"MWYzYjJjMmEtOGQyMC00YTE2LThhYzAtZjQ0OWQ3ZTg4OTAx"},"type":"public-key","clientExtensionResults":{},"authenticatorAttachment":"platform"}}
+{"response":{"id":"ygk3J6riVASYXd1d-88k5kaGwXjFA21KBROfXyc7f-o","rawId":"ygk3J6riVASYXd1d-88k5kaGwXjFA21KBROfXyc7f-o","response":{"authenticatorData":"SZYN5YgOjGh0NBcPZHZgW4_krrmihjLHmVzzuoMdl2MFAAAAAw","clientDataJSON":"eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiSm96TXFZeC1TVi1nUGRSN0VyRGxYMEFtVHQxcTZqLVBZOEVhdkp4Q1FpdyIsIm9yaWdpbiI6Imh0dHA6Ly9sb2NhbGhvc3Q6MzAwOCIsImNyb3NzT3JpZ2luIjpmYWxzZX0","signature":"MEYCIQDEYdE8cDlmGe0GsUEIzhxggyu-qQBrqgAqE7N-3dqckAIhAKyhfMy7jDsvwbcJqzE3KfQngl3mYGinlE_iz78ZlrRm","userHandle":"NDJlZWMwOTUtZWJhZi00ZDU5LWFkZTYtZjE0MmViMmRkZDQ3"},"type":"public-key","clientExtensionResults":{},"authenticatorAttachment":"platform"}}
 
 → HTTP 200
 {"loggedIn":true}
@@ -199,7 +199,7 @@ Cookie: __Host-flow=(가림)
 ```http
 POST /api/login/verify
 Cookie: __Host-flow=(가림)
-{"response":{"id":"gHBFzovfwcOrfmmXSKxSOnlJbKMN2K8nhUBO3xsohpU","rawId":"gHBFzovfwcOrfmmXSKxSOnlJbKMN2K8nhUBO3xsohpU","response":{"authenticatorData":"SZYN5YgOjGh0NBcPZHZgW4_krrmihjLHmVzzuoMdl2MFAAAABA","clientDataJSON":"eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiYTBabXJYaEpxUXB6VFhFakxJbHh2eGdPX0NTeVRQZTVuNlJlWkVOZ3hkYyIsIm9yaWdpbiI6Imh0dHA6Ly9sb2NhbGhvc3Q6MzAwOCIsImNyb3NzT3JpZ2luIjpmYWxzZX0","signature":"MEUCIQCXCB3iVfgZM1IlTaxKj3bkEC8PziHpn13_62ch6QXGMAIgXyfeWG3NG4qZp3U3poDL2i9N70r9QQCRH_or6zygv8A","userHandle":"MWYzYjJjMmEtOGQyMC00YTE2LThhYzAtZjQ0OWQ3ZTg4OTAx"},"type":"public-key","clientExtensionResults":{},"authenticatorAttachment":"platform"}}
+{"response":{"id":"ygk3J6riVASYXd1d-88k5kaGwXjFA21KBROfXyc7f-o","rawId":"ygk3J6riVASYXd1d-88k5kaGwXjFA21KBROfXyc7f-o","response":{"authenticatorData":"SZYN5YgOjGh0NBcPZHZgW4_krrmihjLHmVzzuoMdl2MFAAAABA","clientDataJSON":"eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoicHd0djhxMERMaF9kLVl4VXU4cjR2QUxyMHNfckFxSHBMRTB3Mjc2SzhFMCIsIm9yaWdpbiI6Imh0dHA6Ly9sb2NhbGhvc3Q6MzAwOCIsImNyb3NzT3JpZ2luIjpmYWxzZX0","signature":"MEUCIQDImUvyIRfl626Mt-omv6bkjWUOwT2H-aAar4oM_AN2AgIgc5xS3Kwkcz58H2XnbuLnF8E43W0jAKwCUqajiL17-eU","userHandle":"NDJlZWMwOTUtZWJhZi00ZDU5LWFkZTYtZjE0MmViMmRkZDQ3"},"type":"public-key","clientExtensionResults":{},"authenticatorAttachment":"platform"}}
 
 → HTTP 401
 {"error":{"code":"SIGNATURE_REJECTED","message":"서명을 확인하지 못했습니다."}}
@@ -210,7 +210,7 @@ Cookie: __Host-flow=(가림)
 ```http
 POST /api/login/verify
 Cookie: __Host-flow=(가림)
-{"response":{"id":"gHBFzovfwcOrfmmXSKxSOnlJbKMN2K8nhUBO3xsohpU","rawId":"gHBFzovfwcOrfmmXSKxSOnlJbKMN2K8nhUBO3xsohpU","response":{"authenticatorData":"SZYN5YgOjGh0NBcPZHZgW4_krrmihjLHmVzzuoMdl2MFAAAAAw","clientDataJSON":"eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoick50NnU2QjI5YW40OUFraHowcXFCM1Y0V1FEdXpKdVNkQjI1cVlMYW14VSIsIm9yaWdpbiI6Imh0dHA6Ly9sb2NhbGhvc3Q6MzAwOCIsImNyb3NzT3JpZ2luIjpmYWxzZX0","signature":"MEQCIBcarDipMflhI2rbBjjWiapyuLi03sNYftCoVXLhIt49AiAwxUG5paVeHuFpT9EmrzmEGAQjLWcKTsg2xcTjGFDxvw","userHandle":"MWYzYjJjMmEtOGQyMC00YTE2LThhYzAtZjQ0OWQ3ZTg4OTAx"},"type":"public-key","clientExtensionResults":{},"authenticatorAttachment":"platform"}}
+{"response":{"id":"ygk3J6riVASYXd1d-88k5kaGwXjFA21KBROfXyc7f-o","rawId":"ygk3J6riVASYXd1d-88k5kaGwXjFA21KBROfXyc7f-o","response":{"authenticatorData":"SZYN5YgOjGh0NBcPZHZgW4_krrmihjLHmVzzuoMdl2MFAAAAAw","clientDataJSON":"eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiSm96TXFZeC1TVi1nUGRSN0VyRGxYMEFtVHQxcTZqLVBZOEVhdkp4Q1FpdyIsIm9yaWdpbiI6Imh0dHA6Ly9sb2NhbGhvc3Q6MzAwOCIsImNyb3NzT3JpZ2luIjpmYWxzZX0","signature":"MEYCIQDEYdE8cDlmGe0GsUEIzhxggyu-qQBrqgAqE7N-3dqckAIhAKyhfMy7jDsvwbcJqzE3KfQngl3mYGinlE_iz78ZlrRm","userHandle":"NDJlZWMwOTUtZWJhZi00ZDU5LWFkZTYtZjE0MmViMmRkZDQ3"},"type":"public-key","clientExtensionResults":{},"authenticatorAttachment":"platform"}}
 
 → HTTP 401
 {"error":{"code":"CHALLENGE_USED","message":"이미 사용한 챌린지입니다. 처음부터 다시 시도해 주세요."}}
@@ -221,7 +221,7 @@ Cookie: __Host-flow=(가림)
 ```http
 POST /api/login/verify
 Cookie: __Host-flow=(가림)
-{"response":{"id":"gHBFzovfwcOrfmmXSKxSOnlJbKMN2K8nhUBO3xsohpU","rawId":"gHBFzovfwcOrfmmXSKxSOnlJbKMN2K8nhUBO3xsohpU","response":{"authenticatorData":"SZYN5YgOjGh0NBcPZHZgW4_krrmihjLHmVzzuoMdl2MFAAAAAw","clientDataJSON":"eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoick50NnU2QjI5YW40OUFraHowcXFCM1Y0V1FEdXpKdVNkQjI1cVlMYW14VSIsIm9yaWdpbiI6Imh0dHA6Ly9sb2NhbGhvc3Q6MzAwOCIsImNyb3NzT3JpZ2luIjpmYWxzZX0","signature":"MEQCIBcarDipMflhI2rbBjjWiapyuLi03sNYftCoVXLhIt49AiAwxUG5paVeHuFpT9EmrzmEGAQjLWcKTsg2xcTjGFDxvw","userHandle":"MWYzYjJjMmEtOGQyMC00YTE2LThhYzAtZjQ0OWQ3ZTg4OTAx"},"type":"public-key","clientExtensionResults":{},"authenticatorAttachment":"platform"}}
+{"response":{"id":"ygk3J6riVASYXd1d-88k5kaGwXjFA21KBROfXyc7f-o","rawId":"ygk3J6riVASYXd1d-88k5kaGwXjFA21KBROfXyc7f-o","response":{"authenticatorData":"SZYN5YgOjGh0NBcPZHZgW4_krrmihjLHmVzzuoMdl2MFAAAAAw","clientDataJSON":"eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiSm96TXFZeC1TVi1nUGRSN0VyRGxYMEFtVHQxcTZqLVBZOEVhdkp4Q1FpdyIsIm9yaWdpbiI6Imh0dHA6Ly9sb2NhbGhvc3Q6MzAwOCIsImNyb3NzT3JpZ2luIjpmYWxzZX0","signature":"MEYCIQDEYdE8cDlmGe0GsUEIzhxggyu-qQBrqgAqE7N-3dqckAIhAKyhfMy7jDsvwbcJqzE3KfQngl3mYGinlE_iz78ZlrRm","userHandle":"NDJlZWMwOTUtZWJhZi00ZDU5LWFkZTYtZjE0MmViMmRkZDQ3"},"type":"public-key","clientExtensionResults":{},"authenticatorAttachment":"platform"}}
 
 → HTTP 401
 {"error":{"code":"SIGNATURE_REJECTED","message":"서명을 확인하지 못했습니다."}}
@@ -236,7 +236,7 @@ GET /api/notes
 Cookie: __Host-session=(가림)
 
 → HTTP 200
-{"account":"예시 계정 A","count":3,"notes":[{"id":"522bc179-f9a6-416d-a497-f6f7b7c4858e","category":"준비 중인 프로젝트","title":"동네 빵집 재고 예측","body":"가상의 빵집 '아침결'의 판매 기록을 만들어 요일별 수요를 예측해 본다."},{"id":"ca226473-ac71-46cb-a987-f8c584544895","category":"지원하려는 곳","title":"가상 회사 '물결은행' 데이터팀","body":"가상의 회사다. 포트폴리오 첫 장을 심사 기준 이야기로 바꾼다."},{"id":"4d1bb5b4-820a-4ed3-9309-667d76c69106","category":"개인 회고","title":"발표 연습에서 배운 것","body":"결론을 먼저 말하니 질문이 줄었다. 지어낸 회고다."}]}
+{"account":"예시 계정 A","count":3,"notes":[{"id":"51434676-b558-4c29-ba7e-bdaddb49106c","category":"준비 중인 프로젝트","title":"동네 빵집 재고 예측","body":"가상의 빵집 '아침결'의 판매 기록을 만들어 요일별 수요를 예측해 본다."},{"id":"8f87e248-9c1f-4145-872e-60829ad6b01a","category":"지원하려는 곳","title":"가상 회사 '물결은행' 데이터팀","body":"가상의 회사다. 포트폴리오 첫 장을 심사 기준 이야기로 바꾼다."},{"id":"74a1af20-5968-4dc1-b178-5c0aa098539a","category":"개인 회고","title":"발표 연습에서 배운 것","body":"결론을 먼저 말하니 질문이 줄었다. 지어낸 회고다."}]}
 ```
 
 **로그아웃**
@@ -266,17 +266,17 @@ Cookie: __Host-session=(가림)
 **성공: A의 패스키로 A의 자료**
 
 ```http
-GET /api/notes/522bc179-f9a6-416d-a497-f6f7b7c4858e
+GET /api/notes/51434676-b558-4c29-ba7e-bdaddb49106c
 Cookie: __Host-session=(가림)
 
 → HTTP 200
-{"id":"522bc179-f9a6-416d-a497-f6f7b7c4858e","category":"준비 중인 프로젝트","title":"동네 빵집 재고 예측","body":"가상의 빵집 '아침결'의 판매 기록을 만들어 요일별 수요를 예측해 본다."}
+{"id":"51434676-b558-4c29-ba7e-bdaddb49106c","category":"준비 중인 프로젝트","title":"동네 빵집 재고 예측","body":"가상의 빵집 '아침결'의 판매 기록을 만들어 요일별 수요를 예측해 본다."}
 ```
 
 **거절: A의 패스키로 B의 자료**
 
 ```http
-GET /api/notes/eed9fde8-4f38-4a1a-88f8-b6133d32ff12
+GET /api/notes/0a13e98b-5bf3-4efe-a363-59d1309c078b
 Cookie: __Host-session=(가림)
 
 → HTTP 403
@@ -288,17 +288,17 @@ B의 자료 건수: 거절 전 4건, 거절 뒤 4건
 **성공: B의 패스키로 B의 자료**
 
 ```http
-GET /api/notes/eed9fde8-4f38-4a1a-88f8-b6133d32ff12
+GET /api/notes/0a13e98b-5bf3-4efe-a363-59d1309c078b
 Cookie: __Host-session=(가림)
 
 → HTTP 200
-{"id":"eed9fde8-4f38-4a1a-88f8-b6133d32ff12","category":"준비 중인 프로젝트","title":"가상 도서관 좌석 지도","body":"가상의 '솔숲도서관' 좌석 이용 기록으로 빈자리 지도를 그린다."}
+{"id":"0a13e98b-5bf3-4efe-a363-59d1309c078b","category":"준비 중인 프로젝트","title":"가상 도서관 좌석 지도","body":"가상의 '솔숲도서관' 좌석 이용 기록으로 빈자리 지도를 그린다."}
 ```
 
 **거절: B의 패스키로 A의 자료**
 
 ```http
-GET /api/notes/522bc179-f9a6-416d-a497-f6f7b7c4858e
+GET /api/notes/51434676-b558-4c29-ba7e-bdaddb49106c
 Cookie: __Host-session=(가림)
 
 → HTTP 403
@@ -314,13 +314,13 @@ GET /api/notes?account=example-b&slug=example-b
 Cookie: __Host-session=(가림)
 
 → HTTP 200
-{"account":"예시 계정 A","count":3,"notes":[{"id":"522bc179-f9a6-416d-a497-f6f7b7c4858e","category":"준비 중인 프로젝트","title":"동네 빵집 재고 예측","body":"가상의 빵집 '아침결'의 판매 기록을 만들어 요일별 수요를 예측해 본다."},{"id":"ca226473-ac71-46cb-a987-f8c584544895","category":"지원하려는 곳","title":"가상 회사 '물결은행' 데이터팀","body":"가상의 회사다. 포트폴리오 첫 장을 심사 기준 이야기로 바꾼다."},{"id":"4d1bb5b4-820a-4ed3-9309-667d76c69106","category":"개인 회고","title":"발표 연습에서 배운 것","body":"결론을 먼저 말하니 질문이 줄었다. 지어낸 회고다."}]}
+{"account":"예시 계정 A","count":3,"notes":[{"id":"51434676-b558-4c29-ba7e-bdaddb49106c","category":"준비 중인 프로젝트","title":"동네 빵집 재고 예측","body":"가상의 빵집 '아침결'의 판매 기록을 만들어 요일별 수요를 예측해 본다."},{"id":"8f87e248-9c1f-4145-872e-60829ad6b01a","category":"지원하려는 곳","title":"가상 회사 '물결은행' 데이터팀","body":"가상의 회사다. 포트폴리오 첫 장을 심사 기준 이야기로 바꾼다."},{"id":"74a1af20-5968-4dc1-b178-5c0aa098539a","category":"개인 회고","title":"발표 연습에서 배운 것","body":"결론을 먼저 말하니 질문이 줄었다. 지어낸 회고다."}]}
 ```
 
 **거절: A가 B의 패스키를 지우려 함**
 
 ```http
-DELETE /api/passkeys/yGJCsubEk_VJW4kkzqTC5QEKI3LPcu15VF5SthPFpP4
+DELETE /api/passkeys/-g9qr-k3YjtOP73dBHxM9JjvP-NOL4TSRyC8J7O6I14
 Cookie: __Host-session=(가림)
 
 → HTTP 403
@@ -336,23 +336,23 @@ Cookie: __Host-session=(가림)
 GET /api/passkeys
 
 → HTTP 200
-{"passkeys":[{"id":"gHBFzovfwcOrfmmXSKxSOnlJbKMN2K8nhUBO3xsohpU","name":"노트북","store":"기기 자체","createdAt":"2026-12-20T05:10:17.339Z","lastUsedAt":"2026-12-20T05:10:20.873Z","current":true},{"id":"2uKbNIHZBUAGsAjUW1TWwWGEal8tPUi2ovfOvOMnoiw","name":"보안 키","store":"보안 키","createdAt":"2026-12-20T05:10:21.146Z","lastUsedAt":null,"current":false}]}
+{"passkeys":[{"id":"ygk3J6riVASYXd1d-88k5kaGwXjFA21KBROfXyc7f-o","name":"노트북","store":"기기 자체","createdAt":"2026-12-20T05:19:19.023Z","lastUsedAt":"2026-12-20T05:19:22.806Z","current":true},{"id":"ur9M1B6u_edmISWZQU-HfIk3xAxI5_IiyMyv1mxdq1I","name":"보안 키","store":"보안 키","createdAt":"2026-12-20T05:19:23.135Z","lastUsedAt":null,"current":false}]}
 ```
 
 **‘노트북’ 패스키 삭제**
 
 ```http
-DELETE /api/passkeys/gHBFzovfwcOrfmmXSKxSOnlJbKMN2K8nhUBO3xsohpU
+DELETE /api/passkeys/ygk3J6riVASYXd1d-88k5kaGwXjFA21KBROfXyc7f-o
 
 → HTTP 200
-{"deleted":true,"left":1,"loggedOut":true}
+
 ```
 
 **거절: 지운 ‘노트북’ 패스키로 로그인**
 
 ```http
 POST /api/login/verify
-{"response":{"id":"gHBFzovfwcOrfmmXSKxSOnlJbKMN2K8nhUBO3xsohpU","rawId":"gHBFzovfwcOrfmmXSKxSOnlJbKMN2K8nhUBO3xsohpU","response":{"authenticatorData":"SZYN5YgOjGh0NBcPZHZgW4_krrmihjLHmVzzuoMdl2MFAAAABw","clientDataJSON":"eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiLW1pblRLREZkT1pGOU52djFoWG44VWE0NDEza1UyUFJWa3lhQUtiSDEyVSIsIm9yaWdpbiI6Imh0dHA6Ly9sb2NhbGhvc3Q6MzAwOCIsImNyb3NzT3JpZ2luIjpmYWxzZX0","signature":"MEQCIGvWqU6TM45xGRzXxvlbFatQbcNptqeAaUzJ15HsuMxgAiBzmmw-MvirYRyVFGVvte0LFqbiiltMRqKIvS0Trtv9gQ","userHandle":"MWYzYjJjMmEtOGQyMC00YTE2LThhYzAtZjQ0OWQ3ZTg4OTAx"},"type":"public-key","clientExtensionResults":{},"authenticatorAttachment":"platform"}}
+{"response":{"id":"ygk3J6riVASYXd1d-88k5kaGwXjFA21KBROfXyc7f-o","rawId":"ygk3J6riVASYXd1d-88k5kaGwXjFA21KBROfXyc7f-o","response":{"authenticatorData":"SZYN5YgOjGh0NBcPZHZgW4_krrmihjLHmVzzuoMdl2MFAAAABw","clientDataJSON":"eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoidTlsQkZMdHIxbWRuWkJkQUpDdDRvcW9MYzZxS245c1N5M3UxeUNoZ0h4ZyIsIm9yaWdpbiI6Imh0dHA6Ly9sb2NhbGhvc3Q6MzAwOCIsImNyb3NzT3JpZ2luIjpmYWxzZSwib3RoZXJfa2V5c19jYW5fYmVfYWRkZWRfaGVyZSI6ImRvIG5vdCBjb21wYXJlIGNsaWVudERhdGFKU09OIGFnYWluc3QgYSB0ZW1wbGF0ZS4gU2VlIGh0dHBzOi8vZ29vLmdsL3lhYlBleCJ9","signature":"MEQCIBBqAzXLfeJ1BVqVQutjITraFgBFpbvib5hiWJs_-pw5AiBnQpQ6Tqq6L6e9s_Wr_HLOLAOViagUvhce-JmaZCTlaw","userHandle":"NDJlZWMwOTUtZWJhZi00ZDU5LWFkZTYtZjE0MmViMmRkZDQ3"},"type":"public-key","clientExtensionResults":{},"authenticatorAttachment":"platform"}}
 
 → HTTP 401
 {"error":{"code":"PASSKEY_UNKNOWN","message":"등록되지 않았거나 삭제된 패스키입니다."}}
@@ -362,7 +362,7 @@ POST /api/login/verify
 
 ```http
 POST /api/login/verify
-{"response":{"id":"2uKbNIHZBUAGsAjUW1TWwWGEal8tPUi2ovfOvOMnoiw","rawId":"2uKbNIHZBUAGsAjUW1TWwWGEal8tPUi2ovfOvOMnoiw","response":{"authenticatorData":"SZYN5YgOjGh0NBcPZHZgW4_krrmihjLHmVzzuoMdl2MFAAAAAg","clientDataJSON":"eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiaDM1SldCMjktVm5zVHNrUzNzM2tUODl6RjN4Ny1GUUsxV3BmLWNyWHFaSSIsIm9yaWdpbiI6Imh0dHA6Ly9sb2NhbGhvc3Q6MzAwOCIsImNyb3NzT3JpZ2luIjpmYWxzZX0","signature":"MEQCIFfWyJph4I-4Kz9SiOm5gnq02TDEd6PFL2_GYAl-tOsRAiBHagFP61vzBf5VPMZopWd6m9DpsrS1ZlXjwJT86Wyt5A","userHandle":"MWYzYjJjMmEtOGQyMC00YTE2LThhYzAtZjQ0OWQ3ZTg4OTAx"},"type":"public-key","clientExtensionResults":{},"authenticatorAttachment":"cross-platform"}}
+{"response":{"id":"ur9M1B6u_edmISWZQU-HfIk3xAxI5_IiyMyv1mxdq1I","rawId":"ur9M1B6u_edmISWZQU-HfIk3xAxI5_IiyMyv1mxdq1I","response":{"authenticatorData":"SZYN5YgOjGh0NBcPZHZgW4_krrmihjLHmVzzuoMdl2MFAAAAAg","clientDataJSON":"eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiTngzUkJhMVRpeDBWVkdfNENiOTN4b3J1SGtRNjNqdGNUazUyYjFDQWtlQSIsIm9yaWdpbiI6Imh0dHA6Ly9sb2NhbGhvc3Q6MzAwOCIsImNyb3NzT3JpZ2luIjpmYWxzZSwib3RoZXJfa2V5c19jYW5fYmVfYWRkZWRfaGVyZSI6ImRvIG5vdCBjb21wYXJlIGNsaWVudERhdGFKU09OIGFnYWluc3QgYSB0ZW1wbGF0ZS4gU2VlIGh0dHBzOi8vZ29vLmdsL3lhYlBleCJ9","signature":"MEQCIGyf73tAOjAS7Ixeq8piFTSTwtZAFlcFgMqsPrROSlCBAiBDRklStg_rDSJyu-roB1eyx3u4GILnZGQk6-aeAG8M2w","userHandle":"NDJlZWMwOTUtZWJhZi00ZDU5LWFkZTYtZjE0MmViMmRkZDQ3"},"type":"public-key","clientExtensionResults":{},"authenticatorAttachment":"cross-platform"}}
 
 → HTTP 200
 {"loggedIn":true}
@@ -371,7 +371,7 @@ POST /api/login/verify
 **거절: 마지막 패스키 삭제**
 
 ```http
-DELETE /api/passkeys/2uKbNIHZBUAGsAjUW1TWwWGEal8tPUi2ovfOvOMnoiw
+DELETE /api/passkeys/ur9M1B6u_edmISWZQU-HfIk3xAxI5_IiyMyv1mxdq1I
 Cookie: __Host-session=(가림)
 
 → HTTP 409

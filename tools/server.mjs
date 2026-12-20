@@ -8,7 +8,7 @@ import { handle } from '../server/app.js';
 
 const root = fileURLToPath(new URL('../public/', import.meta.url));
 const { headers: [{ headers }] } = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8'));
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.webp': 'image/webp', '.png': 'image/png' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.webp': 'image/webp', '.pdf': 'application/pdf', '.png': 'image/png' };
 
 export const listen = port => new Promise(resolve => {
   const server = http.createServer(async (req, res) => {
