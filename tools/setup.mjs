@@ -8,6 +8,7 @@ import { pgDb } from '../server/db.js';
 import { sha256, token } from '../server/http.js';
 
 const ENROLL_MINUTES = 60;
+const SITE = 'https://portfolio-t08.vercel.app';
 const rows = async (db, text, params) => (await db.query(text, params)).rows;
 
 export async function migrate(db) {
@@ -39,23 +40,28 @@ export async function enrollLink(db, slug, origin) {
   return `${origin}/#enroll=${value}`;
 }
 
-/** 글자가 보이지 않게 입력받는다. */
-export function askHidden(question) {
+/**
+ * DB 주소를 보이지 않게 입력받는다. Neon 화면에서 복사한 여러 줄(DATABASE_URL=… 등)을 통째로 붙여 넣어도
+ * 첫 주소만 골라 쓰고, 남은 줄이 터미널로 새지 않도록 입력이 잠잠해질 때까지 모두 받아 버린다.
+ */
+export function askDbUrl(question) {
   if (!process.stdin.isTTY) throw new Error('터미널에서 직접 실행해 주세요.');
   return new Promise((resolve, reject) => {
     process.stdout.write(question);
     process.stdin.setRawMode(true).setEncoding('utf8').resume();
-    let value = '';
+    let value = '', timer;
+    const finish = (done, result) => { clearTimeout(timer); process.stdin.off('data', onData).setRawMode(false).pause(); process.stdout.write('\n'); done(result); };
     const onData = chunk => {
-      for (const ch of chunk) {
-        if (ch === '\u0003') { process.stdin.setRawMode(false); process.stdout.write('\n'); return reject(new Error('취소했습니다.')); }
-        if (ch === '\r' || ch === '\n') {
-          process.stdin.off('data', onData).setRawMode(false).pause();
-          process.stdout.write('\n');
-          return resolve(value.trim());
-        }
-        value = ch === '\b' || ch === '\u007f' ? value.slice(0, -1) : value + ch;
-      }
+      if (chunk.includes('\u0003')) return finish(reject, new Error('취소했습니다.'));
+      for (const ch of chunk) value = ch === '\b' || ch === '\u007f' ? value.slice(0, -1) : value + ch;
+      clearTimeout(timer);
+      if (!/[\r\n]/.test(value)) return;
+      timer = setTimeout(() => {
+        const url = value.match(/postgres(?:ql)?:\/\/[^\s'"]+/)?.[0];
+        if (url) return finish(resolve, url);
+        value = '';
+        process.stdout.write('\npostgres로 시작하는 주소를 찾지 못했습니다. 다시 붙여 넣고 Enter: ');
+      }, 500);
     };
     process.stdin.on('data', onData);
   });
@@ -65,10 +71,10 @@ export function askHidden(question) {
 export async function askTarget() {
   const { createInterface } = await import('node:readline/promises');
   const rl = createInterface({ input: process.stdin, output: process.stdout });
-  const origin = new URL(await rl.question('사이트 주소(https://…vercel.app): ')).origin;
+  const origin = new URL((await rl.question(`사이트 주소 (그냥 Enter를 누르면 ${SITE}): `)).trim() || SITE).origin;
   rl.close();
   if (!origin.startsWith('https://')) throw new Error('https 주소를 넣어 주세요.');
-  const url = await askHidden('Neon DB 주소를 붙여 넣고 Enter (화면에 보이지 않습니다): ');
+  const url = await askDbUrl('Neon DB 주소를 붙여 넣고 Enter (화면에 보이지 않습니다): ');
   let host;
   try { host = new URL(url).hostname; } catch { throw new Error('DB 주소 형식이 아닙니다.'); }
   if (!host.endsWith('.neon.tech')) throw new Error('neon.tech 주소가 아닙니다.');
