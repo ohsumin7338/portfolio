@@ -359,6 +359,7 @@ html:not(.js) .deck-bar button,html:not(.js) .deck-bar span{display:none}
 .fig:has(img[src*="cert-research"]){max-width:520px}
 .sec>div{min-width:0}
 </style>
+<link rel="stylesheet" href="private.css">
 </head>
 <body>
 <a class="skip" href="#work">프로젝트로 건너뛰기</a>
@@ -366,7 +367,7 @@ html:not(.js) .deck-bar button,html:not(.js) .deck-bar span{display:none}
 <header class="top">
   <a class="logo" href="#top" aria-label="OH SUMIN, 처음으로"><span class="logo-fold"></span>OH SUMIN</a>
   <button class="burger" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav"><i></i><i></i><i></i></button>
-  <nav class="nav" id="nav" aria-label="주요 메뉴"><a href="#work"><span data-ko="프로젝트">Projects</span></a><a href="#about"><span data-ko="소개">About me</span></a><a href="#contact"><span data-ko="연락처">Contact</span></a></nav>
+  <nav class="nav" id="nav" aria-label="주요 메뉴"><a href="#work"><span data-ko="프로젝트">Projects</span></a><a href="#about"><span data-ko="소개">About me</span></a><a href="#contact"><span data-ko="연락처">Contact</span></a><a href="#private"><span data-ko="비공개">Private</span></a></nav>
 </header>
 
 <main>
@@ -1098,6 +1099,41 @@ html:not(.js) .deck-bar button,html:not(.js) .deck-bar span{display:none}
   </div>
   <div class="foot"><span>© 2026 OH SUMIN</span><a href="#top">Back to top ↑</a></div>
 </section>
+
+<!-- PRIVATE: 비공개 내용은 이 파일에 없다. 패스키로 들어온 뒤 서버(/api/notes)에서 받아 온다 -->
+<section id="private" class="private" aria-labelledby="t-private">
+  <div class="edge"><span class="pub">여기까지 공개, 누구나 볼 수 있습니다 ↑</span><span class="prv">↓ 여기부터 비공개, 본인만 볼 수 있습니다</span></div>
+  <div class="prv-in">
+    <h2 class="h2" id="t-private">Private</h2>
+    <p class="prv-sub">준비 중인 일과 개인 회고를 두는 곳입니다. 비밀번호 없이 패스키로만 들어갑니다.</p>
+    <div class="vault">
+      <div class="v-locked">
+        <h3>잠겨 있습니다</h3>
+        <p>등록해 둔 패스키가 있어야 열립니다. 방문하신 분은 아무것도 등록하지 않아도 위의 소개를 모두 볼 수 있습니다.</p>
+        <div class="lock-row"><button class="p-btn login" type="button">패스키로 들어가기</button></div>
+        <p class="small">안에 있는 내용은 모두 과제용으로 지어낸 가상의 이야기입니다. 쓸 수 있는 패스키가 하나도 남지 않으면 들어갈 수 없고, 사이트 주인이 서버에서 일회용 등록 링크를 새로 만들어야 합니다.</p>
+      </div>
+      <div class="v-enroll" hidden>
+        <h3>첫 패스키 등록</h3>
+        <p>일회용 등록 링크로 들어왔습니다. 나중에 알아볼 이름을 적고 등록하세요. 개인키는 이 기기나 비밀번호 관리자에만 남고, 서버에는 공개키만 저장됩니다.</p>
+        <form class="p-form first"><label>패스키 이름<input name="keyname" maxlength="30" required autocomplete="off" placeholder="예: 노트북 크롬"></label><button class="p-btn" type="submit">패스키 등록</button></form>
+      </div>
+      <div class="v-open" hidden>
+        <div class="in-head"><h3 tabindex="-1"><span class="who"></span>의 비공개 자료</h3><button class="p-btn line logout" type="button">로그아웃</button></div>
+        <p class="note">모두 과제용으로 지어낸 가상의 내용입니다.</p>
+        <ul class="memo"></ul>
+        <div class="keys-box">
+          <h3>내 패스키</h3>
+          <p>하나를 잃어버려도 들어올 수 있도록 서로 다른 곳에 두 개 이상 등록해 두세요.</p>
+          <ul class="keys"></ul>
+          <p class="small one-left" hidden>패스키가 하나뿐이라 지울 수 없습니다. 이것마저 잃으면 일회용 등록 링크를 새로 만들어야 들어올 수 있습니다.</p>
+          <form class="p-form add"><label>새 패스키 이름<input name="keyname" maxlength="30" required autocomplete="off" placeholder="예: 휴대폰"></label><button class="p-btn" type="submit">패스키 추가</button></form>
+        </div>
+      </div>
+      <p class="say" role="status"></p>
+    </div>
+  </div>
+</section>
 </main>
 
 <dialog class="lb" id="lb" aria-label="이미지 크게 보기"><button class="x" type="button" aria-label="닫기">✕</button><button class="pv" type="button" aria-label="이전 이미지">←</button><button class="nx" type="button" aria-label="다음 이미지">→</button><img alt=""><p aria-live="polite"></p></dialog>
@@ -1262,5 +1298,7 @@ $('#copy').addEventListener('click', async () => {
   catch { say.textContent = '복사하지 못했습니다. 주소를 직접 선택해 주세요.'; }
 });
 </script>
+<script src="vendor/simplewebauthn-browser.min.js" defer></script>
+<script src="private.js" defer></script>
 </body>
 </html>

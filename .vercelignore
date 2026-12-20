@@ -1,3 +1,6 @@
 docs
 tools
 README.md
+private-seed.json
+seed.example.json
+.local-db
