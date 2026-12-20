@@ -31,7 +31,6 @@ npm run dev
 - **프로젝트 추가**: 해당 분야의 `<details class="proj">` 하나를 복사해 `id`와 내용을 바꿉니다.
 - **이미지**: `public/assets/img/`에 넣고 `<img>`의 `src`, `width`, `height`, `alt`와 바로 아래 설명(`figcaption`)을 함께 고칩니다.
 - **스크립트**: `public/index.html` 안의 `<script>`를 고치면 `vercel.json`의 `sha256-…` 값도 새로 계산해 바꿔야 합니다. 값이 다르면 브라우저가 실행을 막습니다.
-- **스크립트**: `public/index.html` 안의 `<script>`를 고치면 `vercel.json`의 `sha256-…` 값도 새로 계산해 바꿔야 합니다. 값이 다르면 브라우저가 실행을 막습니다.
 
 ## 검사
 
