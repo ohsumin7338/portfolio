@@ -5,7 +5,8 @@
 공개 소개 페이지(1번 과제)와, 패스키로만 들어가는 비공개 영역(8번 과제)이 한 페이지에 있습니다. 비밀번호는 쓰지 않습니다.
 
 - 인증이 어떻게 동작하는지: [docs/인증구현설명서.md](docs/인증구현설명서.md)
-- 요청과 응답 기록: [docs/evidence/local.md](docs/evidence/local.md)
+- 사이트: https://portfolio-t08.vercel.app
+- 요청과 응답 기록: [운영](docs/evidence/prod.md), [로컬](docs/evidence/local.md)
 - 배포 방법: [docs/배포순서.md](docs/배포순서.md)
 
 내 컴퓨터에서 열려면 아래를 실행하고 http://localhost:3008 을 엽니다(Node.js 22 이상).
